@@ -1,0 +1,108 @@
+{
+  "audio": "assets/audio/vo-03.wav",
+  "language": "en",
+  "words": [
+    {
+      "text": "Until",
+      "start": 0.06,
+      "end": 0.36,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "Adi",
+      "start": 0.52,
+      "end": 0.72,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "Shakti,",
+      "start": 0.84,
+      "end": 1.36,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "the",
+      "start": 1.8,
+      "end": 1.88,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "primordial",
+      "start": 1.9,
+      "end": 2.46,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "cosmic",
+      "start": 2.58,
+      "end": 2.98,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "energy,",
+      "start": 3.08,
+      "end": 3.48,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "stirred,",
+      "start": 4.019,
+      "end": 4.48,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "awakening",
+      "start": 4.98,
+      "end": 5.52,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "the",
+      "start": 5.56,
+      "end": 5.64,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "desire",
+      "start": 5.68,
+      "end": 6.2,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "for",
+      "start": 6.26,
+      "end": 6.36,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "the",
+      "start": 6.4,
+      "end": 6.5,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "universe",
+      "start": 6.58,
+      "end": 7.06,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "to",
+      "start": 7.12,
+      "end": 7.2,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "come",
+      "start": 7.26,
+      "end": 7.42,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "alive",
+      "start": 7.48,
+      "end": 8.1,
+      "speaker": "speaker_0"
+    }
+  ]
+}

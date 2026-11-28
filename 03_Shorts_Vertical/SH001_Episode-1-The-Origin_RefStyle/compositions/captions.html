@@ -1,0 +1,108 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: visible;
+    }
+    .cap-stage {
+      position: absolute;
+      inset: 0;
+      overflow: visible;
+      pointer-events: none;
+    }
+    /* KYTURdsQJr0 + qUfnho40TlE Bold Clean White Sans Captions */
+    .cap-group {
+      position: absolute;
+      left: 120px;
+      width: 768px;
+      bottom: 700px;
+      text-align: center;
+      font-family: "Inter", sans-serif;
+      font-size: 46px;
+      font-weight: 700;
+      line-height: 1.24;
+      letter-spacing: -0.01em;
+      color: #FFFFFF;
+      text-shadow: 0 4px 16px rgba(8, 8, 24, 0.98), 0 2px 5px rgba(8, 8, 24, 0.98);
+      overflow: visible;
+    }
+    .cap-punch {
+      color: #F5B82E;
+    }
+    .hl-gold {
+      display: inline-block;
+      color: #F5B82E;
+    }
+  </style>
+  <div id="root" data-composition-id="captions-track" data-width="1080" data-height="1920">
+    <div id="captions-stage" class="clip cap-stage" data-start="0" data-duration="60">
+      <!-- Scene 1 -->
+      <div id="c1" class="cap-group">Before <span class="hl-gold">time</span>, before stars,</div>
+      <div id="c2" class="cap-group">before even the gods existed…</div>
+      <div id="c3" class="cap-group cap-punch">the universe was silent and dark.</div>
+
+      <!-- Scene 2 -->
+      <div id="c4" class="cap-group">In that <span class="hl-gold">infinite stillness</span> sat Shiva—</div>
+      <div id="c5" class="cap-group">absorbed in timeless meditation,</div>
+      <div id="c6" class="cap-group cap-punch">beyond form and creation.</div>
+
+      <!-- Scene 3 -->
+      <div id="c7" class="cap-group">Until <span class="hl-gold">Adi Shakti</span>,</div>
+      <div id="c8" class="cap-group">the primordial cosmic energy, stirred—</div>
+      <div id="c9" class="cap-group">awakening the desire for <span class="hl-gold">life</span>.</div>
+
+      <!-- Scene 4 -->
+      <div id="c10" class="cap-group">To give form to that energy,</div>
+      <div id="c11" class="cap-group cap-punch">Shiva rose and began the Tandava—</div>
+      <div id="c12" class="cap-group">the fierce dance of <span class="hl-gold">rhythm</span> and motion.</div>
+      <div id="c13" class="cap-group">Every beat of his <span class="hl-gold">damaru</span></div>
+      <div id="c14" class="cap-group cap-punch">sparked galaxies into existence.</div>
+
+      <!-- Scene 5 -->
+      <div id="c15" class="cap-group">And beside him, Shakti danced the <span class="hl-gold">Lasya</span>—</div>
+      <div id="c16" class="cap-group">the gentle, nurturing rhythm</div>
+      <div id="c17" class="cap-group">that breathed <span class="hl-gold">beauty and balance</span> into creation.</div>
+
+      <!-- Scene 6 -->
+      <div id="c18" class="cap-group cap-punch">Their dance turned silence into the universe.</div>
+      <div id="c19" class="cap-group">Follow for the next <span class="hl-gold">untold story</span>.</div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    const cues = [
+      ["#c1", 0.25, 2.45],
+      ["#c2", 2.50, 4.65],
+      ["#c3", 4.70, 8.65],
+      ["#c4", 9.40, 12.25],
+      ["#c5", 12.30, 14.75],
+      ["#c6", 14.80, 16.95],
+      ["#c7", 18.00, 19.65],
+      ["#c8", 19.70, 22.75],
+      ["#c9", 22.80, 26.40],
+      ["#c10", 27.50, 29.20],
+      ["#c11", 29.25, 32.05],
+      ["#c12", 32.10, 36.75],
+      ["#c13", 36.80, 38.75],
+      ["#c14", 38.80, 41.00],
+      ["#c15", 42.00, 45.05],
+      ["#c16", 45.10, 48.25],
+      ["#c17", 48.30, 50.85],
+      ["#c18", 51.40, 56.25],
+      ["#c19", 56.30, 59.50],
+    ];
+
+    for (const [sel, start, end] of cues) {
+      tl.set(sel, { opacity: 0, visibility: "hidden" }, 0);
+      tl.set(sel, { visibility: "visible" }, start);
+      tl.fromTo(sel, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.12, ease: "power3.out" }, start);
+      tl.to(sel, { opacity: 0, duration: 0.10, ease: "power2.in" }, end - 0.10);
+      tl.set(sel, { opacity: 0, visibility: "hidden" }, end);
+    }
+
+    window.__timelines["captions-track"] = tl;
+  </script>
+</template>

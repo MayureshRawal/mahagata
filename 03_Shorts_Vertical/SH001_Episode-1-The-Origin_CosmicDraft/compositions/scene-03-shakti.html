@@ -1,0 +1,187 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #060919;
+    }
+    .s3-stage {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    /* Real NASA Crimson-Amber Spiral Galaxy */
+    .s3-galaxy-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    /* Feathered radial composite of radiant godly Adi Shakti */
+    .s3-shakti-wrap {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      -webkit-mask-image: radial-gradient(ellipse 46% 48% at 50% 42%, #000000 45%, rgba(0, 0, 0, 0.85) 68%, transparent 94%);
+      mask-image: radial-gradient(ellipse 46% 48% at 50% 42%, #000000 45%, rgba(0, 0, 0, 0.85) 68%, transparent 94%);
+    }
+    .s3-shakti-art {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 40%;
+    }
+    .s3-halo-pulse {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 42%, rgba(255, 107, 43, 0.45) 0%, rgba(255, 46, 147, 0.16) 36%, transparent 64%);
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+    .s3-svg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+    /* Orbiting Real-Textured Miniature Planets / Galaxies cropped cleanly */
+    .orb-planet {
+      position: absolute;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid rgba(255, 209, 71, 0.8);
+      box-shadow: 0 0 24px rgba(255, 107, 43, 0.7);
+      pointer-events: none;
+    }
+    .orb-planet img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .p-earth { left: 170px; top: 520px; width: 78px; height: 78px; }
+    .p-gal-1 { left: 800px; top: 470px; width: 92px; height: 92px; }
+    .p-gal-2 { left: 205px; top: 965px; width: 72px; height: 72px; }
+    .s3-scrim {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 46%;
+      background: linear-gradient(to top, rgba(6, 9, 25, 0.92) 0%, rgba(6, 9, 25, 0) 100%);
+      pointer-events: none;
+    }
+    .char-badge {
+      position: absolute;
+      left: 120px;
+      top: 295px;
+      display: flex;
+      align-items: stretch;
+      gap: 14px;
+      padding: 12px 22px 12px 14px;
+      background: rgba(34, 10, 44, 0.86);
+      border-radius: 10px;
+      pointer-events: none;
+    }
+    .badge-bar {
+      width: 5px;
+      background: #FF6B2B;
+      border-radius: 3px;
+    }
+    .badge-text {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .badge-name {
+      font-family: "Playfair Display", serif;
+      font-size: 40px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #FFD147;
+      line-height: 1.05;
+    }
+    .badge-sub {
+      font-family: "Outfit", sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #FFFFFF;
+      line-height: 1.15;
+    }
+  </style>
+  <div id="root" data-composition-id="scene-03-shakti" data-width="1080" data-height="1920">
+    <div id="s3-wrap" class="clip s3-stage" data-start="0" data-duration="8">
+      <!-- Layer 1: Realistic Rotating Spiral Galaxy Plate -->
+      <img id="s3-bg" class="s3-galaxy-bg" src="assets/scenes/universe-spiral.jpg" alt="Realistic golden and crimson spiral galaxy" data-layout-ignore />
+
+      <!-- Layer 2: Proper Godly Adi Shakti seamlessly blended into Galaxy -->
+      <div id="s3-shakti-wrap" class="s3-shakti-wrap" data-layout-ignore>
+        <img id="s3-shakti-img" class="s3-shakti-art" src="assets/scenes/scene-03-adi-shakti.jpg" alt="Adi Shakti emerging in radiant cosmic light" data-layout-ignore />
+      </div>
+      <div id="s3-halo-pulse" class="s3-halo-pulse" data-layout-ignore></div>
+
+      <!-- Layer 3: Animated Cosmic Spiral Light Trails + Emerging Galaxy Orbs -->
+      <svg class="s3-svg" viewBox="0 0 1080 1920" data-layout-ignore>
+        <g id="s3-trails">
+          <path id="tr-1" d="M 540 770 C 680 710, 770 570, 845 480" fill="none" stroke="#FFD147" stroke-width="5" stroke-linecap="round" stroke-dasharray="480" stroke-dashoffset="480" />
+          <path id="tr-2" d="M 540 770 C 400 830, 310 920, 225 995" fill="none" stroke="#FF6B2B" stroke-width="5" stroke-linecap="round" stroke-dasharray="480" stroke-dashoffset="480" />
+          <path id="tr-3" d="M 540 770 C 420 670, 300 610, 200 545" fill="none" stroke="#00D4FF" stroke-width="4" stroke-linecap="round" stroke-dasharray="450" stroke-dashoffset="450" />
+        </g>
+        <circle id="s3-pulse" cx="540" cy="770" r="110" fill="none" stroke="#FFD147" stroke-width="6" />
+      </svg>
+
+      <!-- Real Cosmic Planets & Mini-Galaxies Orbiting in Foreground -->
+      <div id="s3-orb-1" class="orb-planet p-earth" data-layout-ignore><img src="assets/scenes/universe-earth.jpg" alt="" /></div>
+      <div id="s3-orb-2" class="orb-planet p-gal-1" data-layout-ignore><img src="assets/scenes/universe-blue.jpg" alt="" /></div>
+      <div id="s3-orb-3" class="orb-planet p-gal-2" data-layout-ignore><img src="assets/scenes/universe-void.jpg" alt="" /></div>
+
+      <div class="s3-scrim" data-layout-ignore></div>
+
+      <div id="s3-badge" class="char-badge">
+        <div class="badge-bar" data-layout-ignore></div>
+        <div class="badge-text">
+          <div class="badge-name">ADI SHAKTI</div>
+          <div class="badge-sub">PRIMORDIAL ENERGY</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    // Spiral galaxy rotates smoothly while pushing in
+    tl.fromTo("#s3-bg", { scale: 1.06, rotation: -6 }, { scale: 1.24, rotation: 10, duration: 8.0, ease: "none" }, 0);
+
+    // Adi Shakti rises dynamically + snap punch-in at 3.8s ("cosmic desire for creation")
+    tl.fromTo("#s3-shakti-img", { scale: 1.00, y: 24, opacity: 0 }, { scale: 1.08, y: -4, opacity: 1, duration: 0.7, ease: "back.out(1.2)" }, 0);
+    tl.fromTo("#s3-shakti-img", { scale: 1.08, y: -4 }, { scale: 1.22, y: -18, duration: 0.4, ease: "power3.out", immediateRender: false }, 3.8);
+    tl.fromTo("#s3-shakti-img", { scale: 1.22, y: -18 }, { scale: 1.28, y: -22, duration: 3.8, ease: "none", immediateRender: false }, 4.2);
+
+    tl.fromTo("#s3-halo-pulse", { opacity: 0.35, scale: 0.94 }, { opacity: 0.85, scale: 1.12, duration: 3.8, ease: "sine.inOut", yoyo: true, repeat: 1 }, 0);
+
+    // Glowing spiral energy trails draw + shockwave ring
+    tl.fromTo("#s3-pulse", { scale: 0.3, opacity: 0.95, svgOrigin: "540 770" }, { scale: 3.3, opacity: 0, duration: 1.4, ease: "power2.out" }, 0.15);
+    tl.fromTo("#tr-1", { strokeDashoffset: 480 }, { strokeDashoffset: 0, duration: 1.2, ease: "power2.out" }, 0.45);
+    tl.fromTo("#tr-2", { strokeDashoffset: 480 }, { strokeDashoffset: 0, duration: 1.2, ease: "power2.out" }, 0.70);
+    tl.fromTo("#tr-3", { strokeDashoffset: 450 }, { strokeDashoffset: 0, duration: 1.2, ease: "power2.out" }, 0.95);
+
+    // Realistic planet/galaxy orbs emerge along trajectories & drift gently
+    tl.fromTo("#s3-orb-1", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.55, ease: "elastic.out(1, 0.55)" }, 1.6);
+    tl.fromTo("#s3-orb-2", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.55, ease: "elastic.out(1, 0.55)" }, 2.1);
+    tl.fromTo("#s3-orb-3", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.55, ease: "elastic.out(1, 0.55)" }, 2.6);
+    tl.fromTo("#s3-orb-1", { y: 0 }, { y: -28, duration: 4.5, ease: "sine.inOut", immediateRender: false }, 2.15);
+    tl.fromTo("#s3-orb-2", { y: 0 }, { y: 24, duration: 4.5, ease: "sine.inOut", immediateRender: false }, 2.65);
+
+    tl.fromTo("#s3-badge", { opacity: 0, x: -32 }, { opacity: 1, x: 0, duration: 0.4, ease: "back.out(1.4)" }, 0.35);
+    tl.to("#s3-badge", { opacity: 0, x: -20, duration: 0.3, ease: "power2.in" }, 6.1);
+
+    window.__timelines["scene-03-shakti"] = tl;
+  </script>
+</template>

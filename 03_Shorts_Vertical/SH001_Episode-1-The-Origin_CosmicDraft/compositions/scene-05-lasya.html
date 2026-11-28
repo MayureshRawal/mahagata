@@ -1,0 +1,150 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: transparent;
+    }
+    .s5-stage {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .s5-inner {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    /* Real Cosmic Horizon Nebula Sky */
+    .s5-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.82);
+    }
+    /* Epic Godly Shiva & Adi Shakti Lasya-Tandava Composite */
+    .s5-lasya-wrap {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      -webkit-mask-image: radial-gradient(ellipse 48% 49% at 50% 42%, #000000 50%, rgba(0, 0, 0, 0.88) 70%, transparent 94%);
+      mask-image: radial-gradient(ellipse 48% 49% at 50% 42%, #000000 50%, rgba(0, 0, 0, 0.88) 70%, transparent 94%);
+    }
+    .s5-lasya-art {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+    }
+    /* Foreground Harmonic Sinusoidal Golden & Cyan Light Ribbons */
+    .s5-svg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+    .s5-scrim {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 46%;
+      background: linear-gradient(to top, rgba(6, 9, 25, 0.94) 0%, rgba(6, 9, 25, 0) 100%);
+      pointer-events: none;
+    }
+    .char-badge {
+      position: absolute;
+      left: 120px;
+      top: 295px;
+      display: flex;
+      align-items: stretch;
+      gap: 14px;
+      padding: 12px 22px 12px 14px;
+      background: rgba(12, 26, 40, 0.86);
+      border-radius: 10px;
+      pointer-events: none;
+    }
+    .badge-bar {
+      width: 5px;
+      background: #2CE8A2;
+      border-radius: 3px;
+    }
+    .badge-text {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .badge-name {
+      font-family: "Playfair Display", serif;
+      font-size: 40px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #FFD147;
+      line-height: 1.05;
+    }
+    .badge-sub {
+      font-family: "Outfit", sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #FFFFFF;
+      line-height: 1.15;
+    }
+  </style>
+  <div id="root" data-composition-id="scene-05-lasya" data-width="1080" data-height="1920">
+    <div id="s5-wrap" class="clip s5-stage" data-start="0" data-duration="7.6">
+      <div id="s5-inner" class="s5-inner">
+        <img id="s5-bg" class="s5-bg" src="assets/scenes/universe-void.jpg" alt="Cosmic golden starlight background" data-layout-ignore />
+
+        <div id="s5-lasya-wrap" class="s5-lasya-wrap" data-layout-ignore>
+          <img id="s5-art" class="s5-lasya-art" src="assets/scenes/scene-05-lasya.jpg" alt="Shiva and Adi Shakti dancing the cosmic Lasya-Tandava" data-layout-ignore />
+        </div>
+
+        <!-- Weaving Cosmic Energy Waves flowing around Shiva & Adi Shakti -->
+        <svg class="s5-svg" viewBox="0 0 1080 1920" data-layout-ignore>
+          <path id="s5-ribbon-gold" d="M 40 960 Q 300 840 540 960 T 1040 960" fill="none" stroke="#FFD147" stroke-opacity="0.85" stroke-width="8" stroke-linecap="round" stroke-dasharray="1150" stroke-dashoffset="1150" />
+          <path id="s5-ribbon-cyan" d="M 40 1010 Q 300 1120 540 1010 T 1040 1010" fill="none" stroke="#00D4FF" stroke-opacity="0.75" stroke-width="6" stroke-linecap="round" stroke-dasharray="1150" stroke-dashoffset="1150" />
+          <circle id="s5-aura-ring" cx="540" cy="760" r="320" fill="none" stroke="#FFD147" stroke-opacity="0.4" stroke-width="3" stroke-dasharray="16 14" />
+        </svg>
+
+        <div class="s5-scrim" data-layout-ignore></div>
+
+        <div id="s5-badge" class="char-badge">
+          <div class="badge-bar" data-layout-ignore></div>
+          <div class="badge-text">
+            <div class="badge-name">LASYA</div>
+            <div class="badge-sub">HARMONY &amp; CREATION</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    // Background drifts gently while Shiva & Adi Shakti glide calmly forward
+    tl.fromTo("#s5-bg", { scale: 1.05, x: 16 }, { scale: 1.15, x: -16, duration: 7.6, ease: "none" }, 0);
+    tl.fromTo("#s5-art", { scale: 1.04, x: -16 }, { scale: 1.14, x: 14, duration: 7.0, ease: "sine.inOut" }, 0);
+
+    // Sinusoidal golden & cyan energy ribbons draw gracefully across space
+    tl.fromTo("#s5-ribbon-gold", { strokeDashoffset: 1150 }, { strokeDashoffset: 0, duration: 2.0, ease: "power2.out" }, 0.35);
+    tl.fromTo("#s5-ribbon-cyan", { strokeDashoffset: 1150 }, { strokeDashoffset: 0, duration: 2.0, ease: "power2.out" }, 0.65);
+    tl.fromTo("#s5-aura-ring", { rotation: 0, svgOrigin: "540 760" }, { rotation: 80, duration: 7.6, ease: "none" }, 0);
+
+    tl.fromTo("#s5-badge", { opacity: 0, x: -32 }, { opacity: 1, x: 0, duration: 0.4, ease: "back.out(1.4)" }, 0.35);
+    tl.to("#s5-badge", { opacity: 0, x: -20, duration: 0.3, ease: "power2.in" }, 5.8);
+
+    // Ghosted cross-dissolve bridge into Photorealistic Earth Cosmos (7.0s -> 7.6s)
+    tl.fromTo("#s5-inner", { opacity: 1 }, { opacity: 0, duration: 0.6, ease: "sine.inOut" }, 7.0);
+
+    window.__timelines["scene-05-lasya"] = tl;
+  </script>
+</template>

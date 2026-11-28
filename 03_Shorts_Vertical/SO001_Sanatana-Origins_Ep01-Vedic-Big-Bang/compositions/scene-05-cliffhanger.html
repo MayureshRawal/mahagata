@@ -1,0 +1,192 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Montserrat";
+      src: url("assets/fonts/Montserrat-SemiBold.otf") format("opentype");
+      font-weight: 600;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: "Montserrat";
+      src: url("assets/fonts/Montserrat-Bold.otf") format("opentype");
+      font-weight: 700;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: "Montserrat";
+      src: url("assets/fonts/Montserrat-ExtraBold.otf") format("opentype");
+      font-weight: 800;
+      font-style: normal;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #030612;
+    }
+    .s5-stage {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .s5-plate {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 45%;
+    }
+    /* Ramayana-poster Cosmic Clash Dual-Tone Wash (Electric Cyan vs Blazing Crimson-Amber) */
+    .galaxian-clash {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 22% 40%, rgba(0, 212, 255, 0.34) 0%, transparent 50%),
+                  radial-gradient(circle at 80% 42%, rgba(255, 87, 34, 0.34) 0%, transparent 50%);
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+    .s5-canvas {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+    .s5-flash {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #FFE49E 45%, rgba(255, 209, 71, 0) 85%);
+      pointer-events: none;
+    }
+    .demon-eyes {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 31% 17%, rgba(255, 110, 20, 0.48) 0%, transparent 18%),
+                  radial-gradient(circle at 73% 20%, rgba(255, 110, 20, 0.48) 0%, transparent 18%);
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+    .s5-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 45%, rgba(3, 6, 18, 0) 34%, rgba(3, 6, 18, 0.80) 100%);
+      pointer-events: none;
+    }
+    .citation-badge {
+      position: absolute;
+      left: 120px;
+      top: 295px;
+      display: flex;
+      align-items: stretch;
+      gap: 14px;
+      padding: 12px 22px 12px 14px;
+      background: rgba(3, 6, 18, 0.88);
+      border: 1px solid rgba(255, 209, 71, 0.55);
+      border-radius: 10px;
+      pointer-events: none;
+    }
+    .badge-bar {
+      width: 5px;
+      background: #FFD147;
+      border-radius: 3px;
+    }
+    .badge-title {
+      font-family: "Montserrat", sans-serif;
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #F6C957;
+      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.96);
+    }
+    .badge-sub {
+      font-family: "Montserrat", sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #FFFFFF;
+      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.96);
+    }
+  </style>
+  <div id="root" data-composition-id="scene-05-cliffhanger" data-width="1080" data-height="1920">
+    <div id="s5-wrap" class="clip s5-stage" data-start="0" data-duration="18">
+      <img id="s5-bounce" class="s5-plate" src="assets/scenes/so-05a-bounce.jpg" alt="Spiral galaxies expanding and collapsing in Big Bounce" data-layout-ignore />
+      <img id="s5-brahma" class="s5-plate" style="opacity: 0;" src="assets/scenes/so-05-brahma.jpg" alt="Brahma meditating surrounded by Vedas while two shadowed monsters rise behind him" data-layout-ignore />
+
+      <div id="s5-clash" class="galaxian-clash" data-layout-ignore></div>
+      <div id="s5-eyes" class="demon-eyes" data-layout-ignore></div>
+      <canvas id="s5-stars" class="s5-canvas" width="1080" height="1920" data-layout-ignore></canvas>
+      <div class="s5-vignette" data-layout-ignore></div>
+      <div id="s5-flash" class="s5-flash" data-layout-ignore></div>
+
+      <div id="s5-cit" class="citation-badge">
+        <div class="badge-bar" data-layout-ignore></div>
+        <div>
+          <div class="badge-title">SANATANA ORIGINS</div>
+          <div class="badge-sub">TALES OF THE INFINITE</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    gsap.set("#s5-flash", { opacity: 0 });
+    const tl = gsap.timeline({ paused: true });
+
+    // Seeded 3D fly-through cyan vs crimson/amber embers
+    const canvas = document.getElementById("s5-stars");
+    const ctx = canvas.getContext("2d");
+    const motes = [];
+    for (let i = 0; i < 95; i++) {
+      const h1 = Math.sin(i * 17.71) * 31942.5;
+      const h2 = Math.sin(i * 43.19) * 27183.9;
+      const h3 = Math.sin(i * 83.47) * 16180.3;
+      motes.push({
+        x: ((h1 - Math.floor(h1)) - 0.5) * 1600,
+        y: ((h2 - Math.floor(h2)) - 0.5) * 2300,
+        z0: 0.14 + (h3 - Math.floor(h3)) * 0.86,
+        cyan: i % 2 === 0,
+        rad: 1.5 + (i % 3) * 0.85,
+      });
+    }
+    const state = { p: 0 };
+    function draw() {
+      ctx.clearRect(0, 0, 1080, 1920);
+      for (const s of motes) {
+        let z = (s.z0 - state.p * 0.55) % 1;
+        if (z < 0.08) z += 0.92;
+        const px = 540 + s.x / (z * 1.4);
+        const py = 860 + s.y / (z * 1.4);
+        if (px < -20 || px > 1100 || py < -20 || py > 1940) continue;
+        ctx.globalAlpha = Math.min(0.84, (1 - z) * 1.1);
+        ctx.fillStyle = s.cyan ? "#00D4FF" : "#FF7034";
+        ctx.beginPath();
+        ctx.arc(px, py, (s.rad / z) * 0.95, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+    tl.to(state, { p: 1, duration: 18, ease: "none", onUpdate: draw }, 0);
+    draw();
+
+    // Big Bounce expand -> collapse into singularity -> reveal meditating Brahma -> snap-focus to Madhu & Kaitabha
+    tl.fromTo("#s5-bounce", { scale: 1.0, rotation: 0 }, { scale: 1.55, rotation: 24, duration: 3.4, ease: "power2.out" }, 0);
+    tl.fromTo("#s5-bounce", { scale: 1.55, rotation: 24 }, { scale: 0.22, rotation: -12, duration: 3.1, ease: "power3.in", immediateRender: false }, 3.4);
+
+    tl.fromTo("#s5-flash", { opacity: 0, scale: 0.3 }, { opacity: 0.96, scale: 2.0, duration: 0.35, ease: "power3.in", immediateRender: false }, 6.35);
+    tl.to("#s5-flash", { opacity: 0, duration: 0.55, ease: "power2.out" }, 6.70);
+    tl.to("#s5-bounce", { opacity: 0, duration: 0.2 }, 6.65);
+
+    tl.fromTo("#s5-brahma", { opacity: 0, scale: 1.10, y: -40 }, { opacity: 1, scale: 1.28, y: -100, duration: 4.1, ease: "power2.out", immediateRender: false }, 6.65);
+    tl.fromTo("#s5-brahma", { scale: 1.28, y: -100 }, { scale: 1.38, y: 175, duration: 0.55, ease: "power3.out", immediateRender: false }, 11.2);
+    tl.fromTo("#s5-brahma", { scale: 1.38, y: 175 }, { scale: 1.44, y: 195, duration: 6.25, ease: "none", immediateRender: false }, 11.75);
+    tl.fromTo("#s5-eyes", { opacity: 0 }, { opacity: 0.95, duration: 0.65, ease: "power2.out" }, 11.4);
+
+    tl.fromTo("#s5-cit", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.45, ease: "back.out(1.4)" }, 0.45);
+    tl.to("#s5-cit", { opacity: 0, duration: 0.3, ease: "power2.in" }, 10.8);
+
+    window.__timelines["scene-05-cliffhanger"] = tl;
+  </script>
+</template>

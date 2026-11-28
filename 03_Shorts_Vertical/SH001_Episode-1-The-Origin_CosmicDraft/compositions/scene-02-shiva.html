@@ -1,0 +1,184 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #060919;
+    }
+    .s2-stage {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    /* Real Hubble Blue Nebula Background Plate */
+    .s2-nebula {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    /* Seamless elliptical radial mask isolating epic godly Shiva into the real nebula sky */
+    .s2-shiva-wrap {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      -webkit-mask-image: radial-gradient(ellipse 43% 45% at 50% 42%, #000000 44%, rgba(0, 0, 0, 0.82) 66%, transparent 92%);
+      mask-image: radial-gradient(ellipse 43% 45% at 50% 42%, #000000 44%, rgba(0, 0, 0, 0.82) 66%, transparent 92%);
+    }
+    .s2-shiva-art {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 40%;
+    }
+    /* Additive cyan divine halo wave */
+    .s2-halo-pulse {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 41%, rgba(0, 212, 255, 0.42) 0%, rgba(0, 212, 255, 0.14) 36%, transparent 62%);
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+    .s2-svg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+    .s2-scrim {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 46%;
+      background: linear-gradient(to top, rgba(6, 9, 25, 0.92) 0%, rgba(6, 9, 25, 0) 100%);
+      pointer-events: none;
+    }
+    .char-badge {
+      position: absolute;
+      left: 120px;
+      top: 295px;
+      display: flex;
+      align-items: stretch;
+      gap: 14px;
+      padding: 12px 22px 12px 14px;
+      background: rgba(6, 12, 34, 0.86);
+      border-radius: 10px;
+      pointer-events: none;
+    }
+    .badge-bar {
+      width: 5px;
+      background: #00D4FF;
+      border-radius: 3px;
+    }
+    .badge-text {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .badge-name {
+      font-family: "Playfair Display", serif;
+      font-size: 40px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #FFD147;
+      line-height: 1.05;
+    }
+    .badge-sub {
+      font-family: "Outfit", sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #FFFFFF;
+      line-height: 1.15;
+    }
+    .s2-flash {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 44%, #FFF7D6 0%, #FFD147 65%);
+      pointer-events: none;
+    }
+  </style>
+  <div id="root" data-composition-id="scene-02-shiva" data-width="1080" data-height="1920">
+    <div id="s2-wrap" class="clip s2-stage" data-start="0" data-duration="7.5">
+      <!-- Layer 1: Realistic Hubble Blue Pillars Nebula -->
+      <img id="s2-nebula" class="s2-nebula" src="assets/scenes/universe-blue.jpg" alt="Realistic blue cosmic nebula sky" data-layout-ignore />
+
+      <!-- Layer 2: Sacred Yantra Geometry spinning behind Shiva -->
+      <svg class="s2-svg" viewBox="0 0 1080 1920" data-layout-ignore>
+        <g id="s2-yantra-outer">
+          <circle cx="540" cy="770" r="345" fill="none" stroke="#00D4FF" stroke-opacity="0.52" stroke-width="3" stroke-dasharray="18 14" />
+          <polygon points="540,425 838,940 242,940" fill="none" stroke="#00D4FF" stroke-opacity="0.32" stroke-width="3" />
+        </g>
+        <g id="s2-yantra-inner">
+          <circle cx="540" cy="770" r="265" fill="none" stroke="#FFD147" stroke-opacity="0.50" stroke-width="3" stroke-dasharray="8 12" />
+          <polygon points="540,1035 770,635 310,635" fill="none" stroke="#FFD147" stroke-opacity="0.30" stroke-width="3" />
+        </g>
+      </svg>
+
+      <!-- Layer 3: Proper Godly Shiva Masked Smoothly over the Nebula -->
+      <div id="s2-shiva-wrap" class="s2-shiva-wrap" data-layout-ignore>
+        <img id="s2-shiva-img" class="s2-shiva-art" src="assets/scenes/scene-02-shiva-meditation.jpg" alt="Epic Lord Shiva meditating in the universe" data-layout-ignore />
+      </div>
+      <div id="s2-halo-pulse" class="s2-halo-pulse" data-layout-ignore></div>
+
+      <!-- Layer 4: Foreground Cyan Orbital Path & Crescent-Moon Callout Arc -->
+      <svg class="s2-svg" viewBox="0 0 1080 1920" data-layout-ignore>
+        <ellipse id="s2-fg-orbit" cx="540" cy="860" rx="400" ry="115" fill="none" stroke="#00D4FF" stroke-opacity="0.45" stroke-width="3" stroke-dasharray="22 14" />
+        <path id="s2-pointer" d="M 380 415 L 470 505 L 552 552" fill="none" stroke="#00D4FF" stroke-width="3" stroke-dasharray="240" stroke-dashoffset="240" />
+        <circle id="s2-glint" cx="540" cy="635" r="24" fill="#FFD147" opacity="0" />
+      </svg>
+
+      <div class="s2-scrim" data-layout-ignore></div>
+
+      <div id="s2-badge" class="char-badge">
+        <div class="badge-bar" data-layout-ignore></div>
+        <div class="badge-text">
+          <div class="badge-name">SHIVA</div>
+          <div class="badge-sub">INFINITE STILLNESS</div>
+        </div>
+      </div>
+
+      <div id="s2-flash" class="s2-flash" data-layout-ignore></div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    // Golden portal transition fade-out
+    tl.fromTo("#s2-flash", { opacity: 0.92 }, { opacity: 0, duration: 0.35, ease: "power2.out" }, 0);
+
+    // Parallax nebula backdrop drift vs levitating godly Shiva
+    tl.fromTo("#s2-nebula", { scale: 1.10, x: 18 }, { scale: 1.02, x: -18, duration: 7.5, ease: "none" }, 0);
+    tl.fromTo("#s2-shiva-img", { scale: 1.02, y: 12 }, { scale: 1.08, y: -12, duration: 4.0, ease: "sine.inOut" }, 0);
+    tl.fromTo("#s2-shiva-img", { scale: 1.08, y: -12 }, { scale: 1.22, y: -22, duration: 0.38, ease: "power3.out", immediateRender: false }, 4.0);
+    tl.fromTo("#s2-shiva-img", { scale: 1.22, y: -22 }, { scale: 1.26, y: -26, duration: 3.12, ease: "none", immediateRender: false }, 4.38);
+
+    // Additive aura breathing glow
+    tl.fromTo("#s2-halo-pulse", { opacity: 0.35, scale: 0.94 }, { opacity: 0.85, scale: 1.10, duration: 3.7, ease: "sine.inOut", yoyo: true, repeat: 1 }, 0);
+
+    // Counter-rotating sacred geometry & foreground orbit
+    tl.fromTo("#s2-yantra-outer", { rotation: 0, svgOrigin: "540 770" }, { rotation: 110, duration: 7.5, ease: "none" }, 0);
+    tl.fromTo("#s2-yantra-inner", { rotation: 0, svgOrigin: "540 770" }, { rotation: -140, duration: 7.5, ease: "none" }, 0);
+    tl.fromTo("#s2-fg-orbit", { rotation: -10, svgOrigin: "540 860" }, { rotation: 8, duration: 7.5, ease: "sine.inOut" }, 0);
+
+    // Clean badge + pointer reveal, then graceful exit after beat 2
+    tl.fromTo("#s2-badge", { opacity: 0, x: -32 }, { opacity: 1, x: 0, duration: 0.4, ease: "back.out(1.4)" }, 0.35);
+    tl.fromTo("#s2-pointer", { strokeDashoffset: 240 }, { strokeDashoffset: 0, duration: 0.5, ease: "power2.out" }, 0.65);
+    tl.to("#s2-pointer", { opacity: 0, duration: 0.25 }, 3.8);
+    tl.to("#s2-badge", { opacity: 0, x: -20, duration: 0.3, ease: "power2.in" }, 5.4);
+
+    // Punch-in glint on beat 2 ("timeless meditation")
+    tl.fromTo("#s2-glint", { opacity: 0, scale: 0.3, svgOrigin: "540 635" }, { opacity: 0.9, scale: 1.8, duration: 0.3, ease: "power3.out" }, 4.0);
+    tl.to("#s2-glint", { opacity: 0, scale: 2.6, duration: 0.6, ease: "power2.out" }, 4.3);
+
+    window.__timelines["scene-02-shiva"] = tl;
+  </script>
+</template>

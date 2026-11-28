@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none">
+  <title>Mahagata Minimal Monogram Seal — Burnished Gold</title>
+  <!-- Outer Carved Seal Ring -->
+  <circle cx="128" cy="128" r="114" stroke="#C89B3C" stroke-width="5" />
+  <circle cx="128" cy="128" r="102" stroke="#8C6D3F" stroke-width="1.75" stroke-dasharray="4 5" />
+  <!-- Cardinal Heritage Ticks -->
+  <line x1="128" y1="14" x2="128" y2="26" stroke="#C89B3C" stroke-width="3" stroke-linecap="round" />
+  <line x1="128" y1="230" x2="128" y2="242" stroke="#C89B3C" stroke-width="3" stroke-linecap="round" />
+  <line x1="14" y1="128" x2="26" y2="128" stroke="#C89B3C" stroke-width="3" stroke-linecap="round" />
+  <line x1="230" y1="128" x2="242" y2="128" stroke="#C89B3C" stroke-width="3" stroke-linecap="round" />
+  <!-- Engraved Sun-Arch + Monogram "M" -->
+  <path d="M68 174V94L128 144L188 94V174" stroke="#C89B3C" stroke-width="10" stroke-linecap="square" stroke-linejoin="miter" />
+  <!-- Bindu / Apex Diamond -->
+  <polygon points="128,58 136,70 128,82 120,70" fill="#B85032" stroke="#C89B3C" stroke-width="2" />
+  <!-- Base Anchor Line -->
+  <line x1="56" y1="186" x2="200" y2="186" stroke="#C89B3C" stroke-width="3" stroke-linecap="round" />
+</svg>

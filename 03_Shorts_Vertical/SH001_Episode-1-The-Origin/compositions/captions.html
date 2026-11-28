@@ -1,0 +1,110 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: visible;
+    }
+    .cap-stage {
+      position: absolute;
+      inset: 0;
+      overflow: visible;
+      pointer-events: none;
+    }
+    .cap-group {
+      position: absolute;
+      left: 120px;
+      width: 768px;
+      bottom: 700px;
+      text-align: center;
+      font-family: "Inter", sans-serif;
+      font-size: 44px;
+      font-weight: 600;
+      line-height: 1.28;
+      letter-spacing: 0.01em;
+      color: #F2E9D8;
+      text-shadow: 0 4px 18px rgba(20, 18, 16, 0.96), 0 1px 4px rgba(20, 18, 16, 0.98);
+      overflow: visible;
+    }
+    .hl-gold {
+      display: inline-block;
+      color: #C89B3C;
+      font-weight: 700;
+    }
+    .hl-terra {
+      display: inline-block;
+      color: #B85032;
+      font-weight: 700;
+    }
+  </style>
+  <div data-hf-id="hf-zwue" id="root" data-composition-id="captions-track" data-width="1080" data-height="1920">
+    <div data-hf-id="hf-7hvf" id="captions-stage" class="clip cap-stage" data-start="0" data-duration="60">
+      <!-- Scene 1 (vo-01 @ 0.25s, dur 8.34s) -->
+      <div data-hf-id="hf-pmvp" id="c1" class="cap-group">Before <span data-hf-id="hf-fe2p" class="hl-gold">time</span>, before stars,</div>
+      <div data-hf-id="hf-daou" id="c2" class="cap-group">before even the gods existed…</div>
+      <div data-hf-id="hf-ev3z" id="c3" class="cap-group">the universe was <span data-hf-id="hf-2qm8" class="hl-gold">silent and dark</span>.</div>
+
+      <!-- Scene 2 (vo-02 @ 9.40s, dur 7.34s) -->
+      <div data-hf-id="hf-vygg" id="c4" class="cap-group">In that infinite stillness sat <span data-hf-id="hf-8tgj" class="hl-gold">Shiva</span>—</div>
+      <div data-hf-id="hf-p1ml" id="c5" class="cap-group">absorbed in timeless meditation,</div>
+      <div data-hf-id="hf-r7w6" id="c6" class="cap-group">beyond form and creation.</div>
+
+      <!-- Scene 3 (vo-03 @ 18.00s, dur 8.23s) -->
+      <div data-hf-id="hf-uyru" id="c7" class="cap-group">Until <span data-hf-id="hf-cgio" class="hl-terra">Adi Shakti</span>,</div>
+      <div data-hf-id="hf-uflw" id="c8" class="cap-group">the primordial cosmic energy, stirred—</div>
+      <div data-hf-id="hf-55fp" id="c9" class="cap-group">awakening the desire for <span data-hf-id="hf-12yi" class="hl-gold">life</span>.</div>
+
+      <!-- Scene 4 (vo-04 @ 27.50s, dur 13.33s) -->
+      <div data-hf-id="hf-u3a6" id="c10" class="cap-group">To give form to that energy,</div>
+      <div data-hf-id="hf-1wt8" id="c11" class="cap-group">Shiva rose and began the <span data-hf-id="hf-1lbt" class="hl-terra">Tandava</span>—</div>
+      <div data-hf-id="hf-z0uw" id="c12" class="cap-group">the fierce dance of rhythm and motion.</div>
+      <div data-hf-id="hf-vzu3" id="c13" class="cap-group">Every beat of his <span data-hf-id="hf-5s1c" class="hl-gold">damaru</span></div>
+      <div data-hf-id="hf-i0r8" id="c14" class="cap-group">sparked galaxies into existence.</div>
+
+      <!-- Scene 5 (vo-05 @ 42.00s, dur 8.70s) -->
+      <div data-hf-id="hf-fk80" id="c15" class="cap-group">And beside him, Shakti danced the <span data-hf-id="hf-gw6i" class="hl-gold">Lasya</span>—</div>
+      <div data-hf-id="hf-bmxy" id="c16" class="cap-group">the gentle, nurturing rhythm</div>
+      <div data-hf-id="hf-yypl" id="c17" class="cap-group">that breathed beauty and balance into creation.</div>
+
+      <!-- Scene 6 (vo-06 @ 51.40s, dur 7.62s) -->
+      <div data-hf-id="hf-17ad" id="c18" class="cap-group">Their dance turned <span data-hf-id="hf-z5tf" class="hl-gold">silence</span> into the universe.</div>
+      <div data-hf-id="hf-5hqe" id="c19" class="cap-group">Follow for the next untold story.</div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    const cues = [
+      ["#c1", 0.25, 2.45],
+      ["#c2", 2.50, 4.65],
+      ["#c3", 4.70, 8.65],
+      ["#c4", 9.40, 12.25],
+      ["#c5", 12.30, 14.75],
+      ["#c6", 14.80, 16.95],
+      ["#c7", 18.00, 19.65],
+      ["#c8", 19.70, 22.75],
+      ["#c9", 22.80, 26.40],
+      ["#c10", 27.50, 29.20],
+      ["#c11", 29.25, 32.05],
+      ["#c12", 32.10, 36.75],
+      ["#c13", 36.80, 38.75],
+      ["#c14", 38.80, 41.00],
+      ["#c15", 42.00, 45.05],
+      ["#c16", 45.10, 48.25],
+      ["#c17", 48.30, 50.85],
+      ["#c18", 51.40, 56.25],
+      ["#c19", 56.30, 59.50],
+    ];
+
+    for (const [sel, start, end] of cues) {
+      tl.set(sel, { opacity: 0, visibility: "hidden" }, 0);
+      tl.set(sel, { visibility: "visible" }, start);
+      tl.fromTo(sel, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.16, ease: "power3.out" }, start);
+      tl.to(sel, { opacity: 0, duration: 0.12, ease: "power2.in" }, end - 0.12);
+      tl.set(sel, { opacity: 0, visibility: "hidden" }, end);
+    }
+
+    window.__timelines["captions-track"] = tl;
+  </script>
+</template>

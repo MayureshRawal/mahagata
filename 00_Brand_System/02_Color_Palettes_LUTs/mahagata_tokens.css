@@ -1,0 +1,26 @@
+:root {
+  /* Mahagata — Sacred Charcoal & Burnished Gold */
+  --mh-charcoal: #141210;
+  --mh-umber: #1E1916;
+  --mh-parchment: #F2E9D8;
+  --mh-ivory: #DDD0B8;
+  --mh-gold: #C89B3C;
+  --mh-terracotta: #B85032;
+  --mh-bronze: #8C6D3F;
+
+  /* Dual-Script Font Stacks */
+  --mh-font-display: 'Cinzel', 'Noto Serif Devanagari', Georgia, serif;
+  --mh-font-editorial: 'Cormorant Garamond', 'Noto Serif Devanagari', Georgia, serif;
+  --mh-font-caption: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+
+  /* Locked Reference Editing Style Extension (2026-11-28) */
+  --mh-ref-void: #080818;
+  --mh-ref-indigo: #181828;
+  --mh-ref-slate: #3C6C9C;
+  --mh-ref-gold-bright: #F5B82E;
+  --mh-ref-gold-soft: #E6C46D;
+  --mh-ref-gold-bar: #E5B84B;
+  --mh-ref-crimson: #C93B2B;
+  --mh-ref-panel-bg: rgba(8, 10, 18, 0.78);
+  --mh-ref-font-caption: 'Inter', 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+}

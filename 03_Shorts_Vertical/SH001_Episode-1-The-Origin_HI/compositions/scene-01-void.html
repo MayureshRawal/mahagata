@@ -1,0 +1,59 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #141210;
+    }
+    .s1-frame {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .s1-art {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .s1-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 42%, rgba(20, 18, 16, 0) 35%, rgba(20, 18, 16, 0.72) 100%);
+      pointer-events: none;
+    }
+    .s1-scrim {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 46%;
+      background: linear-gradient(to top, rgba(20, 18, 16, 0.88) 0%, rgba(20, 18, 16, 0) 100%);
+      pointer-events: none;
+    }
+    .s1-wash {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 42%, rgba(200, 155, 60, 0.36) 0%, rgba(20, 18, 16, 0.92) 78%);
+      pointer-events: none;
+    }
+  </style>
+  <div id="root" data-composition-id="scene-01-void" data-width="1080" data-height="1920">
+    <div id="s1-wrap" class="clip s1-frame" data-start="0" data-duration="10">
+      <img id="s1-img" class="s1-art" src="assets/scenes/scene-01-void.jpg" alt="Primordial golden spark in cosmic void" data-layout-allow-overflow />
+      <div class="s1-vignette" data-layout-ignore></div>
+      <div class="s1-scrim" data-layout-ignore></div>
+      <div id="s1-wash" class="s1-wash" data-layout-ignore></div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s1-img", { scale: 1.02 }, { scale: 1.14, duration: 10, ease: "sine.inOut" }, 0);
+    tl.fromTo("#s1-wash", { opacity: 0 }, { opacity: 0, duration: 9.4 }, 0);
+    tl.fromTo("#s1-wash", { opacity: 0 }, { opacity: 0.85, duration: 0.6, ease: "power2.in", immediateRender: false }, 9.4);
+    window.__timelines["scene-01-void"] = tl;
+  </script>
+</template>

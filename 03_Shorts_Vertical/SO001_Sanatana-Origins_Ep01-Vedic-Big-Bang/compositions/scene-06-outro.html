@@ -1,0 +1,176 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Montserrat";
+      src: url("assets/fonts/Montserrat-Bold.otf") format("opentype");
+      font-weight: 700;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: "Montserrat";
+      src: url("assets/fonts/Montserrat-ExtraBold.otf") format("opentype");
+      font-weight: 800;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: "Montserrat";
+      src: url("assets/fonts/Montserrat-Black.otf") format("opentype");
+      font-weight: 900;
+      font-style: normal;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #030612;
+    }
+    .s6-stage {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .s6-inner {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .s6-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    /* Ramayana IMAX Cyan vs Crimson-Gold Storm Lighting */
+    .galaxian-clash {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 18% 45%, rgba(0, 212, 255, 0.38) 0%, transparent 50%),
+                  radial-gradient(circle at 82% 48%, rgba(255, 110, 20, 0.42) 0%, transparent 52%);
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+    .s6-canvas {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+    .s6-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 45%, rgba(3, 6, 18, 0.20) 25%, rgba(3, 6, 18, 0.86) 100%);
+      pointer-events: none;
+    }
+    .s6-lockup {
+      position: absolute;
+      left: 110px;
+      width: 860px;
+      top: 500px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 18px;
+      pointer-events: none;
+    }
+    .s6-seal {
+      width: 108px;
+      height: 108px;
+      filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.95));
+    }
+    .s6-series {
+      font-family: "Montserrat", sans-serif;
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #F6C957;
+      text-shadow:
+        0 3px 8px rgba(0, 0, 0, 0.98),
+        0 8px 24px rgba(0, 0, 0, 0.94);
+    }
+    .s6-rule {
+      width: 300px;
+      height: 3px;
+      background: linear-gradient(90deg, rgba(246, 201, 87, 0) 0%, #F6C957 50%, rgba(246, 201, 87, 0) 100%);
+    }
+    .s6-part2 {
+      font-family: "Montserrat", sans-serif;
+      font-size: 68px;
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      text-shadow:
+        0 4px 10px rgba(0, 0, 0, 0.99),
+        0 10px 28px rgba(0, 0, 0, 0.96),
+        0 18px 50px rgba(0, 0, 0, 0.90);
+    }
+  </style>
+  <div id="root" data-composition-id="scene-06-outro" data-width="1080" data-height="1920">
+    <div id="s6-wrap" class="clip s6-stage" data-start="0" data-duration="10">
+      <div id="s6-inner" class="s6-inner">
+        <img id="s6-bg" class="s6-bg" src="assets/scenes/so-06-outro.jpg" alt="Storm clouds clashing against golden cosmic horizon" data-layout-ignore />
+        <div class="galaxian-clash" data-layout-ignore></div>
+        <canvas id="s6-embers" class="s6-canvas" width="1080" height="1920" data-layout-ignore></canvas>
+        <div class="s6-vignette" data-layout-ignore></div>
+
+        <div class="s6-lockup">
+          <img id="s6-seal" class="s6-seal" src="assets/logos/mahagata_seal_gold.svg" alt="Sanatana Origins seal" />
+          <div id="s6-series" class="s6-series">SANATANA ORIGINS</div>
+          <div id="s6-rule" class="s6-rule" data-layout-ignore></div>
+          <div id="s6-part2" class="s6-part2">PART 2: MADHU &amp; KAITABHA</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    // Seeded rising floating cyan & gold embers
+    const canvas = document.getElementById("s6-embers");
+    const ctx = canvas.getContext("2d");
+    const embers = [];
+    for (let i = 0; i < 65; i++) {
+      const h1 = Math.sin(i * 23.11) * 41231.5;
+      const h2 = Math.sin(i * 61.97) * 29311.2;
+      embers.push({
+        x: (h1 - Math.floor(h1)) * 1080,
+        y0: (h2 - Math.floor(h2)) * 1920,
+        speed: 180 + (i % 5) * 45,
+        cyan: i % 3 === 0,
+        rad: 1.8 + (i % 3) * 1.1,
+      });
+    }
+    const state = { p: 0 };
+    function draw() {
+      ctx.clearRect(0, 0, 1080, 1920);
+      for (const e of embers) {
+        let y = (e.y0 - state.p * e.speed) % 1920;
+        if (y < 0) y += 1920;
+        ctx.globalAlpha = 0.72;
+        ctx.fillStyle = e.cyan ? "#00D4FF" : "#FFD147";
+        ctx.beginPath();
+        ctx.arc(e.x, y, e.rad, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+    tl.to(state, { p: 1, duration: 9.5, ease: "none", onUpdate: draw }, 0);
+    draw();
+
+    tl.fromTo("#s6-bg", { scale: 1.02 }, { scale: 1.10, duration: 9.2, ease: "none" }, 0);
+    tl.fromTo("#s6-seal", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.4)" }, 0.35);
+    tl.fromTo("#s6-series", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.55);
+    tl.fromTo("#s6-rule", { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: 0.35, ease: "power3.out" }, 0.7);
+    tl.fromTo("#s6-part2", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 0.85);
+    tl.to("#s6-inner", { opacity: 0, duration: 0.75, ease: "power2.in" }, 9.2);
+
+    window.__timelines["scene-06-outro"] = tl;
+  </script>
+</template>

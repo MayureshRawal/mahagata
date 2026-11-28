@@ -1,0 +1,120 @@
+{
+  "audio": "assets/audio/vo-05.wav",
+  "language": "en",
+  "words": [
+    {
+      "text": "And",
+      "start": 0.02,
+      "end": 0.12,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "beside",
+      "start": 0.16,
+      "end": 0.6,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "him,",
+      "start": 0.66,
+      "end": 0.82,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "Shakti",
+      "start": 1.24,
+      "end": 1.62,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "danced",
+      "start": 1.74,
+      "end": 2.1,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "the",
+      "start": 2.14,
+      "end": 2.24,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "Lasya,",
+      "start": 2.3,
+      "end": 2.76,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "the",
+      "start": 3.28,
+      "end": 3.38,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "gentle,",
+      "start": 3.46,
+      "end": 3.9,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "nurturing",
+      "start": 4.2,
+      "end": 4.66,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "rhythm",
+      "start": 4.7,
+      "end": 5,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "that",
+      "start": 5.06,
+      "end": 5.2,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "breathed",
+      "start": 5.28,
+      "end": 5.66,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "life,",
+      "start": 5.76,
+      "end": 6.1,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "beauty,",
+      "start": 6.4,
+      "end": 6.8,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "and",
+      "start": 7.02,
+      "end": 7.12,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "balance",
+      "start": 7.2,
+      "end": 7.62,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "into",
+      "start": 7.7,
+      "end": 7.88,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "creation",
+      "start": 7.94,
+      "end": 8.56,
+      "speaker": "speaker_0"
+    }
+  ]
+}

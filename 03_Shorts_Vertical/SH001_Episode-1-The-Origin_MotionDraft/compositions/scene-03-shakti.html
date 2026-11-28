@@ -1,0 +1,214 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0A0E27;
+    }
+    .s3-stage {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .s3-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 42%, #3D1248 0%, #190D33 55%, #0A0E27 100%);
+    }
+    .s3-svg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+    .s3-card {
+      position: absolute;
+      left: 120px;
+      top: 295px;
+      background: rgba(34, 12, 52, 0.90);
+      border-left: 6px solid #FF2E93;
+      border-radius: 12px;
+      padding: 14px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      pointer-events: none;
+    }
+    .s3-title {
+      font-family: "Outfit", sans-serif;
+      font-size: 40px;
+      font-weight: 700;
+      color: #FFD147;
+    }
+    .s3-sub {
+      font-family: "Space Mono", monospace;
+      font-size: 28px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+    /* Infographics Energy Meter */
+    .s3-gauge {
+      position: absolute;
+      right: 196px;
+      top: 300px;
+      width: 260px;
+      background: rgba(34, 12, 52, 0.90);
+      border: 2px solid #FFD147;
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .s3-spark-tag {
+      position: absolute;
+      right: 196px;
+      top: 410px;
+      background: rgba(255, 46, 147, 0.90);
+      color: #FFFFFF;
+      border-radius: 12px;
+      padding: 8px 16px;
+      font-family: "Space Mono", monospace;
+      font-size: 28px;
+      font-weight: 700;
+      pointer-events: none;
+    }
+    .gauge-label {
+      font-family: "Space Mono", monospace;
+      font-size: 28px;
+      font-weight: 700;
+      color: #FFD147;
+    }
+    .gauge-track {
+      width: 100%;
+      height: 16px;
+      background: #1B1238;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .gauge-fill {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to right, #FF2E93, #FFD147);
+      transform-origin: left center;
+    }
+  </style>
+  <div id="root" data-composition-id="scene-03-shakti" data-width="1080" data-height="1920">
+    <div id="s3-wrap" class="clip s3-stage" data-start="0" data-duration="8">
+      <div class="s3-bg" data-layout-ignore></div>
+
+      <svg class="s3-svg" viewBox="0 0 1080 1920" data-layout-ignore>
+        <defs>
+          <radialGradient id="s3-burst-grad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFD147" stop-opacity="0.72" />
+            <stop offset="45%" stop-color="#FF2E93" stop-opacity="0.38" />
+            <stop offset="100%" stop-color="#0A0E27" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="s3-sari-grad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FF6B2B" />
+            <stop offset="55%" stop-color="#FF2E93" />
+            <stop offset="100%" stop-color="#FFD147" />
+          </linearGradient>
+        </defs>
+
+        <g id="s3-cam">
+          <circle id="s3-glow" cx="540" cy="760" r="380" fill="url(#s3-burst-grad)" />
+
+          <!-- Swirling vector galaxy spirals drawing outward -->
+          <g id="s3-spirals">
+            <path id="sp-1" d="M 540 760 C 660 720, 740 600, 820 510 C 865 460, 880 420, 860 390" fill="none" stroke="#FFD147" stroke-width="6" stroke-linecap="round" stroke-dasharray="520" stroke-dashoffset="520" />
+            <path id="sp-2" d="M 540 760 C 410 800, 320 920, 230 1010 C 180 1060, 175 1100, 200 1120" fill="none" stroke="#FF2E93" stroke-width="6" stroke-linecap="round" stroke-dasharray="520" stroke-dashoffset="520" />
+            <path id="sp-3" d="M 540 760 C 440 660, 300 620, 220 530" fill="none" stroke="#00D4FF" stroke-width="5" stroke-linecap="round" stroke-dasharray="420" stroke-dashoffset="420" />
+            <path id="sp-4" d="M 540 760 C 640 860, 780 900, 860 990" fill="none" stroke="#FFD147" stroke-width="5" stroke-linecap="round" stroke-dasharray="420" stroke-dashoffset="420" />
+          </g>
+
+          <!-- Orbiting Kurzgesagt style flat-vector planets popping out -->
+          <g id="s3-planets">
+            <circle id="pl-1" cx="250" cy="545" r="34" fill="#00D4FF" stroke="#FFFFFF" stroke-width="3" />
+            <g id="pl-2">
+              <circle cx="825" cy="535" r="40" fill="#FF6B2B" />
+              <ellipse cx="825" cy="535" rx="68" ry="16" fill="none" stroke="#FFD147" stroke-width="5" />
+            </g>
+            <circle id="pl-3" cx="240" cy="960" r="28" fill="#2CE8A2" />
+            <circle id="pl-4" cx="810" cy="940" r="36" fill="#FFD147" />
+          </g>
+
+          <!-- Geometric Flat-Vector Adi Shakti Figure -->
+          <g id="s3-goddess">
+            <!-- Flowing celestial hair + crimson veil -->
+            <path d="M 480 610 C 370 550, 320 620, 290 670 C 360 665, 430 695, 480 680 Z" fill="#FF2E93" opacity="0.9" />
+            <path d="M 600 610 C 710 550, 760 620, 790 670 C 720 665, 650 695, 600 680 Z" fill="#FF6B2B" opacity="0.9" />
+
+            <!-- Graceful swirling drape skirt -->
+            <path d="M 490 795 C 430 905, 385 1020, 445 1085 C 520 1110, 620 1075, 670 1010 C 635 935, 600 840, 590 795 Z" fill="url(#s3-sari-grad)" stroke="#FFD147" stroke-width="4" />
+            <!-- Waist sash + torso -->
+            <path d="M 495 695 L 585 695 L 592 795 L 488 795 Z" fill="#29124A" stroke="#FFD147" stroke-width="4" />
+            <!-- Raised cosmic arms creating orbs -->
+            <path d="M 495 715 C 430 690, 385 620, 360 570" fill="none" stroke="#FFD147" stroke-width="18" stroke-linecap="round" />
+            <path d="M 585 715 C 650 690, 695 620, 720 570" fill="none" stroke="#FFD147" stroke-width="18" stroke-linecap="round" />
+            <!-- Energy orbs in palms -->
+            <circle id="s3-orb-l" cx="355" cy="560" r="26" fill="#00D4FF" stroke="#FFFFFF" stroke-width="4" />
+            <circle id="s3-orb-r" cx="725" cy="560" r="26" fill="#FFD147" stroke="#FFFFFF" stroke-width="4" />
+
+            <!-- Crown, Halo & Head -->
+            <circle cx="540" cy="615" r="78" fill="none" stroke="#FFD147" stroke-width="4" stroke-dasharray="10 8" />
+            <polygon points="540,515 568,575 512,575" fill="#FFD147" />
+            <circle cx="540" cy="625" r="46" fill="#29124A" stroke="#FFD147" stroke-width="4" />
+            <circle cx="540" cy="615" r="7" fill="#FF2E93" />
+          </g>
+        </g>
+      </svg>
+
+      <div id="s3-card" class="s3-card">
+        <div class="s3-title">ADI SHAKTI</div>
+        <div class="s3-sub">PRIMORDIAL ENERGY</div>
+      </div>
+
+      <div id="s3-gauge" class="s3-gauge">
+        <div class="gauge-label">ENERGY • 100%</div>
+        <div class="gauge-track" data-layout-ignore>
+          <div id="s3-gauge-fill" class="gauge-fill" data-layout-ignore></div>
+        </div>
+      </div>
+
+      <div id="s3-spark-tag" class="s3-spark-tag">GALAXIES +4</div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    // Energy iris burst & goddess ascent
+    tl.fromTo("#s3-glow", { scale: 0.2, opacity: 0, svgOrigin: "540 760" }, { scale: 1.15, opacity: 1, duration: 0.6, ease: "power3.out" }, 0);
+    tl.fromTo("#s3-goddess", { y: 90, opacity: 0, scale: 0.85, svgOrigin: "540 780" }, { y: 0, opacity: 1, scale: 1, duration: 0.7, ease: "back.out(1.35)" }, 0.1);
+    tl.fromTo("#s3-goddess", { y: 0 }, { y: -16, duration: 3.4, ease: "sine.inOut", yoyo: true, repeat: 1, immediateRender: false }, 0.8);
+
+    // Spirals draw cleanly out from center + rotate
+    tl.fromTo("#sp-1", { strokeDashoffset: 520 }, { strokeDashoffset: 0, duration: 1.2, ease: "power2.out" }, 0.25);
+    tl.fromTo("#sp-2", { strokeDashoffset: 520 }, { strokeDashoffset: 0, duration: 1.2, ease: "power2.out" }, 0.40);
+    tl.fromTo("#sp-3", { strokeDashoffset: 420 }, { strokeDashoffset: 0, duration: 1.1, ease: "power2.out" }, 0.60);
+    tl.fromTo("#sp-4", { strokeDashoffset: 420 }, { strokeDashoffset: 0, duration: 1.1, ease: "power2.out" }, 0.75);
+    tl.fromTo("#s3-spirals", { rotation: 0, svgOrigin: "540 760" }, { rotation: 48, duration: 8.0, ease: "none" }, 0);
+
+    // Pop in orbiting planets with elastic overshoot
+    tl.fromTo("#pl-1", { scale: 0, svgOrigin: "250 545" }, { scale: 1, duration: 0.5, ease: "elastic.out(1, 0.55)" }, 1.2);
+    tl.fromTo("#pl-2", { scale: 0, svgOrigin: "825 535" }, { scale: 1, duration: 0.55, ease: "elastic.out(1, 0.55)" }, 1.6);
+    tl.fromTo("#pl-3", { scale: 0, svgOrigin: "240 960" }, { scale: 1, duration: 0.5, ease: "elastic.out(1, 0.55)" }, 2.0);
+    tl.fromTo("#pl-4", { scale: 0, svgOrigin: "810 940" }, { scale: 1, duration: 0.55, ease: "elastic.out(1, 0.55)" }, 2.4);
+
+    // Infographic badge + animated energy fill bar
+    tl.fromTo("#s3-card", { opacity: 0, x: -35 }, { opacity: 1, x: 0, duration: 0.4, ease: "back.out(1.4)" }, 0.35);
+    tl.fromTo("#s3-gauge", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.4)" }, 0.55);
+    tl.fromTo("#s3-gauge-fill", { scaleX: 0.05 }, { scaleX: 1, duration: 3.4, ease: "power2.out" }, 0.8);
+
+    // Snap punch-in on beat 2 ("igniting the cosmic desire for creation") + second-half micro-event
+    tl.fromTo("#s3-cam", { scale: 1, svgOrigin: "540 740" }, { scale: 1.16, duration: 0.35, ease: "power3.out" }, 3.8);
+    tl.fromTo("#s3-orb-l", { scale: 1, svgOrigin: "355 560" }, { scale: 1.45, duration: 0.4, ease: "back.out(1.6)" }, 3.85);
+    tl.fromTo("#s3-orb-r", { scale: 1, svgOrigin: "725 560" }, { scale: 1.45, duration: 0.4, ease: "back.out(1.6)" }, 3.85);
+    tl.fromTo("#s3-spark-tag", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.5)" }, 5.6);
+
+    window.__timelines["scene-03-shakti"] = tl;
+  </script>
+</template>

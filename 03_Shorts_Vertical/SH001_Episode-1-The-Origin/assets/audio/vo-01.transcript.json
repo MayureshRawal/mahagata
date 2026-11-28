@@ -1,0 +1,108 @@
+{
+  "audio": "assets/audio/vo-01.wav",
+  "language": "en",
+  "words": [
+    {
+      "text": "Before",
+      "start": 0.04,
+      "end": 0.34,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "time,",
+      "start": 0.46,
+      "end": 0.84,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "before",
+      "start": 1.1,
+      "end": 1.44,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "stars,",
+      "start": 1.54,
+      "end": 2.02,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "before",
+      "start": 2.4,
+      "end": 2.7,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "even",
+      "start": 2.8,
+      "end": 2.98,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "the",
+      "start": 3.04,
+      "end": 3.14,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "gods",
+      "start": 3.2,
+      "end": 3.48,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "existed,",
+      "start": 3.54,
+      "end": 4.12,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "the",
+      "start": 4.62,
+      "end": 4.7,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "entire",
+      "start": 4.74,
+      "end": 5.24,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "universe",
+      "start": 5.32,
+      "end": 5.82,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "was",
+      "start": 5.9,
+      "end": 6.04,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "completely",
+      "start": 6.08,
+      "end": 6.7,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "silent",
+      "start": 6.78,
+      "end": 7.26,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "and",
+      "start": 7.58,
+      "end": 7.7,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "dark.",
+      "start": 7.78,
+      "end": 8.24,
+      "speaker": "speaker_0"
+    }
+  ]
+}

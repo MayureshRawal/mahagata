@@ -1,0 +1,110 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: visible;
+    }
+    .cap-stage {
+      position: absolute;
+      inset: 0;
+      overflow: visible;
+      pointer-events: none;
+    }
+    .cap-group {
+      position: absolute;
+      left: 120px;
+      width: 768px;
+      bottom: 700px;
+      text-align: center;
+      font-family: "Inter", sans-serif;
+      font-size: 44px;
+      font-weight: 600;
+      line-height: 1.28;
+      letter-spacing: 0.01em;
+      color: #F2E9D8;
+      text-shadow: 0 4px 18px rgba(20, 18, 16, 0.96), 0 1px 4px rgba(20, 18, 16, 0.98);
+      overflow: visible;
+    }
+    .hl-gold {
+      display: inline-block;
+      color: #C89B3C;
+      font-weight: 700;
+    }
+    .hl-terra {
+      display: inline-block;
+      color: #B85032;
+      font-weight: 700;
+    }
+  </style>
+  <div id="root" data-composition-id="captions-track" data-width="1080" data-height="1920">
+    <div id="captions-stage" class="clip cap-stage" data-start="0" data-duration="64">
+      <!-- Scene 1 (vo-01 @ 0.25s, dur 9.32s) -->
+      <div id="c1" class="cap-group"><span class="hl-gold">Samay</span> se pehle, taaron se pehle,</div>
+      <div id="c2" class="cap-group">devtaon ke astitva se bhi pehle…</div>
+      <div id="c3" class="cap-group">poora brahmand <span class="hl-gold">shant aur andhkar</span> mein tha.</div>
+
+      <!-- Scene 2 (vo-02 @ 10.40s, dur 7.70s) -->
+      <div id="c4" class="cap-group">Us anant sannate mein <span class="hl-gold">Shiva</span> baithe the—</div>
+      <div id="c5" class="cap-group">samay, roop aur srishti se pare,</div>
+      <div id="c6" class="cap-group">gehre <span class="hl-gold">dhyan</span> mein leen.</div>
+
+      <!-- Scene 3 (vo-03 @ 18.90s, dur 9.24s) -->
+      <div id="c7" class="cap-group">Jab tak <span class="hl-terra">Adi Shakti</span>,</div>
+      <div id="c8" class="cap-group">brahmand ki aadi oorja, jaagrit nahi hui—</div>
+      <div id="c9" class="cap-group">jinhone srishti ke <span class="hl-gold">jeevant</span> hone ki ichha jagayi.</div>
+
+      <!-- Scene 4 (vo-04 @ 29.00s, dur 13.55s) -->
+      <div id="c10" class="cap-group">Us oorja ko aakar dene ke liye,</div>
+      <div id="c11" class="cap-group">Shiva uthe aur <span class="hl-terra">Tandav</span> aarambh kiya—</div>
+      <div id="c12" class="cap-group">lay, kampan aur gati ka prachand nritya.</div>
+      <div id="c13" class="cap-group">Unke <span class="hl-gold">damaru</span> ki har taal se</div>
+      <div id="c14" class="cap-group">aakashgangayein janm lene lagin.</div>
+
+      <!-- Scene 5 (vo-05 @ 43.40s, dur 10.24s) -->
+      <div id="c15" class="cap-group">Aur unke saath, Shakti ne <span class="hl-gold">Lasya</span> kiya—</div>
+      <div id="c16" class="cap-group">woh komal aur poshan dene wali lay,</div>
+      <div id="c17" class="cap-group">jisne srishti mein saundarya aur santulan bhar diya.</div>
+
+      <!-- Scene 6 (vo-06 @ 54.40s, dur 8.41s) -->
+      <div id="c18" class="cap-group">Unke nritya ne sannate ko <span class="hl-gold">brahmand</span> bana diya.</div>
+      <div id="c19" class="cap-group">Agli ankahi kahani ke liye follow karein.</div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    const cues = [
+      ["#c1", 0.25, 2.85],
+      ["#c2", 2.90, 5.55],
+      ["#c3", 5.60, 9.65],
+      ["#c4", 10.40, 13.45],
+      ["#c5", 13.50, 16.45],
+      ["#c6", 16.50, 18.25],
+      ["#c7", 18.90, 20.80],
+      ["#c8", 20.85, 24.75],
+      ["#c9", 24.80, 28.25],
+      ["#c10", 29.00, 31.55],
+      ["#c11", 31.60, 34.80],
+      ["#c12", 34.85, 38.45],
+      ["#c13", 38.50, 40.45],
+      ["#c14", 40.50, 42.70],
+      ["#c15", 43.40, 47.60],
+      ["#c16", 47.65, 51.35],
+      ["#c17", 51.40, 53.80],
+      ["#c18", 54.40, 60.15],
+      ["#c19", 60.20, 63.30],
+    ];
+
+    for (const [sel, start, end] of cues) {
+      tl.set(sel, { opacity: 0, visibility: "hidden" }, 0);
+      tl.set(sel, { visibility: "visible" }, start);
+      tl.fromTo(sel, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.16, ease: "power3.out" }, start);
+      tl.to(sel, { opacity: 0, duration: 0.12, ease: "power2.in" }, end - 0.12);
+      tl.set(sel, { opacity: 0, visibility: "hidden" }, end);
+    }
+
+    window.__timelines["captions-track"] = tl;
+  </script>
+</template>

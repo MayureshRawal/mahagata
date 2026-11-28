@@ -1,0 +1,274 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Montserrat";
+      src: url("assets/fonts/Montserrat-SemiBold.otf") format("opentype");
+      font-weight: 600;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: "Montserrat";
+      src: url("assets/fonts/Montserrat-Bold.otf") format("opentype");
+      font-weight: 700;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: "Montserrat";
+      src: url("assets/fonts/Montserrat-ExtraBold.otf") format("opentype");
+      font-weight: 800;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: "Montserrat";
+      src: url("assets/fonts/Montserrat-Black.otf") format("opentype");
+      font-weight: 900;
+      font-style: normal;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #030612;
+    }
+    .s1-stage {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .s1-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 46%;
+      filter: contrast(1.08) saturate(1.18);
+    }
+    /* Ramayana-inspired Cyan vs Molten Gold Galactic Mist */
+    .galaxian-glow {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 22% 48%, rgba(0, 212, 255, 0.34) 0%, transparent 48%),
+                  radial-gradient(circle at 75% 48%, rgba(255, 168, 38, 0.32) 0%, transparent 48%);
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+    .s1-canvas {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+    .s1-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 45%, rgba(3, 6, 18, 0) 32%, rgba(3, 6, 18, 0.78) 100%);
+      pointer-events: none;
+    }
+    .s1-flash {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 12% 50%, #FFFFFF 0%, #FFE49E 25%, rgba(0, 212, 255, 0) 65%);
+      pointer-events: none;
+    }
+    .s1-hero-scrim {
+      position: absolute;
+      left: 40px;
+      width: 928px;
+      top: 240px;
+      height: 270px;
+      background: radial-gradient(ellipse at center, rgba(3, 6, 18, 0.72) 0%, rgba(3, 6, 18, 0.36) 48%, rgba(3, 6, 18, 0) 76%);
+      pointer-events: none;
+    }
+    .s1-hero {
+      position: absolute;
+      left: 120px;
+      width: 768px;
+      top: 296px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+      pointer-events: none;
+    }
+    .s1-series {
+      font-family: "Montserrat", sans-serif;
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: 0.20em;
+      text-transform: uppercase;
+      color: #F6C957;
+      text-shadow:
+        0 3px 8px rgba(0, 0, 0, 0.98),
+        0 8px 24px rgba(0, 0, 0, 0.94),
+        0 0 28px rgba(246, 201, 87, 0.35);
+    }
+    .s1-ep {
+      font-family: "Montserrat", sans-serif;
+      font-size: 64px;
+      font-weight: 900;
+      line-height: 1.06;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      text-shadow:
+        0 4px 10px rgba(0, 0, 0, 0.99),
+        0 10px 28px rgba(0, 0, 0, 0.96),
+        0 18px 50px rgba(0, 0, 0, 0.90);
+    }
+    .citation-badge {
+      position: absolute;
+      left: 120px;
+      top: 298px;
+      display: flex;
+      align-items: stretch;
+      gap: 14px;
+      padding: 12px 22px 12px 14px;
+      background: rgba(3, 6, 18, 0.90);
+      border: 1px solid rgba(246, 201, 87, 0.65);
+      border-radius: 10px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.85);
+      pointer-events: none;
+    }
+    .badge-bar {
+      width: 5px;
+      background: #F6C957;
+      border-radius: 3px;
+    }
+    .citation-text {
+      font-family: "Space Mono", monospace;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #F6C957;
+    }
+    .scripture-card {
+      position: absolute;
+      left: 120px;
+      width: 768px;
+      top: 378px;
+      padding: 10px;
+      background: rgba(6, 11, 24, 0.94);
+      border: 1px solid rgba(246, 201, 87, 0.55);
+      border-radius: 14px;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.92);
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .scripture-frame {
+      position: relative;
+      width: 100%;
+      height: 310px;
+      overflow: hidden;
+      border-radius: 8px;
+    }
+    .scripture-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 45%;
+      filter: contrast(1.06) sepia(0.14);
+    }
+    .scripture-meta {
+      padding: 10px 6px 4px 6px;
+      font-family: "Montserrat", sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #F6C957;
+      text-align: center;
+    }
+  </style>
+  <div id="root" data-composition-id="scene-01-hook" data-width="1080" data-height="1920">
+    <div id="s1-wrap" class="clip s1-stage" data-start="0" data-duration="13.5">
+      <img id="s1-bg" class="s1-bg" src="assets/scenes/so-01-bigbang.jpg" alt="Big Bang singularity filaments morphing into golden sphere" data-layout-ignore />
+      <div id="s1-glow" class="galaxian-glow" data-layout-ignore></div>
+      <canvas id="s1-stars" class="s1-canvas" width="1080" height="1920" data-layout-ignore></canvas>
+      <div class="s1-vignette" data-layout-ignore></div>
+      <div id="s1-flash" class="s1-flash" data-layout-ignore></div>
+      <div id="s1-scrim" class="s1-hero-scrim" data-layout-ignore></div>
+
+      <div id="s1-hero" class="s1-hero">
+        <div class="s1-series">SANATANA ORIGINS</div>
+        <div class="s1-ep">The Vedic Big Bang</div>
+      </div>
+
+      <div id="s1-cit" class="citation-badge">
+        <div class="badge-bar" data-layout-ignore></div>
+        <div class="citation-text">BRAHMANDA PURANA 1.1.3</div>
+      </div>
+
+      <div id="s1-manuscript" class="scripture-card">
+        <div class="scripture-frame" data-layout-ignore>
+          <img id="s1-ms-img" class="scripture-img" src="assets/scriptures/brahmanda_folio.jpg" alt="Authentic Brahmanda Purana Sanskrit manuscript folio" data-layout-ignore />
+        </div>
+        <div class="scripture-meta">BRAHMANDA PURANA • SANSKRIT MANUSCRIPT FOLIO</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    // Seeded 3D fly-through cosmic dust particles (zero random axes!)
+    const canvas = document.getElementById("s1-stars");
+    const ctx = canvas.getContext("2d");
+    const particles = [];
+    for (let i = 0; i < 95; i++) {
+      const h1 = Math.sin(i * 12.9898) * 43758.5453;
+      const h2 = Math.sin(i * 78.233) * 19341.123;
+      const h3 = Math.sin(i * 41.719) * 31415.926;
+      const r1 = h1 - Math.floor(h1);
+      const r2 = h2 - Math.floor(h2);
+      const r3 = h3 - Math.floor(h3);
+      particles.push({
+        x: (r1 - 0.5) * 1600,
+        y: (r2 - 0.5) * 2400,
+        z0: 0.15 + r3 * 0.85,
+        cyan: i % 2 === 0,
+        rad: 1.5 + (i % 4) * 0.8,
+      });
+    }
+    const starState = { p: 0 };
+    function renderStars() {
+      ctx.clearRect(0, 0, 1080, 1920);
+      for (const s of particles) {
+        let z = (s.z0 - starState.p * 0.55) % 1;
+        if (z < 0.08) z += 0.92;
+        const px = 540 + s.x / (z * 1.4);
+        const py = 860 + s.y / (z * 1.4);
+        if (px < -20 || px > 1100 || py < -20 || py > 1940) continue;
+        const size = (s.rad / z) * 0.95;
+        ctx.globalAlpha = Math.min(0.85, (1 - z) * 1.1);
+        ctx.fillStyle = s.cyan ? "#00D4FF" : "#FFD147";
+        ctx.beginPath();
+        ctx.arc(px, py, size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+    tl.to(starState, { p: 1, duration: 13.5, ease: "none", onUpdate: renderStars }, 0);
+    renderStars();
+
+    // Clean singularity zoom-out into wide galactic cosmic frame
+    tl.fromTo("#s1-flash", { opacity: 0.95, scale: 1.3 }, { opacity: 0, scale: 0.5, duration: 1.1, ease: "power3.out" }, 0);
+    tl.fromTo("#s1-bg", { scale: 2.35, x: 410 }, { scale: 1.14, x: 0, duration: 6.5, ease: "power2.out" }, 0);
+    tl.fromTo("#s1-bg", { scale: 1.14, x: 0 }, { scale: 1.05, x: -24, duration: 7.0, ease: "none", immediateRender: false }, 6.5);
+    tl.fromTo("#s1-glow", { opacity: 0.45 }, { opacity: 0.9, duration: 6.5, ease: "sine.inOut", yoyo: true, repeat: 1 }, 0);
+
+    tl.fromTo("#s1-scrim", { opacity: 1 }, { opacity: 0, duration: 0.4, ease: "power2.in" }, 6.8);
+    tl.fromTo("#s1-hero", { opacity: 1, y: 0 }, { opacity: 0, y: -16, duration: 0.4, ease: "power2.in" }, 6.8);
+    tl.fromTo("#s1-cit", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.4)" }, 7.6);
+    tl.to("#s1-cit", { opacity: 0, y: -10, duration: 0.35, ease: "power2.in" }, 12.6);
+
+    tl.fromTo("#s1-manuscript", { opacity: 0, y: 24, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "power3.out" }, 7.75);
+    tl.fromTo("#s1-ms-img", { scale: 1.0 }, { scale: 1.08, duration: 4.8, ease: "none" }, 7.75);
+    tl.to("#s1-manuscript", { opacity: 0, y: -10, duration: 0.35, ease: "power2.in" }, 12.6);
+
+    window.__timelines["scene-01-hook"] = tl;
+  </script>
+</template>

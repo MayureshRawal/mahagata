@@ -1,0 +1,240 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0A0E27;
+    }
+    .s4-stage {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .s4-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 42%, #471B10 0%, #1F1124 55%, #0A0E27 100%);
+    }
+    .s4-svg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+    .s4-card {
+      position: absolute;
+      left: 120px;
+      top: 295px;
+      background: rgba(36, 14, 16, 0.90);
+      border-left: 6px solid #FF6B2B;
+      border-radius: 12px;
+      padding: 14px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      pointer-events: none;
+    }
+    .s4-title {
+      font-family: "Outfit", sans-serif;
+      font-size: 40px;
+      font-weight: 700;
+      color: #FFD147;
+    }
+    .s4-sub {
+      font-family: "Space Mono", monospace;
+      font-size: 28px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+    /* Infographics Damaru Pulse Equalizer HUD */
+    .s4-hud {
+      position: absolute;
+      right: 196px;
+      top: 295px;
+      background: rgba(24, 16, 40, 0.90);
+      border: 2px solid #FFD147;
+      border-radius: 14px;
+      padding: 12px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .s4-shock-badge {
+      position: absolute;
+      right: 196px;
+      top: 410px;
+      background: #FF6B2B;
+      color: #0A0E27;
+      border-radius: 12px;
+      padding: 8px 16px;
+      font-family: "Space Mono", monospace;
+      font-size: 28px;
+      font-weight: 700;
+      pointer-events: none;
+    }
+    .s4-hud-label {
+      font-family: "Space Mono", monospace;
+      font-size: 28px;
+      font-weight: 700;
+      color: #FFD147;
+    }
+    .eq-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      height: 36px;
+    }
+    .eq-bar {
+      width: 16px;
+      height: 36px;
+      background: #FF6B2B;
+      border-radius: 4px;
+      transform-origin: bottom center;
+    }
+  </style>
+  <div id="root" data-composition-id="scene-04-tandava" data-width="1080" data-height="1920">
+    <div id="s4-wrap" class="clip s4-stage" data-start="0" data-duration="10.5">
+      <div class="s4-bg" data-layout-ignore></div>
+
+      <svg class="s4-svg" viewBox="0 0 1080 1920" data-layout-ignore>
+        <defs>
+          <radialGradient id="s4-fire-glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFD147" stop-opacity="0.55" />
+            <stop offset="50%" stop-color="#FF6B2B" stop-opacity="0.28" />
+            <stop offset="100%" stop-color="#0A0E27" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+
+        <g id="s4-cam">
+          <circle id="s4-glow" cx="540" cy="770" r="390" fill="url(#s4-fire-glow)" />
+
+          <!-- Expanding Damaru Shockwave Rings -->
+          <circle id="s4-wave-1" cx="540" cy="770" r="140" fill="none" stroke="#FFD147" stroke-width="8" />
+          <circle id="s4-wave-2" cx="540" cy="770" r="140" fill="none" stroke="#FF6B2B" stroke-width="6" />
+
+          <!-- Spinning Sacred Ring of Fire (Prabhamandala) -->
+          <g id="s4-ring">
+            <circle cx="540" cy="770" r="300" fill="none" stroke="#FFD147" stroke-width="12" />
+            <circle cx="540" cy="770" r="282" fill="none" stroke="#FF6B2B" stroke-width="5" stroke-dasharray="24 18" />
+            <!-- Geometric flame tongues around perimeter -->
+            <polygon points="540,425 562,472 518,472" fill="#FF6B2B" />
+            <polygon points="540,1115 562,1068 518,1068" fill="#FF6B2B" />
+            <polygon points="195,770 242,748 242,792" fill="#FFD147" />
+            <polygon points="885,770 838,748 838,792" fill="#FFD147" />
+            <polygon points="300,530 345,550 320,578" fill="#FFD147" />
+            <polygon points="780,530 735,550 760,578" fill="#FFD147" />
+            <polygon points="300,1010 345,990 320,962" fill="#FF6B2B" />
+            <polygon points="780,1010 735,990 760,962" fill="#FF6B2B" />
+          </g>
+
+          <!-- Bursting Kurzgesagt Planets spinning outward -->
+          <g id="s4-galaxies">
+            <circle id="gx-1" cx="240" cy="500" r="24" fill="#00D4FF" />
+            <circle id="gx-2" cx="850" cy="510" r="28" fill="#FFD147" />
+            <circle id="gx-3" cx="215" cy="990" r="30" fill="#FF2E93" />
+            <circle id="gx-4" cx="855" cy="995" r="22" fill="#2CE8A2" />
+            <circle id="gx-5" cx="540" cy="395" r="20" fill="#FFD147" />
+          </g>
+
+          <!-- Multi-armed Flat-Vector Nataraja Tandava Silhouette -->
+          <g id="s4-nataraja">
+            <!-- Flying geometric locks -->
+            <path d="M 485 605 C 400 575, 345 610, 315 645 C 375 635, 435 645, 485 635 Z" fill="#FF6B2B" />
+            <path d="M 595 605 C 680 575, 735 610, 765 645 C 705 635, 645 645, 595 635 Z" fill="#FF6B2B" />
+
+            <!-- Standing leg on cosmic dwarf pedestal + Raised left leg -->
+            <path d="M 540 825 L 555 965 L 535 985" fill="none" stroke="#11183D" stroke-width="28" stroke-linecap="round" />
+            <path d="M 540 825 L 555 965 L 535 985" fill="none" stroke="#FFD147" stroke-width="4" stroke-linecap="round" />
+            <path id="s4-leg" d="M 525 820 Q 435 835 395 900" fill="none" stroke="#11183D" stroke-width="26" stroke-linecap="round" />
+            <path d="M 525 820 Q 435 835 395 900" fill="none" stroke="#FFD147" stroke-width="4" stroke-linecap="round" />
+            <ellipse cx="550" cy="1000" rx="60" ry="18" fill="#FF6B2B" stroke="#FFD147" stroke-width="3" />
+
+            <!-- Torso -->
+            <path d="M 495 675 L 585 675 L 568 830 L 512 830 Z" fill="#11183D" stroke="#FFD147" stroke-width="5" />
+
+            <!-- Upper Right Arm with Articulated Damaru Drum -->
+            <g id="s4-arm-damaru">
+              <path d="M 495 695 Q 415 655 375 675" fill="none" stroke="#FFD147" stroke-width="18" stroke-linecap="round" />
+              <polygon points="340,650 375,672 340,694" fill="#00D4FF" stroke="#FFFFFF" stroke-width="3" />
+              <polygon points="405,650 375,672 405,694" fill="#00D4FF" stroke="#FFFFFF" stroke-width="3" />
+            </g>
+
+            <!-- Upper Left Arm holding Cosmic Flame Orb -->
+            <g id="s4-arm-fire">
+              <path d="M 585 695 Q 665 655 705 675" fill="none" stroke="#FFD147" stroke-width="18" stroke-linecap="round" />
+              <circle cx="715" cy="655" r="24" fill="#FF6B2B" stroke="#FFD147" stroke-width="4" />
+            </g>
+
+            <!-- Lower Abhaya & Crossing Arm -->
+            <path d="M 498 730 L 420 765" fill="none" stroke="#FFD147" stroke-width="16" stroke-linecap="round" />
+            <path d="M 582 730 L 470 795" fill="none" stroke="#FFD147" stroke-width="16" stroke-linecap="round" />
+
+            <!-- Crown & Head -->
+            <circle cx="540" cy="615" r="40" fill="#11183D" stroke="#FFD147" stroke-width="5" />
+            <polygon points="540,535 562,580 518,580" fill="#FFD147" />
+          </g>
+        </g>
+      </svg>
+
+      <div id="s4-card" class="s4-card">
+        <div class="s4-title">NATARAJA</div>
+        <div class="s4-sub">THE TANDAVA</div>
+      </div>
+
+      <div id="s4-hud" class="s4-hud">
+        <div class="s4-hud-label">DAMARU BEAT</div>
+        <div class="eq-bars" data-layout-ignore>
+          <div id="eq-1" class="eq-bar" data-layout-ignore></div>
+          <div id="eq-2" class="eq-bar" data-layout-ignore></div>
+          <div id="eq-3" class="eq-bar" data-layout-ignore></div>
+          <div id="eq-4" class="eq-bar" data-layout-ignore></div>
+        </div>
+      </div>
+
+      <div id="s4-shock-badge" class="s4-shock-badge">SHOCKWAVE ×3</div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    // Dynamic entrance + continuous rotation of Prabhamandala ring of fire
+    tl.fromTo("#s4-nataraja", { scale: 0.72, opacity: 0, svgOrigin: "540 770" }, { scale: 1, opacity: 1, duration: 0.55, ease: "back.out(1.4)" }, 0);
+    tl.fromTo("#s4-ring", { rotation: 0, svgOrigin: "540 770" }, { rotation: 220, duration: 10.5, ease: "none" }, 0);
+
+    // Infographic UI reveal
+    tl.fromTo("#s4-card", { opacity: 0, x: -35 }, { opacity: 1, x: 0, duration: 0.4, ease: "back.out(1.4)" }, 0.3);
+    tl.fromTo("#s4-hud", { opacity: 0, y: -25 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.4)" }, 0.5);
+
+    // Three Damaru strike beats triggering articulated arm, shockwaves, galaxies, & equalizer
+    const beats = [2.2, 5.2, 7.6];
+    for (let i = 0; i < beats.length; i++) {
+      const b = beats[i];
+      const first = i === 0;
+      tl.fromTo("#s4-arm-damaru", { rotation: 0, svgOrigin: "495 695" }, { rotation: -22, duration: 0.16, ease: "power2.out", yoyo: true, repeat: 1, immediateRender: first }, b);
+      tl.fromTo("#s4-wave-1", { scale: 0.35, opacity: 0.95, svgOrigin: "540 770" }, { scale: 2.8, opacity: 0, duration: 1.25, ease: "power2.out", immediateRender: first }, b + 0.05);
+      tl.fromTo("#s4-wave-2", { scale: 0.3, opacity: 0.85, svgOrigin: "540 770" }, { scale: 2.2, opacity: 0, duration: 1.0, ease: "power2.out", immediateRender: first }, b + 0.25);
+
+      // Equalizer bounce on beat
+      tl.fromTo("#eq-1", { scaleY: 0.3 }, { scaleY: 1.0, duration: 0.18, ease: "power2.out", yoyo: true, repeat: 1, immediateRender: first }, b);
+      tl.fromTo("#eq-2", { scaleY: 0.4 }, { scaleY: 1.0, duration: 0.22, ease: "power2.out", yoyo: true, repeat: 1, immediateRender: first }, b + 0.06);
+      tl.fromTo("#eq-3", { scaleY: 0.25 }, { scaleY: 0.95, duration: 0.20, ease: "power2.out", yoyo: true, repeat: 1, immediateRender: first }, b + 0.12);
+      tl.fromTo("#eq-4", { scaleY: 0.35 }, { scaleY: 0.90, duration: 0.18, ease: "power2.out", yoyo: true, repeat: 1, immediateRender: first }, b + 0.18);
+    }
+
+    // Pop spinning galaxies outward at 2.3s..8.0s
+    tl.fromTo("#gx-1", { scale: 0, svgOrigin: "240 500" }, { scale: 1.15, duration: 0.45, ease: "elastic.out(1, 0.5)" }, 2.3);
+    tl.fromTo("#gx-2", { scale: 0, svgOrigin: "850 510" }, { scale: 1.2, duration: 0.45, ease: "elastic.out(1, 0.5)" }, 3.2);
+    tl.fromTo("#gx-3", { scale: 0, svgOrigin: "215 990" }, { scale: 1.15, duration: 0.45, ease: "elastic.out(1, 0.5)" }, 5.3);
+    tl.fromTo("#gx-4", { scale: 0, svgOrigin: "855 995" }, { scale: 1.25, duration: 0.45, ease: "elastic.out(1, 0.5)" }, 6.8);
+    tl.fromTo("#gx-5", { scale: 0, svgOrigin: "540 395" }, { scale: 1.2, duration: 0.45, ease: "elastic.out(1, 0.5)" }, 7.7);
+
+    // Step punch-in right on damaru payoff + final micro-beat badge at 8.1s
+    tl.fromTo("#s4-cam", { scale: 1, svgOrigin: "540 760" }, { scale: 1.18, duration: 0.35, ease: "power3.out" }, 6.85);
+    tl.fromTo("#s4-shock-badge", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.38, ease: "back.out(1.5)" }, 7.9);
+
+    window.__timelines["scene-04-tandava"] = tl;
+  </script>
+</template>

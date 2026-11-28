@@ -1,0 +1,232 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0A0E27;
+    }
+    .s1-stage {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .s1-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 42%, #192252 0%, #0A0E27 58%, #060919 100%);
+    }
+    .s1-svg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+    /* Infographics-style top telemetry pill */
+    .s1-hud {
+      position: absolute;
+      left: 120px;
+      top: 295px;
+      width: 470px;
+      background: rgba(18, 25, 60, 0.88);
+      border: 2px solid #2D3D82;
+      border-radius: 18px;
+      padding: 18px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      pointer-events: none;
+    }
+    .hud-header {
+      font-family: "Space Mono", monospace;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.10em;
+      color: #00D4FF;
+    }
+    .hud-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      padding: 6px 0;
+    }
+    .hud-key {
+      font-family: "Outfit", sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+    .hud-val {
+      font-family: "Space Mono", monospace;
+      font-size: 30px;
+      font-weight: 700;
+      color: #FFD147;
+    }
+    .hud-slash {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 52%;
+      height: 4px;
+      background: #FF384C;
+      transform-origin: left center;
+      border-radius: 2px;
+    }
+    /* Bottom chapter badge inside Shorts safe-zone */
+    .s1-chap {
+      position: absolute;
+      right: 196px;
+      top: 295px;
+      background: #FFD147;
+      color: #0A0E27;
+      border-radius: 14px;
+      padding: 10px 18px;
+      font-family: "Space Mono", monospace;
+      font-size: 28px;
+      font-weight: 700;
+      pointer-events: none;
+    }
+    .s1-seed-pill {
+      position: absolute;
+      left: 120px;
+      top: 295px;
+      background: rgba(18, 25, 60, 0.90);
+      border: 2px solid #FFD147;
+      border-radius: 14px;
+      padding: 12px 22px;
+      font-family: "Space Mono", monospace;
+      font-size: 28px;
+      font-weight: 700;
+      color: #FFD147;
+      pointer-events: none;
+    }
+  </style>
+  <div id="root" data-composition-id="scene-01-void" data-width="1080" data-height="1920">
+    <div id="s1-wrap" class="clip s1-stage" data-start="0" data-duration="7.5">
+      <div class="s1-bg" data-layout-ignore></div>
+
+      <!-- Kurzgesagt Layered Animated Vector Void -->
+      <svg class="s1-svg" viewBox="0 0 1080 1920" data-layout-ignore>
+        <defs>
+          <radialGradient id="s1-orb-grad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFF7D6" />
+            <stop offset="45%" stop-color="#FFD147" />
+            <stop offset="100%" stop-color="#FF6B2B" />
+          </radialGradient>
+          <radialGradient id="s1-glow-grad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFD147" stop-opacity="0.55" />
+            <stop offset="55%" stop-color="#FF6B2B" stop-opacity="0.22" />
+            <stop offset="100%" stop-color="#0A0E27" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+
+        <!-- Background diamond vector stars -->
+        <g id="s1-stars" fill="#FFFFFF">
+          <circle id="st-a" cx="190" cy="480" r="4" opacity="0.65" />
+          <circle id="st-b" cx="870" cy="520" r="5" opacity="0.8" fill="#00D4FF" />
+          <circle id="st-c" cx="230" cy="980" r="4" opacity="0.55" />
+          <circle id="st-d" cx="840" cy="1020" r="6" opacity="0.7" fill="#FFD147" />
+          <circle id="st-e" cx="150" cy="730" r="3" opacity="0.6" />
+          <circle id="st-f" cx="920" cy="800" r="4" opacity="0.7" fill="#00D4FF" />
+        </g>
+
+        <!-- Orbiting geometric cosmic rings -->
+        <g id="s1-cam">
+          <circle id="s1-ring-outer" cx="540" cy="830" r="320" fill="none" stroke="#2D3D82" stroke-width="3" stroke-dasharray="14 14" />
+          <circle id="s1-ring-mid" cx="540" cy="830" r="220" fill="none" stroke="#00D4FF" stroke-opacity="0.45" stroke-width="4" stroke-dasharray="40 20" />
+          <circle id="s1-ring-inner" cx="540" cy="830" r="130" fill="none" stroke="#FFD147" stroke-opacity="0.55" stroke-width="3" />
+
+          <!-- Pulse shockwaves expanding from primordial speck -->
+          <circle id="s1-pulse-1" cx="540" cy="830" r="80" fill="none" stroke="#FFD147" stroke-width="5" />
+          <circle id="s1-pulse-2" cx="540" cy="830" r="80" fill="none" stroke="#FF6B2B" stroke-width="4" />
+
+          <!-- Ambient cosmic rays that ignite on silent punch-in -->
+          <g id="s1-rays" stroke="#FFD147" stroke-linecap="round" stroke-width="4">
+            <line x1="540" y1="735" x2="540" y2="680" />
+            <line x1="540" y1="925" x2="540" y2="980" />
+            <line x1="445" y1="830" x2="390" y2="830" />
+            <line x1="635" y1="830" x2="690" y2="830" />
+            <line x1="472" y1="762" x2="435" y2="725" />
+            <line x1="608" y1="898" x2="645" y2="935" />
+            <line x1="608" y1="762" x2="645" y2="725" />
+            <line x1="472" y1="898" x2="435" y2="935" />
+          </g>
+
+          <!-- Primordial golden seed orb -->
+          <circle id="s1-aura" cx="540" cy="830" r="190" fill="url(#s1-glow-grad)" />
+          <circle id="s1-core" cx="540" cy="830" r="26" fill="url(#s1-orb-grad)" />
+          <circle id="s1-dot" cx="540" cy="830" r="10" fill="#FFFFFF" />
+        </g>
+      </svg>
+
+      <!-- Infographics HUD Card -->
+      <div id="s1-hud" class="s1-hud">
+        <div class="hud-header">COSMOS TELEMETRY</div>
+        <div id="hud-r1" class="hud-row">
+          <span class="hud-key">TIME</span>
+          <span class="hud-val">00:00:00</span>
+          <div id="sl-1" class="hud-slash" data-layout-ignore></div>
+        </div>
+        <div id="hud-r2" class="hud-row">
+          <span class="hud-key">STARS</span>
+          <span class="hud-val">ZERO</span>
+          <div id="sl-2" class="hud-slash" data-layout-ignore></div>
+        </div>
+        <div id="hud-r3" class="hud-row">
+          <span class="hud-key">GODS</span>
+          <span class="hud-val">UNBORN</span>
+          <div id="sl-3" class="hud-slash" data-layout-ignore></div>
+        </div>
+      </div>
+
+      <div id="s1-chap" class="s1-chap">EP 01</div>
+      <div id="s1-seed-pill" class="s1-seed-pill">FIRST GOLDEN SPARK</div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    // HUD entrance with spring overshoot + staggered crimson slashes
+    tl.fromTo("#s1-hud", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.45, ease: "back.out(1.4)" }, 0.15);
+    tl.fromTo("#s1-chap", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.5)" }, 0.25);
+
+    const slashes = [
+      ["#hud-r1", "#sl-1", 0.55],
+      ["#hud-r2", "#sl-2", 1.35],
+      ["#hud-r3", "#sl-3", 2.15],
+    ];
+    for (const [r, sl, t] of slashes) {
+      tl.fromTo(r, { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.28, ease: "power3.out" }, t - 0.15);
+      tl.fromTo(sl, { scaleX: 0 }, { scaleX: 1, duration: 0.24, ease: "power3.out" }, t + 0.2);
+    }
+
+    // Continuous orbital rotation + twinkling stars
+    tl.fromTo("#s1-ring-outer", { rotation: 0, svgOrigin: "540 830" }, { rotation: 160, duration: 7.5, ease: "none" }, 0);
+    tl.fromTo("#s1-ring-mid", { rotation: 0, svgOrigin: "540 830" }, { rotation: -240, duration: 7.5, ease: "none" }, 0);
+    tl.fromTo("#s1-ring-inner", { rotation: 0, svgOrigin: "540 830" }, { rotation: 120, duration: 7.5, ease: "none" }, 0);
+
+    // Non-overlapping deterministic pulse ripples with immediateRender guards
+    for (let i = 0; i < 4; i++) {
+      const start = i * 1.65;
+      tl.fromTo("#s1-pulse-1", { scale: 0.3, opacity: 0.9, svgOrigin: "540 830" }, { scale: 3.1, opacity: 0, duration: 1.3, ease: "power2.out", immediateRender: i === 0 }, start);
+      tl.fromTo("#s1-pulse-2", { scale: 0.25, opacity: 0.85, svgOrigin: "540 830" }, { scale: 2.6, opacity: 0, duration: 1.25, ease: "power2.out", immediateRender: i === 0 }, start + 0.35);
+    }
+
+    // Aura breathing & core expansion before zoom-through cut
+    tl.fromTo("#s1-aura", { scale: 0.85, svgOrigin: "540 830" }, { scale: 1.25, duration: 4.0, ease: "sine.inOut" }, 0);
+    tl.fromTo("#s1-rays", { opacity: 0, scale: 0.5, svgOrigin: "540 830" }, { opacity: 1, scale: 1.15, duration: 0.45, ease: "back.out(1.4)" }, 3.8);
+
+    // Beat 2 punch-in at 3.8s + exit of HUD + micro-beat pill at 5.0s
+    tl.to("#s1-hud", { opacity: 0, y: -20, duration: 0.3, ease: "power2.in" }, 3.5);
+    tl.fromTo("#s1-cam", { scale: 1, svgOrigin: "540 830" }, { scale: 1.26, duration: 0.4, ease: "power3.out" }, 3.8);
+    tl.fromTo("#s1-seed-pill", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.4)" }, 5.0);
+    tl.to("#s1-seed-pill", { opacity: 0, duration: 0.25, ease: "power2.in" }, 6.75);
+
+    // Zoom-through portal match cut into Scene 2 (7.05 -> 7.5s)
+    tl.fromTo("#s1-core", { scale: 1, svgOrigin: "540 830" }, { scale: 42, duration: 0.45, ease: "power3.in", immediateRender: false }, 7.05);
+
+    window.__timelines["scene-01-void"] = tl;
+  </script>
+</template>

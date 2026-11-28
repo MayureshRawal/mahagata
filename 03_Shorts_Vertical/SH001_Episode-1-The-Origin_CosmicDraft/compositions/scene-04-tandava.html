@@ -1,0 +1,196 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #060919;
+    }
+    .s4-stage {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    /* Deep swirling realistic spiral galaxy cosmos */
+    .s4-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(1.15) brightness(0.75);
+    }
+    /* Feathered radial composite of Epic Godly Nataraja */
+    .s4-nataraja-wrap {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      -webkit-mask-image: radial-gradient(ellipse 47% 47% at 50% 42%, #000000 50%, rgba(0, 0, 0, 0.85) 70%, transparent 94%);
+      mask-image: radial-gradient(ellipse 47% 47% at 50% 42%, #000000 50%, rgba(0, 0, 0, 0.85) 70%, transparent 94%);
+    }
+    .s4-nataraja-art {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 40%;
+    }
+    .s4-fire-pulse {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 42%, rgba(255, 209, 71, 0.45) 0%, rgba(255, 107, 43, 0.18) 38%, transparent 66%);
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+    .s4-svg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+    .orb-galaxy {
+      position: absolute;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid #FFD147;
+      box-shadow: 0 0 28px rgba(255, 107, 43, 0.85);
+      pointer-events: none;
+    }
+    .orb-galaxy img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .gx-a { left: 155px; top: 440px; width: 76px; height: 76px; }
+    .gx-b { left: 810px; top: 455px; width: 88px; height: 88px; }
+    .gx-c { left: 165px; top: 965px; width: 82px; height: 82px; }
+    .gx-d {
+      left: 795px;
+      top: 960px;
+      width: 72px;
+      height: 72px;
+      background: radial-gradient(circle at 35% 35%, #FFD147 0%, #FF6B2B 55%, #4A1525 100%);
+    }
+    .s4-scrim {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 46%;
+      background: linear-gradient(to top, rgba(6, 9, 25, 0.92) 0%, rgba(6, 9, 25, 0) 100%);
+      pointer-events: none;
+    }
+    .char-badge {
+      position: absolute;
+      left: 120px;
+      top: 295px;
+      display: flex;
+      align-items: stretch;
+      gap: 14px;
+      padding: 12px 22px 12px 14px;
+      background: rgba(36, 12, 12, 0.86);
+      border-radius: 10px;
+      pointer-events: none;
+    }
+    .badge-bar {
+      width: 5px;
+      background: #FFD147;
+      border-radius: 3px;
+    }
+    .badge-text {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .badge-name {
+      font-family: "Playfair Display", serif;
+      font-size: 40px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #FFD147;
+      line-height: 1.05;
+    }
+    .badge-sub {
+      font-family: "Outfit", sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #FFFFFF;
+      line-height: 1.15;
+    }
+  </style>
+  <div id="root" data-composition-id="scene-04-tandava" data-width="1080" data-height="1920">
+    <div id="s4-wrap" class="clip s4-stage" data-start="0" data-duration="10.5">
+      <img id="s4-bg" class="s4-bg" src="assets/scenes/universe-spiral.jpg" alt="Realistic spinning cosmic spiral galaxies" data-layout-ignore />
+
+      <!-- Midground Rotating Flame Mandala Rings behind Nataraja -->
+      <svg class="s4-svg" viewBox="0 0 1080 1920" data-layout-ignore>
+        <g id="s4-ring">
+          <circle cx="540" cy="790" r="395" fill="none" stroke="#FFD147" stroke-opacity="0.58" stroke-width="5" stroke-dasharray="28 16" />
+          <circle cx="540" cy="790" r="355" fill="none" stroke="#FF6B2B" stroke-opacity="0.52" stroke-width="3" stroke-dasharray="12 12" />
+        </g>
+        <circle id="s4-wave-1" cx="540" cy="790" r="140" fill="none" stroke="#FFD147" stroke-width="9" />
+        <circle id="s4-wave-2" cx="540" cy="790" r="140" fill="none" stroke="#FF6B2B" stroke-width="6" />
+      </svg>
+
+      <!-- Proper Epic Godly Nataraja Composite -->
+      <div id="s4-nataraja-wrap" class="s4-nataraja-wrap" data-layout-ignore>
+        <img id="s4-nat-img" class="s4-nataraja-art" src="assets/scenes/scene-04-tandava.jpg" alt="Lord Shiva performing the cosmic Nataraja Tandava inside ring of fire" data-layout-ignore />
+      </div>
+      <div id="s4-fire-pulse" class="s4-fire-pulse" data-layout-ignore></div>
+
+      <!-- Unique Cosmic Planet & Galaxy Orbs Erupting on Damaru Beats -->
+      <div id="s4-gx-1" class="orb-galaxy gx-a" data-layout-ignore><img src="assets/scenes/universe-earth.jpg" alt="" /></div>
+      <div id="s4-gx-2" class="orb-galaxy gx-b" data-layout-ignore><img src="assets/scenes/universe-void.jpg" alt="" /></div>
+      <div id="s4-gx-3" class="orb-galaxy gx-c" data-layout-ignore><img src="assets/scenes/universe-blue.jpg" alt="" /></div>
+      <div id="s4-gx-4" class="orb-galaxy gx-d" data-layout-ignore></div>
+
+      <div class="s4-scrim" data-layout-ignore></div>
+
+      <div id="s4-badge" class="char-badge">
+        <div class="badge-bar" data-layout-ignore></div>
+        <div class="badge-text">
+          <div class="badge-name">NATARAJA</div>
+          <div class="badge-sub">COSMIC TANDAVA</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    // Background galaxy swirls continuously
+    tl.fromTo("#s4-bg", { scale: 1.05, rotation: 0 }, { scale: 1.28, rotation: 24, duration: 10.5, ease: "none" }, 0);
+    tl.fromTo("#s4-ring", { rotation: 0, svgOrigin: "540 790" }, { rotation: 240, duration: 10.5, ease: "none" }, 0);
+
+    // Epic Nataraja entrance + double step punch-ins synced to Damaru payoff
+    tl.fromTo("#s4-nat-img", { scale: 0.98, opacity: 0 }, { scale: 1.04, opacity: 1, duration: 0.55, ease: "back.out(1.2)" }, 0);
+    tl.fromTo("#s4-nat-img", { scale: 1.04 }, { scale: 1.15, duration: 0.35, ease: "power3.out", immediateRender: false }, 3.2);
+    tl.fromTo("#s4-nat-img", { scale: 1.15 }, { scale: 1.26, duration: 0.35, ease: "power3.out", immediateRender: false }, 6.85);
+
+    // Three Damaru kinetic shockwave pulses + additive screen aura flares
+    const beats = [2.2, 5.2, 7.6];
+    for (let i = 0; i < beats.length; i++) {
+      const b = beats[i];
+      const first = i === 0;
+      tl.fromTo("#s4-wave-1", { scale: 0.3, opacity: 0.95, svgOrigin: "540 790" }, { scale: 2.9, opacity: 0, duration: 1.35, ease: "power2.out", immediateRender: first }, b);
+      tl.fromTo("#s4-wave-2", { scale: 0.25, opacity: 0.85, svgOrigin: "540 790" }, { scale: 2.4, opacity: 0, duration: 1.15, ease: "power2.out", immediateRender: first }, b + 0.2);
+      tl.fromTo("#s4-fire-pulse", { opacity: 0.30, scale: 0.95 }, { opacity: 0.90, scale: 1.12, duration: 0.28, ease: "power2.out", yoyo: true, repeat: 1, immediateRender: first }, b);
+    }
+
+    // Pop realistic cosmic orbs outward across space
+    tl.fromTo("#s4-gx-1", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "elastic.out(1, 0.55)" }, 2.3);
+    tl.fromTo("#s4-gx-2", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "elastic.out(1, 0.55)" }, 5.3);
+    tl.fromTo("#s4-gx-3", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "elastic.out(1, 0.55)" }, 6.9);
+    tl.fromTo("#s4-gx-4", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "elastic.out(1, 0.55)" }, 7.7);
+
+    tl.fromTo("#s4-badge", { opacity: 0, x: -32 }, { opacity: 1, x: 0, duration: 0.4, ease: "back.out(1.4)" }, 0.35);
+    tl.to("#s4-badge", { opacity: 0, x: -20, duration: 0.3, ease: "power2.in" }, 8.4);
+
+    window.__timelines["scene-04-tandava"] = tl;
+  </script>
+</template>

@@ -1,0 +1,103 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: visible;
+    }
+    .cap-stage {
+      position: absolute;
+      inset: 0;
+      overflow: visible;
+      pointer-events: none;
+    }
+    .cap-group {
+      position: absolute;
+      left: 120px;
+      width: 768px;
+      bottom: 690px;
+      text-align: center;
+      font-family: "Outfit", "Inter", sans-serif;
+      font-size: 46px;
+      font-weight: 700;
+      line-height: 1.24;
+      letter-spacing: -0.01em;
+      color: #FFFFFF;
+      text-shadow: 0 4px 18px rgba(4, 6, 18, 0.98), 0 2px 6px rgba(4, 6, 18, 0.98);
+      overflow: visible;
+    }
+    .hl-gold {
+      display: inline-block;
+      color: #FFD147;
+    }
+    .hl-cyan {
+      display: inline-block;
+      color: #00D4FF;
+    }
+    .hl-crimson {
+      display: inline-block;
+      color: #FF6B2B;
+    }
+    .cap-punch {
+      color: #FFD147;
+    }
+  </style>
+  <div id="root" data-composition-id="captions-track" data-width="1080" data-height="1920">
+    <div id="captions-stage" class="clip cap-stage" data-start="0" data-duration="46">
+      <!-- Scene 1: 0s - 7.5s -->
+      <div id="c1" class="cap-group">Before <span class="hl-gold">time</span>, before <span class="hl-cyan">stars</span>, before gods…</div>
+      <div id="c2" class="cap-group cap-punch">the entire universe was silent &amp; dark.</div>
+
+      <!-- Scene 2: 7.5s - 15s -->
+      <div id="c3" class="cap-group">In that stillness sat <span class="hl-cyan">Shiva</span>—</div>
+      <div id="c4" class="cap-group">lost in <span class="hl-gold">timeless meditation</span> beyond form.</div>
+
+      <!-- Scene 3: 15s - 23s -->
+      <div id="c5" class="cap-group">Until <span class="hl-crimson">Adi Shakti</span> stirred—</div>
+      <div id="c6" class="cap-group">igniting the cosmic desire for <span class="hl-gold">creation</span>.</div>
+
+      <!-- Scene 4: 23s - 33.5s -->
+      <div id="c7" class="cap-group">Shiva rose and began the fierce <span class="hl-gold">Tandava</span>—</div>
+      <div id="c8" class="cap-group">the dance of rhythm, fire, and motion.</div>
+      <div id="c9" class="cap-group cap-punch">Every damaru beat sparked galaxies alive!</div>
+
+      <!-- Scene 5: 33.5s - 40.5s -->
+      <div id="c10" class="cap-group">Beside him, Shakti danced the <span class="hl-cyan">Lasya</span></div>
+      <div id="c11" class="cap-group">breathing <span class="hl-gold">beauty &amp; balance</span> into Earth.</div>
+
+      <!-- Scene 6: 40.5s - 46s -->
+      <div id="c12" class="cap-group cap-punch">Together, their dance became our universe.</div>
+      <div id="c13" class="cap-group">Follow for the next <span class="hl-cyan">untold story</span>.</div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    const cues = [
+      ["#c1", 0.25, 3.60],
+      ["#c2", 3.70, 7.35],
+      ["#c3", 7.75, 11.10],
+      ["#c4", 11.20, 14.85],
+      ["#c5", 15.25, 18.70],
+      ["#c6", 18.80, 22.85],
+      ["#c7", 23.25, 26.40],
+      ["#c8", 26.50, 29.75],
+      ["#c9", 29.85, 33.35],
+      ["#c10", 33.75, 36.85],
+      ["#c11", 36.95, 40.35],
+      ["#c12", 40.75, 43.25],
+      ["#c13", 43.35, 45.80],
+    ];
+
+    for (const [sel, start, end] of cues) {
+      tl.set(sel, { opacity: 0, visibility: "hidden" }, 0);
+      tl.set(sel, { visibility: "visible" }, start);
+      tl.fromTo(sel, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.16, ease: "power3.out" }, start);
+      tl.to(sel, { opacity: 0, y: -6, duration: 0.12, ease: "power2.in" }, end - 0.12);
+      tl.set(sel, { opacity: 0, visibility: "hidden" }, end);
+    }
+
+    window.__timelines["captions-track"] = tl;
+  </script>
+</template>

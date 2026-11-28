@@ -1,0 +1,164 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[
+    {"id":"episodeLabel","type":"string","label":"Episode Label","default":"EPISODE 1: THE ORIGIN"},
+    {"id":"brandName","type":"string","label":"Channel Name","default":"MAHAGATA"},
+    {"id":"accentGold","type":"color","label":"Solar Gold","default":"#FFD147"},
+    {"id":"accentCyan","type":"color","label":"Cosmic Cyan","default":"#00D4FF"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Episode 1: The Origin (Motion Graphics Draft) — Mahagata</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #0A0E27;
+        --ink: #FFFFFF;
+        --accentGold: #FFD147;
+        --accentCyan: #00D4FF;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--ground);
+        color: var(--ink);
+        font-family: "Outfit", "Inter", sans-serif;
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+      }
+      .bg-base {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 50% 42%, #131B44 0%, #0A0E27 72%, #060919 100%);
+        z-index: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="46"
+      data-width="1080"
+      data-height="1920"
+      data-fps="30"
+    >
+      <div class="bg-base" data-layout-ignore></div>
+
+      <!-- Track 0: 6 Rich Vector Motion-Graphics Scenes (0s - 46s, Silent Caption-Driven Draft) -->
+      <div
+        id="scene-01-void"
+        data-composition-id="scene-01-void"
+        data-composition-src="compositions/scene-01-void.html"
+        data-start="0"
+        data-duration="7.5"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 1;"
+      ></div>
+
+      <div
+        id="scene-02-shiva"
+        data-composition-id="scene-02-shiva"
+        data-composition-src="compositions/scene-02-shiva.html"
+        data-start="7.5"
+        data-duration="7.5"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 2;"
+      ></div>
+
+      <div
+        id="scene-03-shakti"
+        data-composition-id="scene-03-shakti"
+        data-composition-src="compositions/scene-03-shakti.html"
+        data-start="15"
+        data-duration="8"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 3;"
+      ></div>
+
+      <div
+        id="scene-04-tandava"
+        data-composition-id="scene-04-tandava"
+        data-composition-src="compositions/scene-04-tandava.html"
+        data-start="23"
+        data-duration="10.5"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 4;"
+      ></div>
+
+      <div
+        id="scene-05-lasya"
+        data-composition-id="scene-05-lasya"
+        data-composition-src="compositions/scene-05-lasya.html"
+        data-start="33.5"
+        data-duration="7"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 5;"
+      ></div>
+
+      <div
+        id="scene-06-cosmos"
+        data-composition-id="scene-06-cosmos"
+        data-composition-src="compositions/scene-06-cosmos.html"
+        data-start="40.5"
+        data-duration="5.5"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 6;"
+      ></div>
+
+      <!-- Track 1: Muted-First High-Contrast Kinetic Captions (No Audio Draft) -->
+      <div
+        id="captions-track"
+        data-composition-id="captions-track"
+        data-composition-src="compositions/captions.html"
+        data-start="0"
+        data-duration="46"
+        data-track-index="1"
+        data-track-kind="captions"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 10;"
+      ></div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

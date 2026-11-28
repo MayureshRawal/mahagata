@@ -1,0 +1,187 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[
+    {"id":"episodeLabel","type":"string","label":"Episode Label","default":"Episode 1: The Origin"},
+    {"id":"brandName","type":"string","label":"Channel Name","default":"MAHAGATA"},
+    {"id":"accentGold","type":"color","label":"Accent Gold","default":"#F5B82E"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Episode 1: The Origin (Reference Style) — Mahagata</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #080818;
+        --ink: #FFFFFF;
+        --accentGold: #F5B82E;
+        --accentRed: #C93B2B;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--ground);
+        color: var(--ink);
+        font-family: "Inter", sans-serif;
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+      }
+      .bg-base {
+        position: absolute;
+        inset: 0;
+        background: #080818;
+        z-index: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="60"
+      data-width="1080"
+      data-height="1920"
+      data-fps="30"
+    >
+      <div class="bg-base" data-layout-ignore></div>
+
+      <!-- Track 0 & 1: Scenes (with 0.6s ghost cross-dissolve between Scene 5 and Scene 6) -->
+      <div
+        id="scene-01-void"
+        data-composition-id="scene-01-void"
+        data-composition-src="compositions/scene-01-void.html"
+        data-start="0"
+        data-duration="9"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 1;"
+      ></div>
+
+      <div
+        id="scene-02-shiva"
+        data-composition-id="scene-02-shiva"
+        data-composition-src="compositions/scene-02-shiva.html"
+        data-start="9"
+        data-duration="8.5"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 2;"
+      ></div>
+
+      <div
+        id="scene-03-shakti"
+        data-composition-id="scene-03-shakti"
+        data-composition-src="compositions/scene-03-shakti.html"
+        data-start="17.5"
+        data-duration="9.5"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 3;"
+      ></div>
+
+      <div
+        id="scene-04-tandava"
+        data-composition-id="scene-04-tandava"
+        data-composition-src="compositions/scene-04-tandava.html"
+        data-start="27"
+        data-duration="14.5"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 4;"
+      ></div>
+
+      <div
+        id="scene-05-lasya"
+        data-composition-id="scene-05-lasya"
+        data-composition-src="compositions/scene-05-lasya.html"
+        data-start="41.5"
+        data-duration="10.1"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 5;"
+      ></div>
+
+      <div
+        id="scene-06-cosmos"
+        data-composition-id="scene-06-cosmos"
+        data-composition-src="compositions/scene-06-cosmos.html"
+        data-start="51"
+        data-duration="9"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 6;"
+      ></div>
+
+      <!-- Track 2: Reference-Style Bold Sans Captions (Gold Keywords + Punchlines) -->
+      <div
+        id="captions-track"
+        data-composition-id="captions-track"
+        data-composition-src="compositions/captions.html"
+        data-start="0"
+        data-duration="60"
+        data-track-index="2"
+        data-track-kind="captions"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 10;"
+      ></div>
+
+      <!-- Track 3: Voiceover Narration -->
+      <audio id="vo-01" class="clip" src="assets/audio/vo-01.wav" data-start="0.25" data-duration="8.34" data-track-index="3" data-volume="1.15"></audio>
+      <audio id="vo-02" class="clip" src="assets/audio/vo-02.wav" data-start="9.40" data-duration="7.34" data-track-index="3" data-volume="1.15"></audio>
+      <audio id="vo-03" class="clip" src="assets/audio/vo-03.wav" data-start="18.00" data-duration="8.23" data-track-index="3" data-volume="1.15"></audio>
+      <audio id="vo-04" class="clip" src="assets/audio/vo-04.wav" data-start="27.50" data-duration="13.33" data-track-index="3" data-volume="1.15"></audio>
+      <audio id="vo-05" class="clip" src="assets/audio/vo-05.wav" data-start="42.00" data-duration="8.70" data-track-index="3" data-volume="1.15"></audio>
+      <audio id="vo-06" class="clip" src="assets/audio/vo-06.wav" data-start="51.40" data-duration="7.62" data-track-index="3" data-volume="1.15"></audio>
+
+      <!-- Track 4 & 5: Tight Reference-Style SFX Hits (on stamps, badges, punch-ins, and cuts) -->
+      <audio id="sfx-pop-time" class="clip" src="assets/sfx/pop.mp3" data-start="0.55" data-duration="0.72" data-track-index="4" data-volume="0.34"></audio>
+      <audio id="sfx-pop-stars" class="clip" src="assets/sfx/pop.mp3" data-start="1.45" data-duration="0.72" data-track-index="4" data-volume="0.34"></audio>
+      <audio id="sfx-pop-gods" class="clip" src="assets/sfx/pop.mp3" data-start="2.65" data-duration="0.72" data-track-index="4" data-volume="0.36"></audio>
+      <audio id="sfx-punch-1" class="clip" src="assets/sfx/ping.mp3" data-start="4.70" data-duration="1.32" data-track-index="4" data-volume="0.28"></audio>
+      <audio id="sfx-badge-shiva" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="9.55" data-duration="0.57" data-track-index="4" data-volume="0.34"></audio>
+      <audio id="sfx-whoosh-build" class="clip" src="assets/sfx/whoosh-cinematic.mp3" data-start="12.00" data-duration="5.54" data-track-index="4" data-volume="0.25"></audio>
+      <audio id="sfx-riser" class="clip" src="assets/sfx/riser.mp3" data-start="17.00" data-duration="10.03" data-track-index="5" data-volume="0.32"></audio>
+      <audio id="sfx-badge-shakti" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="18.15" data-duration="0.57" data-track-index="4" data-volume="0.34"></audio>
+      <audio id="sfx-tandava-hit" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="27.04" data-duration="2.12" data-track-index="4" data-volume="0.50"></audio>
+      <audio id="sfx-badge-nataraja" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="29.15" data-duration="0.57" data-track-index="4" data-volume="0.36"></audio>
+      <audio id="sfx-damaru-hit" class="clip" src="assets/sfx/impact-bass-2.mp3" data-start="36.20" data-duration="2.59" data-track-index="4" data-volume="0.44"></audio>
+      <audio id="sfx-badge-lasya" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="41.95" data-duration="0.57" data-track-index="4" data-volume="0.34"></audio>
+      <audio id="sfx-lasya-spark" class="clip" src="assets/sfx/sparkle.mp3" data-start="42.60" data-duration="1.8" data-track-index="5" data-volume="0.26" data-fade-out="0.4"></audio>
+      <audio id="sfx-cosmos-chime" class="clip" src="assets/sfx/chime.mp3" data-start="51.25" data-duration="2.5" data-track-index="4" data-volume="0.34" data-fade-out="0.6"></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,221 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Montserrat";
+      src: url("assets/fonts/Montserrat-Bold.otf") format("opentype");
+      font-weight: 700;
+      font-style: normal;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #030612;
+    }
+    .s3-stage {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .s3-plate {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 45%;
+    }
+    .galaxian-glow {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 20% 42%, rgba(0, 212, 255, 0.26) 0%, transparent 52%),
+                  radial-gradient(circle at 55% 48%, rgba(255, 196, 61, 0.24) 0%, transparent 52%);
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+    .s3-canvas {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+    .s3-crack-flash {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #FFE49E 38%, rgba(255, 209, 71, 0) 80%);
+      pointer-events: none;
+    }
+    .s3-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 45%, rgba(3, 6, 18, 0) 34%, rgba(3, 6, 18, 0.78) 100%);
+      pointer-events: none;
+    }
+    .citation-badge {
+      position: absolute;
+      left: 120px;
+      top: 295px;
+      display: flex;
+      align-items: stretch;
+      gap: 14px;
+      padding: 12px 22px 12px 14px;
+      background: rgba(3, 6, 18, 0.88);
+      border: 1px solid rgba(255, 209, 71, 0.50);
+      border-radius: 10px;
+      pointer-events: none;
+    }
+    .badge-bar {
+      width: 5px;
+      background: #FFD147;
+      border-radius: 3px;
+    }
+    .badge-title {
+      font-family: "Space Mono", monospace;
+      font-size: 28px;
+      font-weight: 700;
+      color: #FFD147;
+    }
+    .badge-sub {
+      font-family: "Outfit", sans-serif;
+      font-size: 28px;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+    .scripture-card {
+      position: absolute;
+      left: 120px;
+      width: 768px;
+      top: 416px;
+      padding: 10px;
+      background: rgba(6, 11, 24, 0.94);
+      border: 1px solid rgba(246, 201, 87, 0.55);
+      border-radius: 14px;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.92);
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .scripture-frame {
+      position: relative;
+      width: 100%;
+      height: 360px;
+      background: #080E1C;
+      overflow: hidden;
+      border-radius: 8px;
+    }
+    .scripture-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 0%;
+    }
+    .scripture-meta {
+      padding: 10px 6px 4px 6px;
+      font-family: "Montserrat", sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: #F6C957;
+      text-align: center;
+    }
+  </style>
+  <div id="root" data-composition-id="scene-03-cosmic-egg" data-width="1080" data-height="1920">
+    <div id="s3-wrap" class="clip s3-stage" data-start="0" data-duration="20">
+      <img id="s3-egg" class="s3-plate" src="assets/scenes/so-03a-egg.jpg" alt="Hiranyagarbha glowing golden cosmic egg floating over dark cosmic ocean" data-layout-ignore />
+      <img id="s3-crack" class="s3-plate" style="opacity: 0;" src="assets/scenes/so-03b-crack.jpg" alt="Hiranyagarbha shell cracking open into cosmos and planets" data-layout-ignore />
+
+      <div class="galaxian-glow" data-layout-ignore></div>
+      <canvas id="s3-stars" class="s3-canvas" width="1080" height="1920" data-layout-ignore></canvas>
+      <div class="s3-vignette" data-layout-ignore></div>
+      <div id="s3-flash" class="s3-crack-flash" data-layout-ignore></div>
+
+      <div id="s3-cit" class="citation-badge">
+        <div class="badge-bar" data-layout-ignore></div>
+        <div>
+          <div class="badge-title">VISHNU PURANA 1.2</div>
+          <div class="badge-sub">HIRANYAGARBHA</div>
+        </div>
+      </div>
+
+      <div id="s3-manuscript" class="scripture-card">
+        <div class="scripture-frame" data-layout-ignore>
+          <img id="s3-ms-vp" class="scripture-img" src="assets/scriptures/vishnupurana_excerpt.jpg" alt="Vishnu Purana Book 1 Chapter 2 verses on the Cosmic Egg" data-layout-ignore />
+          <img id="s3-ms-egg" class="scripture-img" style="opacity: 0; object-fit: contain; object-position: center center;" src="assets/scriptures/hiranyagarbha_manaku.jpg" alt="18th century painting of Hiranyagarbha Golden Cosmic Egg" data-layout-ignore />
+        </div>
+        <div id="s3-ms-meta" class="scripture-meta">VISHNU PURANA • BOOK 1, CHAP. 2 (VV. 51–54)</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    gsap.set("#s3-flash", { opacity: 0 });
+    const tl = gsap.timeline({ paused: true });
+
+    // Seeded 3D floating golden/cyan galactic embers
+    const canvas = document.getElementById("s3-stars");
+    const ctx = canvas.getContext("2d");
+    const motes = [];
+    for (let i = 0; i < 85; i++) {
+      const h1 = Math.sin(i * 15.17) * 28194.2;
+      const h2 = Math.sin(i * 63.41) * 41239.7;
+      const h3 = Math.sin(i * 87.93) * 19847.1;
+      motes.push({
+        x: ((h1 - Math.floor(h1)) - 0.5) * 1500,
+        y: ((h2 - Math.floor(h2)) - 0.5) * 2200,
+        z0: 0.15 + (h3 - Math.floor(h3)) * 0.85,
+        cyan: i % 3 === 0,
+        rad: 1.5 + (i % 4) * 0.7,
+      });
+    }
+    const state = { p: 0 };
+    const metaEl = document.getElementById("s3-ms-meta");
+    function draw() {
+      if (metaEl) {
+        metaEl.textContent = state.p * 20 < 7.8
+          ? "VISHNU PURANA • BOOK 1, CHAP. 2 (VV. 51–54)"
+          : "HIRANYAGARBHA • 18TH C. PAHARI FOLIO";
+      }
+      ctx.clearRect(0, 0, 1080, 1920);
+      for (const s of motes) {
+        let z = (s.z0 - state.p * 0.5) % 1;
+        if (z < 0.08) z += 0.92;
+        const px = 540 + s.x / (z * 1.4);
+        const py = 860 + s.y / (z * 1.4);
+        if (px < -20 || px > 1100 || py < -20 || py > 1940) continue;
+        ctx.globalAlpha = Math.min(0.82, (1 - z) * 1.1);
+        ctx.fillStyle = s.cyan ? "#00D4FF" : "#FFD147";
+        ctx.beginPath();
+        ctx.arc(px, py, (s.rad / z) * 0.9, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+    tl.to(state, { p: 1, duration: 20, ease: "none", onUpdate: draw }, 0);
+    draw();
+
+    // Smooth cinematic push-in toward luminous Hiranyagarbha -> dramatic split-shell crack -> pull-back
+    tl.fromTo("#s3-egg", { scale: 1.03 }, { scale: 1.24, duration: 15.8, ease: "power1.inOut" }, 0);
+    tl.fromTo("#s3-flash", { opacity: 0, scale: 0.4 }, { opacity: 0.92, scale: 1.8, duration: 0.35, ease: "power3.out", immediateRender: false }, 15.6);
+    tl.to("#s3-flash", { opacity: 0, duration: 0.55, ease: "power2.out" }, 15.95);
+    tl.to("#s3-egg", { opacity: 0, duration: 0.25 }, 15.8);
+    tl.fromTo("#s3-crack", { opacity: 0, scale: 1.26 }, { opacity: 1, scale: 1.22, duration: 0.25, immediateRender: false }, 15.75);
+    tl.fromTo("#s3-crack", { scale: 1.22 }, { scale: 1.04, duration: 4.0, ease: "power2.out", immediateRender: false }, 16.0);
+
+    tl.fromTo("#s3-cit", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.45, ease: "back.out(1.4)" }, 0.45);
+    tl.to("#s3-cit", { opacity: 0, x: -16, duration: 0.3, ease: "power2.in" }, 14.5);
+
+    tl.fromTo("#s3-manuscript", { opacity: 0, y: 24, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "power3.out" }, 0.65);
+    tl.fromTo("#s3-ms-vp", { scale: 1.0 }, { scale: 1.07, duration: 7.4, ease: "none" }, 0.65);
+    tl.to("#s3-ms-vp", { opacity: 0, duration: 0.45, ease: "power2.inOut" }, 7.6);
+    tl.fromTo("#s3-ms-egg", { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1.12, duration: 0.45, ease: "power2.out" }, 7.6);
+    tl.fromTo("#s3-ms-egg", { scale: 1.12 }, { scale: 1.02, duration: 6.2, ease: "none", immediateRender: false }, 8.05);
+    tl.to("#s3-manuscript", { opacity: 0, y: -12, duration: 0.4, ease: "power2.in" }, 14.3);
+
+    window.__timelines["scene-03-cosmic-egg"] = tl;
+  </script>
+</template>

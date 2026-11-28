@@ -1,0 +1,192 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0A0E27;
+    }
+    .s2-stage {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .s2-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 44%, #17275E 0%, #0A0E27 65%, #060919 100%);
+    }
+    .s2-svg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+    .s2-card {
+      position: absolute;
+      left: 120px;
+      top: 295px;
+      background: rgba(14, 21, 56, 0.90);
+      border-left: 6px solid #00D4FF;
+      border-radius: 12px;
+      padding: 14px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      pointer-events: none;
+    }
+    .s2-title {
+      font-family: "Outfit", sans-serif;
+      font-size: 40px;
+      font-weight: 700;
+      color: #00D4FF;
+      letter-spacing: 0.04em;
+    }
+    .s2-sub {
+      font-family: "Space Mono", monospace;
+      font-size: 28px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+    .s2-meter {
+      position: absolute;
+      right: 196px;
+      top: 315px;
+      background: rgba(14, 21, 56, 0.90);
+      border: 2px solid #00D4FF;
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-family: "Space Mono", monospace;
+      font-size: 28px;
+      font-weight: 700;
+      color: #FFD147;
+      pointer-events: none;
+    }
+    .s2-eye-badge {
+      position: absolute;
+      left: 120px;
+      top: 315px;
+      background: rgba(14, 21, 56, 0.90);
+      border: 2px solid #FFD147;
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-family: "Space Mono", monospace;
+      font-size: 28px;
+      font-weight: 700;
+      color: #FFD147;
+      pointer-events: none;
+    }
+  </style>
+  <div id="root" data-composition-id="scene-02-shiva" data-width="1080" data-height="1920">
+    <div id="s2-wrap" class="clip s2-stage" data-start="0" data-duration="7.5">
+      <div class="s2-bg" data-layout-ignore></div>
+
+      <svg class="s2-svg" viewBox="0 0 1080 1920" data-layout-ignore>
+        <defs>
+          <radialGradient id="s2-halo" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#00D4FF" stop-opacity="0.52" />
+            <stop offset="55%" stop-color="#1E3F99" stop-opacity="0.22" />
+            <stop offset="100%" stop-color="#0A0E27" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="s2-lotus" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#00D4FF" />
+            <stop offset="100%" stop-color="#193A8A" />
+          </linearGradient>
+        </defs>
+
+        <g id="s2-cam">
+          <!-- Concentric spinning yantra rings behind Shiva -->
+          <circle id="s2-halo-circle" cx="540" cy="760" r="340" fill="url(#s2-halo)" />
+          <g id="s2-yantra-outer">
+            <circle cx="540" cy="760" r="290" fill="none" stroke="#00D4FF" stroke-opacity="0.45" stroke-width="4" stroke-dasharray="18 14" />
+            <polygon points="540,470 790,905 290,905" fill="none" stroke="#00D4FF" stroke-opacity="0.28" stroke-width="3" />
+          </g>
+          <g id="s2-yantra-inner">
+            <circle cx="540" cy="760" r="220" fill="none" stroke="#FFD147" stroke-opacity="0.5" stroke-width="3" stroke-dasharray="8 12" />
+            <polygon points="540,980 730,650 350,650" fill="none" stroke="#FFD147" stroke-opacity="0.32" stroke-width="3" />
+          </g>
+
+          <!-- Floating Kurzgesagt Lotus Pedestal -->
+          <g id="s2-lotus-group">
+            <ellipse cx="540" cy="1005" rx="195" ry="30" fill="#182A6B" stroke="#00D4FF" stroke-width="3" />
+            <path d="M 380 995 Q 460 950 540 995 Q 620 950 700 995 Z" fill="url(#s2-lotus)" opacity="0.88" />
+            <path d="M 435 1002 Q 540 935 645 1002 Z" fill="#00D4FF" opacity="0.65" />
+          </g>
+
+          <!-- Geometric Flat-Vector Meditating Shiva -->
+          <g id="s2-shiva-body">
+            <!-- Crossed meditative legs silhouette -->
+            <path d="M 375 968 C 375 918, 445 900, 540 905 C 635 900, 705 918, 705 968 C 660 990, 420 990, 375 968 Z" fill="#131F4D" stroke="#00D4FF" stroke-width="4" />
+            <!-- Flowing geometric blue hair waves -->
+            <path id="s2-hair" d="M 465 655 C 405 685, 395 755, 360 790 C 405 805, 455 775, 480 730 Z" fill="#1B3C8C" stroke="#00D4FF" stroke-width="3" />
+            <path id="s2-hair-r" d="M 615 655 C 675 685, 685 755, 720 790 C 675 805, 625 775, 600 730 Z" fill="#1B3C8C" stroke="#00D4FF" stroke-width="3" />
+
+            <!-- Torso & arms in dhyana mudra -->
+            <path d="M 475 730 L 605 730 L 635 845 C 655 885, 605 920, 540 920 C 475 920, 425 885, 445 845 Z" fill="#162863" stroke="#00D4FF" stroke-width="4" />
+            <!-- Hands folded at center -->
+            <ellipse cx="540" cy="872" rx="44" ry="20" fill="#1D3780" stroke="#FFD147" stroke-width="3" />
+            <!-- Rudraksha golden collar beads -->
+            <circle cx="515" cy="744" r="7" fill="#FFD147" />
+            <circle cx="540" cy="750" r="8" fill="#FFD147" />
+            <circle cx="565" cy="744" r="7" fill="#FFD147" />
+
+            <!-- Head + Topknot Jata -->
+            <ellipse cx="540" cy="665" rx="54" ry="66" fill="#193074" stroke="#00D4FF" stroke-width="4" />
+            <circle cx="540" cy="585" r="34" fill="#193074" stroke="#00D4FF" stroke-width="4" />
+            <!-- Crescent Moon (Chandra) -->
+            <path id="s2-moon" d="M 564 560 A 26 26 0 1 0 596 592 A 20 20 0 1 1 564 560 Z" fill="#FFD147" />
+            <!-- Glowing Third Eye diamond -->
+            <polygon id="s2-thirdeye" points="540,636 549,649 540,662 531,649" fill="#00D4FF" />
+            <!-- Closed peaceful eye arcs -->
+            <path d="M 510 668 Q 520 676 530 668" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" />
+            <path d="M 550 668 Q 560 676 570 668" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" />
+          </g>
+
+          <!-- Infographics pointer path from badge to Third Eye -->
+          <path id="s2-pointer" d="M 380 390 L 460 595 L 522 644" fill="none" stroke="#00D4FF" stroke-width="3" stroke-dasharray="320" stroke-dashoffset="320" />
+        </g>
+      </svg>
+
+      <div id="s2-card" class="s2-card">
+        <div class="s2-title">SHIVA</div>
+        <div class="s2-sub">PURE CONSCIOUSNESS</div>
+      </div>
+
+      <div id="s2-meter" class="s2-meter">STILLNESS • 0 Hz</div>
+      <div id="s2-eye-badge" class="s2-eye-badge">BEYOND FORM</div>
+
+      <!-- Arrival golden flash from Scene 1 portal -->
+      <div id="s2-flash" style="position:absolute;inset:0;background:#FFD147;pointer-events:none;" data-layout-ignore></div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    // Golden portal flash fade-out at scene start
+    tl.fromTo("#s2-flash", { opacity: 0.9 }, { opacity: 0, duration: 0.35, ease: "power2.out" }, 0);
+
+    // Shiva rises calmly into frame; sacred yantra rings counter-rotate continuously
+    tl.fromTo("#s2-shiva-body", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.65, ease: "back.out(1.2)" }, 0.1);
+    tl.fromTo("#s2-shiva-body", { y: 0 }, { y: -14, duration: 3.3, ease: "sine.inOut", yoyo: true, repeat: 1, immediateRender: false }, 0.75);
+    tl.fromTo("#s2-lotus-group", { scale: 0.7, opacity: 0, svgOrigin: "540 995" }, { scale: 1, opacity: 1, duration: 0.55, ease: "back.out(1.4)" }, 0.15);
+
+    tl.fromTo("#s2-yantra-outer", { rotation: 0, svgOrigin: "540 760" }, { rotation: 90, duration: 7.5, ease: "none" }, 0);
+    tl.fromTo("#s2-yantra-inner", { rotation: 0, svgOrigin: "540 760" }, { rotation: -120, duration: 7.5, ease: "none" }, 0);
+    tl.fromTo("#s2-halo-circle", { scale: 0.9, svgOrigin: "540 760" }, { scale: 1.12, duration: 3.7, ease: "sine.inOut", yoyo: true, repeat: 1 }, 0);
+
+    // Infographic badge & SVG pointer reveal
+    tl.fromTo("#s2-card", { opacity: 0, x: -35 }, { opacity: 1, x: 0, duration: 0.4, ease: "back.out(1.4)" }, 0.45);
+    tl.fromTo("#s2-meter", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.4)" }, 0.7);
+    tl.fromTo("#s2-pointer", { strokeDashoffset: 320 }, { strokeDashoffset: 0, duration: 0.55, ease: "power2.out" }, 0.85);
+
+    // Snap punch-in on beat 2 ("timeless meditation") + Third Eye ignition + micro-beat badge at 5.2s
+    tl.fromTo("#s2-cam", { scale: 1, svgOrigin: "540 720" }, { scale: 1.18, duration: 0.35, ease: "power3.out" }, 4.0);
+    tl.fromTo("#s2-thirdeye", { scale: 1, fill: "#00D4FF", svgOrigin: "540 649" }, { scale: 1.65, fill: "#FFD147", duration: 0.4, ease: "back.out(1.6)" }, 4.05);
+    tl.fromTo("#s2-card", { opacity: 1 }, { opacity: 0, x: -20, duration: 0.25, ease: "power2.in", immediateRender: false }, 3.85);
+    tl.fromTo("#s2-pointer", { opacity: 1 }, { opacity: 0, duration: 0.2, immediateRender: false }, 3.85);
+    tl.fromTo("#s2-eye-badge", { opacity: 0, x: -25 }, { opacity: 1, x: 0, duration: 0.4, ease: "back.out(1.4)" }, 5.15);
+
+    window.__timelines["scene-02-shiva"] = tl;
+  </script>
+</template>

@@ -1,0 +1,242 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Montserrat";
+      src: url("assets/fonts/Montserrat-Bold.otf") format("opentype");
+      font-weight: 700;
+      font-style: normal;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #030612;
+    }
+    .s2-stage {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    /* Three Layered Visual Beats inside 0:13.5 - 0:28.0 (never empty!) */
+    .s2-plate {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .s2-pillars {
+      opacity: 1;
+      filter: contrast(1.12) saturate(1.25);
+    }
+    .s2-quantum {
+      opacity: 0;
+      mix-blend-mode: screen;
+    }
+    .s2-omstar {
+      opacity: 0;
+      filter: contrast(1.14) saturate(1.25);
+    }
+    /* Ramayana Cyan-vs-Gold Nebula Glow */
+    .galaxian-haze {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 44%, rgba(0, 212, 255, 0.36) 0%, transparent 50%),
+                  radial-gradient(circle at 72% 52%, rgba(255, 180, 48, 0.28) 0%, transparent 50%);
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+    .s2-canvas {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+    .om-core {
+      position: absolute;
+      left: 340px;
+      top: 560px;
+      width: 400px;
+      height: 400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Playfair Display", serif;
+      font-size: 215px;
+      font-weight: 700;
+      color: #FFD147;
+      text-shadow: 0 0 46px rgba(255, 209, 71, 0.98), 0 0 110px rgba(0, 212, 255, 0.72);
+      pointer-events: none;
+    }
+    .s2-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 45%, rgba(3, 6, 18, 0) 35%, rgba(3, 6, 18, 0.76) 100%);
+      pointer-events: none;
+    }
+    .citation-badge {
+      position: absolute;
+      left: 120px;
+      top: 295px;
+      display: flex;
+      align-items: stretch;
+      gap: 14px;
+      padding: 12px 22px 12px 14px;
+      background: rgba(3, 6, 18, 0.88);
+      border: 1px solid rgba(0, 212, 255, 0.50);
+      border-radius: 10px;
+      pointer-events: none;
+    }
+    .badge-bar {
+      width: 5px;
+      background: #FFD147;
+      border-radius: 3px;
+    }
+    .badge-title {
+      font-family: "Space Mono", monospace;
+      font-size: 28px;
+      font-weight: 700;
+      color: #FFD147;
+    }
+    .badge-sub {
+      font-family: "Outfit", sans-serif;
+      font-size: 28px;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+    .scripture-card {
+      position: absolute;
+      left: 120px;
+      width: 768px;
+      top: 416px;
+      padding: 10px;
+      background: rgba(6, 11, 24, 0.94);
+      border: 1px solid rgba(0, 212, 255, 0.55);
+      border-radius: 14px;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.92);
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .scripture-frame {
+      position: relative;
+      width: 100%;
+      height: 360px;
+      overflow: hidden;
+      border-radius: 8px;
+    }
+    .scripture-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: right 32%;
+      transform: scale(1.05);
+      filter: contrast(1.08) sepia(0.18);
+    }
+    .scripture-meta {
+      padding: 10px 6px 4px 6px;
+      font-family: "Montserrat", sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #F6C957;
+      text-align: center;
+    }
+  </style>
+  <div id="root" data-composition-id="scene-02-quantum" data-width="1080" data-height="1920">
+    <div id="s2-wrap" class="clip s2-stage" data-start="0" data-duration="14.5">
+      <!-- Describing Visual A: Radiant Cyan Pillars of Creation Nebula (Before Time Existed) -->
+      <img id="s2-pillars" class="s2-plate s2-pillars" src="assets/scenes/so-02a-pillars.jpg" alt="Cyan nebula stardust before time existed" data-layout-ignore />
+      <!-- Describing Visual B: Quantum Void Ripples Overlaid in Screen Mode -->
+      <img id="s2-quantum" class="s2-plate s2-quantum" src="assets/scenes/so-02-quantum.jpg" alt="Quantum ripples stirred in space" data-layout-ignore />
+      <!-- Describing Visual C: Blazing Golden Embryonic Om Starburst -->
+      <img id="s2-omstar" class="s2-plate s2-omstar" src="assets/scenes/so-02b-omstar.jpg" alt="Golden cosmic star stirred by Om vibration" data-layout-ignore />
+
+      <div id="s2-haze" class="galaxian-haze" data-layout-ignore></div>
+      <canvas id="s2-stars" class="s2-canvas" width="1080" height="1920" data-layout-ignore></canvas>
+      <div class="s2-vignette" data-layout-ignore></div>
+
+      <!-- Pure Luminous Sacred Om Glow (No wireframe rings or tilted axes!) -->
+      <div id="s2-om" class="om-core" data-layout-ignore>ॐ</div>
+
+      <div id="s2-cit" class="citation-badge">
+        <div class="badge-bar" data-layout-ignore></div>
+        <div>
+          <div class="badge-title">RIG VEDA 10.129</div>
+          <div class="badge-sub">NASADIYA SUKTA</div>
+        </div>
+      </div>
+
+      <div id="s2-manuscript" class="scripture-card">
+        <div class="scripture-frame" data-layout-ignore>
+          <img id="s2-ms-img" class="scripture-img" src="assets/scriptures/rigveda_sharada.jpg" alt="Ancient Rigveda Sharada manuscript preserved at BORI Pune" data-layout-ignore />
+        </div>
+        <div class="scripture-meta">RIG VEDA • SHARADA MANUSCRIPT (BORI PUNE)</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    // Seeded 3D fly-through cyan & gold stardust particles + soundwave shimmer
+    const canvas = document.getElementById("s2-stars");
+    const ctx = canvas.getContext("2d");
+    const stars = [];
+    for (let i = 0; i < 110; i++) {
+      const h1 = Math.sin(i * 19.31) * 32768.5;
+      const h2 = Math.sin(i * 53.77) * 18493.2;
+      const h3 = Math.sin(i * 91.13) * 44123.7;
+      stars.push({
+        x: ((h1 - Math.floor(h1)) - 0.5) * 1650,
+        y: ((h2 - Math.floor(h2)) - 0.5) * 2400,
+        z0: 0.14 + (h3 - Math.floor(h3)) * 0.86,
+        cyan: i % 3 !== 0,
+        rad: 1.6 + (i % 3) * 0.9,
+      });
+    }
+    const state = { p: 0 };
+    function draw() {
+      ctx.clearRect(0, 0, 1080, 1920);
+      for (const s of stars) {
+        let z = (s.z0 - state.p * 0.6) % 1;
+        if (z < 0.08) z += 0.92;
+        const px = 540 + s.x / (z * 1.4);
+        const py = 860 + s.y / (z * 1.4);
+        if (px < -20 || px > 1100 || py < -20 || py > 1940) continue;
+        ctx.globalAlpha = Math.min(0.85, (1 - z) * 1.15);
+        ctx.fillStyle = s.cyan ? "#00D4FF" : "#FFD147";
+        ctx.beginPath();
+        ctx.arc(px, py, (s.rad / z) * 0.95, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+    tl.to(state, { p: 1, duration: 14.5, ease: "none", onUpdate: draw }, 0);
+    draw();
+
+    // Rich continuous visual transitions across 0:13.5 -> 0:28.0:
+    // 0s -> 6.0s: Vibrant Hubble Cyan Pillars drifting forward ("before time or matter existed")
+    tl.fromTo("#s2-pillars", { scale: 1.06, x: -18 }, { scale: 1.24, x: 18, duration: 11.0, ease: "sine.inOut" }, 0);
+    // 4.5s -> 11.0s: Quantum Ripples glow across the cyan pillars ("neither existence nor non-existence... quantum-like void")
+    tl.fromTo("#s2-quantum", { opacity: 0, scale: 1.04 }, { opacity: 0.85, scale: 1.18, duration: 2.0, ease: "sine.inOut" }, 4.2);
+    // 9.5s -> 14.5s: Golden Embers & Embryonic Om Starburst bloom outward ("primordial vibration: Om.")
+    tl.fromTo("#s2-omstar", { opacity: 0, scale: 1.18 }, { opacity: 1.0, scale: 1.02, duration: 2.2, ease: "power2.out" }, 9.2);
+    tl.to("#s2-pillars", { opacity: 0.25, duration: 2.0 }, 9.2);
+
+    // Om emblem pulses softly at 9.8s, then surges at 12.4s right on spoken word "Om"
+    tl.fromTo("#s2-om", { opacity: 0, scale: 0.72 }, { opacity: 0.72, scale: 0.96, duration: 1.6, ease: "power2.out" }, 9.4);
+    tl.fromTo("#s2-om", { opacity: 0.72, scale: 0.96 }, { opacity: 1.0, scale: 1.22, duration: 0.55, ease: "back.out(1.4)", immediateRender: false }, 12.4);
+
+    tl.fromTo("#s2-cit", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.45, ease: "back.out(1.4)" }, 0.4);
+    tl.to("#s2-cit", { opacity: 0, x: -16, duration: 0.35, ease: "power2.in" }, 11.4);
+
+    tl.fromTo("#s2-manuscript", { opacity: 0, y: 24, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "power3.out" }, 0.6);
+    tl.fromTo("#s2-ms-img", { scale: 1.0 }, { scale: 1.08, duration: 7.8, ease: "none" }, 0.6);
+    tl.to("#s2-manuscript", { opacity: 0, y: -12, duration: 0.45, ease: "power2.in" }, 8.3);
+
+    window.__timelines["scene-02-quantum"] = tl;
+  </script>
+</template>

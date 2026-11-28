@@ -1,0 +1,192 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0A0E27;
+    }
+    .s5-stage {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .s5-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 42%, #193A47 0%, #101A3B 60%, #0A0E27 100%);
+    }
+    .s5-svg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+    .s5-card {
+      position: absolute;
+      left: 120px;
+      top: 295px;
+      background: rgba(14, 34, 48, 0.90);
+      border-left: 6px solid #2CE8A2;
+      border-radius: 12px;
+      padding: 14px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      pointer-events: none;
+    }
+    .s5-title {
+      font-family: "Outfit", sans-serif;
+      font-size: 40px;
+      font-weight: 700;
+      color: #2CE8A2;
+    }
+    .s5-sub {
+      font-family: "Space Mono", monospace;
+      font-size: 28px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+    .s5-balance {
+      position: absolute;
+      right: 196px;
+      top: 300px;
+      width: 260px;
+      background: rgba(14, 34, 48, 0.90);
+      border: 2px solid #2CE8A2;
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .s5-life-pill {
+      position: absolute;
+      right: 196px;
+      top: 410px;
+      background: #2CE8A2;
+      color: #0A0E27;
+      border-radius: 12px;
+      padding: 8px 16px;
+      font-family: "Space Mono", monospace;
+      font-size: 28px;
+      font-weight: 700;
+      pointer-events: none;
+    }
+    .bal-title {
+      font-family: "Space Mono", monospace;
+      font-size: 28px;
+      font-weight: 700;
+      color: #FFD147;
+    }
+    .bal-track {
+      width: 100%;
+      height: 16px;
+      background: #14223B;
+      border-radius: 8px;
+      display: flex;
+      overflow: hidden;
+    }
+    .bal-l {
+      width: 50%;
+      height: 100%;
+      background: #00D4FF;
+    }
+    .bal-r {
+      width: 50%;
+      height: 100%;
+      background: #FFD147;
+    }
+  </style>
+  <div id="root" data-composition-id="scene-05-lasya" data-width="1080" data-height="1920">
+    <div id="s5-wrap" class="clip s5-stage" data-start="0" data-duration="7">
+      <div class="s5-bg" data-layout-ignore></div>
+
+      <svg class="s5-svg" viewBox="0 0 1080 1920" data-layout-ignore>
+        <defs>
+          <radialGradient id="s5-orb-l" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFFFFF" />
+            <stop offset="45%" stop-color="#00D4FF" />
+            <stop offset="100%" stop-color="#0066CC" />
+          </radialGradient>
+          <radialGradient id="s5-orb-r" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFFFFF" />
+            <stop offset="45%" stop-color="#FFD147" />
+            <stop offset="100%" stop-color="#FF6B2B" />
+          </radialGradient>
+        </defs>
+
+        <g id="s5-cam">
+          <!-- Golden & Cyan Harmonic Sinusoidal Wave Ribbons -->
+          <path id="s5-wave-gold" d="M 80 650 Q 310 520 540 650 T 1000 650" fill="none" stroke="#FFD147" stroke-width="10" stroke-linecap="round" stroke-dasharray="1050" stroke-dashoffset="1050" />
+          <path id="s5-wave-cyan" d="M 80 710 Q 310 840 540 710 T 1000 710" fill="none" stroke="#00D4FF" stroke-width="10" stroke-linecap="round" stroke-dasharray="1050" stroke-dashoffset="1050" />
+
+          <!-- Orbiting Shiva & Shakti Harmonic Duet Orbs -->
+          <g id="s5-duet">
+            <circle cx="540" cy="680" r="150" fill="none" stroke="#2CE8A2" stroke-opacity="0.38" stroke-width="4" stroke-dasharray="12 12" />
+            <circle cx="430" cy="680" r="52" fill="url(#s5-orb-l)" stroke="#FFFFFF" stroke-width="4" />
+            <circle cx="650" cy="680" r="52" fill="url(#s5-orb-r)" stroke="#FFFFFF" stroke-width="4" />
+          </g>
+
+          <!-- Stylized Emerging Earth Horizon, Turquoise River & Vector Temples -->
+          <g id="s5-earth">
+            <path d="M 140 990 Q 540 925 940 990 L 940 1070 L 140 1070 Z" fill="#13334C" stroke="#2CE8A2" stroke-width="4" />
+            <!-- Ancient Temple Shikhara Vectors rising smoothly -->
+            <g id="s5-temples" fill="#FFD147" stroke="#0A0E27" stroke-width="3">
+              <polygon points="350,970 385,870 420,970" />
+              <rect x="342" y="968" width="86" height="24" rx="4" />
+              <polygon points="500,965 540,840 580,965" fill="#FF6B2B" />
+              <rect x="492" y="963" width="96" height="28" rx="4" />
+              <polygon points="660,970 695,875 730,970" />
+              <rect x="652" y="968" width="86" height="24" rx="4" />
+            </g>
+            <!-- Flowing Turquoise River -->
+            <path id="s5-river" d="M 180 1035 Q 400 995 540 1032 T 900 1025" fill="none" stroke="#00D4FF" stroke-width="14" stroke-linecap="round" stroke-dasharray="820" stroke-dashoffset="820" />
+          </g>
+        </g>
+      </svg>
+
+      <div id="s5-card" class="s5-card">
+        <div class="s5-title">LASYA</div>
+        <div class="s5-sub">GENTLE HARMONY</div>
+      </div>
+
+      <div id="s5-balance" class="s5-balance">
+        <div class="bal-title">50/50 BALANCE</div>
+        <div class="bal-track" data-layout-ignore>
+          <div class="bal-l" data-layout-ignore></div>
+          <div class="bal-r" data-layout-ignore></div>
+        </div>
+      </div>
+
+      <div id="s5-life-pill" class="s5-life-pill">LIFE AWAKENED</div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    // Sinusoidal waves draw across the stage
+    tl.fromTo("#s5-wave-gold", { strokeDashoffset: 1050 }, { strokeDashoffset: 0, duration: 1.5, ease: "power2.out" }, 0.1);
+    tl.fromTo("#s5-wave-cyan", { strokeDashoffset: 1050 }, { strokeDashoffset: 0, duration: 1.5, ease: "power2.out" }, 0.25);
+
+    // Duet harmonic orbit around center
+    tl.fromTo("#s5-duet", { rotation: -20, scale: 0.7, svgOrigin: "540 680" }, { rotation: 160, scale: 1.04, duration: 7.0, ease: "sine.inOut" }, 0);
+
+    // Vector temples spring up out of earth horizon + river flows
+    tl.fromTo("#s5-earth", { y: 80, opacity: 0 }, { y: 0, opacity: 1, duration: 0.65, ease: "back.out(1.3)" }, 0.6);
+    tl.fromTo("#s5-temples", { scaleY: 0, svgOrigin: "540 990" }, { scaleY: 1, duration: 0.7, ease: "back.out(1.6)" }, 1.25);
+    tl.fromTo("#s5-river", { strokeDashoffset: 820 }, { strokeDashoffset: 0, duration: 1.4, ease: "power2.out" }, 1.65);
+
+    // Badges appear cleanly + second-half micro-event
+    tl.fromTo("#s5-card", { opacity: 0, x: -35 }, { opacity: 1, x: 0, duration: 0.4, ease: "back.out(1.4)" }, 0.3);
+    tl.fromTo("#s5-balance", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.4)" }, 0.55);
+    tl.fromTo("#s5-life-pill", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.4)" }, 4.9);
+
+    // Smooth scale drift on beat 2 ("beauty & balance into Earth")
+    tl.fromTo("#s5-cam", { scale: 1, svgOrigin: "540 800" }, { scale: 1.12, duration: 3.3, ease: "sine.inOut" }, 3.5);
+
+    window.__timelines["scene-05-lasya"] = tl;
+  </script>
+</template>

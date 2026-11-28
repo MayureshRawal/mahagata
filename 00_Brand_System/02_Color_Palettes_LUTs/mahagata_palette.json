@@ -1,0 +1,34 @@
+{
+  "brand": "Mahagata",
+  "paletteName": "Sacred Charcoal & Burnished Gold",
+  "archetype": "Warm Heritage & Story",
+  "colors": {
+    "sacredCharcoal": { "hex": "#141210", "rgb": [20, 18, 16], "role": "Primary Dark (60%)" },
+    "deepUmber": { "hex": "#1E1916", "rgb": [30, 25, 22], "role": "Surface Dark" },
+    "warmParchment": { "hex": "#F2E9D8", "rgb": [242, 233, 216], "role": "Primary Light (30%)" },
+    "agedIvory": { "hex": "#DDD0B8", "rgb": [221, 208, 184], "role": "Secondary Light" },
+    "burnishedGold": { "hex": "#C89B3C", "rgb": [200, 155, 60], "role": "Primary Accent (10%)" },
+    "terracottaSeal": { "hex": "#B85032", "rgb": [184, 80, 50], "role": "Secondary Accent" },
+    "smokedBronze": { "hex": "#8C6D3F", "rgb": [140, 109, 63], "role": "Muted Accent" }
+  },
+  "typography": {
+    "display": { "latin": "Cinzel", "devanagari": "Noto Serif Devanagari" },
+    "editorialSerif": { "latin": "Cormorant Garamond", "devanagari": "Noto Serif Devanagari" },
+    "captionsSans": { "latin": "Plus Jakarta Sans", "devanagari": "Noto Sans Devanagari" }
+  },
+  "videoSpec": {
+    "aspectRatio": "9:16",
+    "resolution": { "width": 1080, "height": 1920 },
+    "fps": 24,
+    "safeZone": {
+      "topDeadPx": 220,
+      "bottomDeadPx": 420,
+      "rightDeadPx": 140,
+      "captionCenterY": 1310
+    },
+    "audio": {
+      "targetLUFS": -14,
+      "truePeakDBTP": -1.0
+    }
+  }
+}

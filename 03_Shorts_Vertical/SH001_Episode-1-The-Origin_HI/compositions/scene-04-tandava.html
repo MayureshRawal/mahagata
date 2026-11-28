@@ -1,0 +1,59 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #141210;
+    }
+    .s4-frame {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .s4-art {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .s4-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 38%, rgba(20, 18, 16, 0) 42%, rgba(20, 18, 16, 0.76) 100%);
+      pointer-events: none;
+    }
+    .s4-scrim {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 46%;
+      background: linear-gradient(to top, rgba(20, 18, 16, 0.90) 0%, rgba(20, 18, 16, 0) 100%);
+      pointer-events: none;
+    }
+    .s4-wash {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 38%, rgba(200, 155, 60, 0.45) 0%, rgba(20, 18, 16, 0.95) 80%);
+      pointer-events: none;
+    }
+  </style>
+  <div data-hf-id="hf-e4u4" id="root" data-composition-id="scene-04-tandava" data-width="1080" data-height="1920">
+    <div data-hf-id="hf-0t91" id="s4-wrap" class="clip s4-frame" data-start="0" data-duration="14.5">
+      <img data-hf-id="hf-kqnd" id="s4-img" class="s4-art" src="assets/scenes/scene-04-tandava.jpg" alt="Shiva performing the cosmic Nataraja Tandava in a ring of fire" data-layout-allow-overflow />
+      <div data-hf-id="hf-3kxx" class="s4-vignette" data-layout-ignore></div>
+      <div data-hf-id="hf-xgj9" class="s4-scrim" data-layout-ignore></div>
+      <div data-hf-id="hf-lln7" id="s4-wash" class="s4-wash" data-layout-ignore></div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s4-img", { scale: 1.02, rotation: -0.5 }, { scale: 1.15, rotation: 0.9, duration: 14.5, ease: "sine.inOut" }, 0);
+    tl.fromTo("#s4-wash", { opacity: 0.9 }, { opacity: 0, duration: 0.5, ease: "power2.out" }, 0);
+    tl.fromTo("#s4-wash", { opacity: 0 }, { opacity: 0.85, duration: 0.5, ease: "power2.in", immediateRender: false }, 14.0);
+    window.__timelines["scene-04-tandava"] = tl;
+  </script>
+</template>

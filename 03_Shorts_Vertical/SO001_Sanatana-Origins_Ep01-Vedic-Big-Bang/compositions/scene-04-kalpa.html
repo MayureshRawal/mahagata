@@ -1,0 +1,202 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Montserrat";
+      src: url("assets/fonts/Montserrat-Bold.otf") format("opentype");
+      font-weight: 700;
+      font-style: normal;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #030612;
+    }
+    .s4-stage {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    /* Clean 3D Sunlit Earth over Milky Way (Zero wireframe triangles or axes!) */
+    .s4-earth {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 48%;
+      filter: contrast(1.06) saturate(1.14);
+    }
+    .galaxian-glow {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 45%, rgba(0, 212, 255, 0.28) 0%, transparent 50%),
+                  radial-gradient(circle at 75% 55%, rgba(255, 196, 61, 0.22) 0%, transparent 50%);
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+    .s4-canvas {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+    .s4-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 48%, rgba(3, 6, 18, 0) 34%, rgba(3, 6, 18, 0.78) 100%);
+      pointer-events: none;
+    }
+    .citation-badge {
+      position: absolute;
+      left: 120px;
+      top: 295px;
+      display: flex;
+      align-items: stretch;
+      gap: 14px;
+      padding: 12px 22px 12px 14px;
+      background: rgba(3, 6, 18, 0.88);
+      border: 1px solid rgba(255, 209, 71, 0.55);
+      border-radius: 10px;
+      pointer-events: none;
+    }
+    .badge-bar {
+      width: 5px;
+      background: #FFD147;
+      border-radius: 3px;
+    }
+    .badge-title {
+      font-family: "Space Mono", monospace;
+      font-size: 28px;
+      font-weight: 700;
+      color: #FFD147;
+    }
+    .kalpa-plaque {
+      position: absolute;
+      left: 120px;
+      width: 768px;
+      bottom: 840px;
+      text-align: center;
+      padding: 14px 20px;
+      background: rgba(3, 6, 18, 0.90);
+      border: 2px solid #FFD147;
+      border-radius: 12px;
+      font-family: "Space Mono", monospace;
+      font-size: 30px;
+      font-weight: 700;
+      color: #FFD147;
+      pointer-events: none;
+    }
+    .scripture-card {
+      position: absolute;
+      left: 120px;
+      width: 768px;
+      top: 378px;
+      padding: 10px;
+      background: rgba(6, 11, 24, 0.94);
+      border: 1px solid rgba(246, 201, 87, 0.55);
+      border-radius: 14px;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.92);
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .scripture-frame {
+      position: relative;
+      width: 100%;
+      height: 390px;
+      overflow: hidden;
+      border-radius: 8px;
+    }
+    .scripture-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 2%;
+    }
+    .scripture-meta {
+      padding: 10px 6px 4px 6px;
+      font-family: "Montserrat", sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: #F6C957;
+      text-align: center;
+    }
+  </style>
+  <div id="root" data-composition-id="scene-04-kalpa" data-width="1080" data-height="1920">
+    <div id="s4-wrap" class="clip s4-stage" data-start="0" data-duration="16">
+      <img id="s4-earth" class="s4-earth" src="assets/scenes/so-04-earth.jpg" alt="Hyper-detailed Earth suspended in deep Milky Way cosmos" data-layout-ignore />
+      <div class="galaxian-glow" data-layout-ignore></div>
+      <canvas id="s4-stars" class="s4-canvas" width="1080" height="1920" data-layout-ignore></canvas>
+      <div class="s4-vignette" data-layout-ignore></div>
+
+      <div id="s4-cit" class="citation-badge">
+        <div class="badge-bar" data-layout-ignore></div>
+        <div class="badge-title">BHAGAVATA PURANA 3.11</div>
+      </div>
+
+      <div id="s4-manuscript" class="scripture-card">
+        <div class="scripture-frame" data-layout-ignore>
+          <img id="s4-ms-img" class="scripture-img" src="assets/scriptures/bhagavata_18c.jpg" alt="18th century illuminated Bhagavata Purana manuscript folio with Trimurti" data-layout-ignore />
+        </div>
+        <div class="scripture-meta">BHAGAVATA PURANA • 18TH C. ILLUMINATED FOLIO</div>
+      </div>
+
+      <div id="s4-kalpa" class="kalpa-plaque">1 KALPA = 4.32 BILLION YEARS</div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    // Seeded 3D fly-through cosmic dust particles orbiting around sunlit Earth
+    const canvas = document.getElementById("s4-stars");
+    const ctx = canvas.getContext("2d");
+    const stars = [];
+    for (let i = 0; i < 90; i++) {
+      const h1 = Math.sin(i * 21.13) * 38127.4;
+      const h2 = Math.sin(i * 49.87) * 29481.6;
+      const h3 = Math.sin(i * 73.29) * 14923.8;
+      stars.push({
+        x: ((h1 - Math.floor(h1)) - 0.5) * 1550,
+        y: ((h2 - Math.floor(h2)) - 0.5) * 2250,
+        z0: 0.14 + (h3 - Math.floor(h3)) * 0.86,
+        cyan: i % 2 === 0,
+        rad: 1.5 + (i % 3) * 0.8,
+      });
+    }
+    const state = { p: 0 };
+    function draw() {
+      ctx.clearRect(0, 0, 1080, 1920);
+      for (const s of stars) {
+        let z = (s.z0 - state.p * 0.45) % 1;
+        if (z < 0.08) z += 0.92;
+        const px = 540 + s.x / (z * 1.4);
+        const py = 880 + s.y / (z * 1.4);
+        if (px < -20 || px > 1100 || py < -20 || py > 1940) continue;
+        ctx.globalAlpha = Math.min(0.80, (1 - z) * 1.1);
+        ctx.fillStyle = s.cyan ? "#00D4FF" : "#FFD147";
+        ctx.beginPath();
+        ctx.arc(px, py, (s.rad / z) * 0.9, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+    tl.to(state, { p: 1, duration: 16, ease: "none", onUpdate: draw }, 0);
+    draw();
+
+    // Smooth monumental cinematic orbital pan across sunlit Earth
+    tl.fromTo("#s4-earth", { scale: 1.14, x: -30 }, { scale: 1.04, x: 30, duration: 16, ease: "sine.inOut" }, 0);
+
+    tl.fromTo("#s4-cit", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.45, ease: "back.out(1.4)" }, 0.45);
+    tl.fromTo("#s4-manuscript", { opacity: 0, y: 24, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "power3.out" }, 0.65);
+    tl.fromTo("#s4-ms-img", { scale: 1.0 }, { scale: 1.08, duration: 9.0, ease: "none" }, 0.65);
+    tl.to("#s4-manuscript", { opacity: 0, y: -12, duration: 0.45, ease: "power2.in" }, 9.7);
+    tl.fromTo("#s4-kalpa", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.4)" }, 10.6);
+
+    window.__timelines["scene-04-kalpa"] = tl;
+  </script>
+</template>

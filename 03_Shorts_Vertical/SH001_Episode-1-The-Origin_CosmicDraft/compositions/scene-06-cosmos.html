@@ -1,0 +1,135 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: transparent;
+    }
+    .s6-stage {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .s6-inner {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    /* Photorealistic Earth over Milky Way Galactic Core */
+    .s6-earth-wrap {
+      position: absolute;
+      inset: 0;
+      -webkit-mask-image: radial-gradient(ellipse 48% 36% at 50% 56%, #000000 58%, transparent 94%);
+      mask-image: radial-gradient(ellipse 48% 36% at 50% 56%, #000000 58%, transparent 94%);
+      pointer-events: none;
+    }
+    .s6-earth-art {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 44%;
+    }
+    .s6-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 48%, rgba(6, 9, 25, 0) 32%, rgba(6, 9, 25, 0.72) 100%);
+      pointer-events: none;
+    }
+    .s6-scrim {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 44%;
+      background: linear-gradient(to top, rgba(6, 9, 25, 0.94) 0%, rgba(6, 9, 25, 0) 100%);
+      pointer-events: none;
+    }
+    .s6-svg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+    .s6-overlay {
+      position: absolute;
+      left: 120px;
+      width: 768px;
+      top: 295px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+      pointer-events: none;
+    }
+    .s6-seal {
+      width: 92px;
+      height: 92px;
+    }
+    .s6-episode {
+      font-family: "Playfair Display", serif;
+      font-size: 54px;
+      font-weight: 700;
+      line-height: 1.15;
+      color: #FFD147;
+      text-shadow: 0 4px 20px rgba(6, 9, 25, 0.95);
+    }
+    .s6-brand {
+      font-family: "Outfit", sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.26em;
+      color: #FFFFFF;
+      text-shadow: 0 2px 12px rgba(6, 9, 25, 0.95);
+    }
+  </style>
+  <div id="root" data-composition-id="scene-06-cosmos" data-width="1080" data-height="1920">
+    <div id="s6-wrap" class="clip s6-stage" data-start="0" data-duration="5.5">
+      <div id="s6-inner" class="s6-inner">
+        <div class="s6-earth-wrap" data-layout-ignore>
+          <img id="s6-earth" class="s6-earth-art" src="assets/scenes/universe-earth.jpg" alt="Photorealistic Earth floating in the Milky Way cosmos" data-layout-ignore />
+        </div>
+        <div class="s6-vignette" data-layout-ignore></div>
+        <div class="s6-scrim" data-layout-ignore></div>
+
+        <!-- Subtle Orbit Halo + Shooting Stars over Earth -->
+        <svg class="s6-svg" viewBox="0 0 1080 1920" data-layout-ignore>
+          <ellipse id="s6-orbit" cx="540" cy="960" rx="460" ry="160" fill="none" stroke="#00D4FF" stroke-opacity="0.45" stroke-width="3" stroke-dasharray="18 14" />
+          <line id="s6-star-1" x1="150" y1="480" x2="310" y2="560" stroke="#FFD147" stroke-width="4" stroke-linecap="round" stroke-dasharray="190" stroke-dashoffset="190" />
+          <line id="s6-star-2" x1="890" y1="620" x2="740" y2="690" stroke="#00D4FF" stroke-width="4" stroke-linecap="round" stroke-dasharray="190" stroke-dashoffset="190" />
+        </svg>
+
+        <div class="s6-overlay">
+          <img id="s6-seal" class="s6-seal" src="assets/logos/mahagata_seal_gold.svg" alt="Mahagata monogram seal" />
+          <div id="s6-episode" class="s6-episode">Episode 1: The Origin</div>
+          <div id="s6-brand" class="s6-brand">MAHAGATA</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    // Smooth ghost cross-dissolve in + cosmic pull-back lowering Earth slightly clear of title
+    tl.fromTo("#s6-inner", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "sine.inOut" }, 0);
+    tl.fromTo("#s6-earth", { scale: 1.15, y: 120 }, { scale: 0.90, y: 145, duration: 5.5, ease: "sine.out" }, 0);
+    tl.fromTo("#s6-orbit", { rotation: -8, y: 120, svgOrigin: "540 960" }, { rotation: 16, y: 145, duration: 5.5, ease: "none" }, 0);
+
+    // Shooting star streaks
+    tl.fromTo("#s6-star-1", { strokeDashoffset: 190, opacity: 1 }, { strokeDashoffset: -190, opacity: 0, duration: 0.9, ease: "power2.out" }, 0.8);
+    tl.fromTo("#s6-star-2", { strokeDashoffset: 190, opacity: 1 }, { strokeDashoffset: -190, opacity: 0, duration: 0.9, ease: "power2.out" }, 2.4);
+
+    // Seal & title lockup rise
+    tl.fromTo("#s6-seal", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.4)" }, 0.35);
+    tl.fromTo("#s6-episode", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.55);
+    tl.fromTo("#s6-brand", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.75);
+
+    window.__timelines["scene-06-cosmos"] = tl;
+  </script>
+</template>
