@@ -7,8 +7,13 @@
 - `02_Episodes/` — Long-form video projects. Duplicate `_TEMPLATE_Episode` for each new video.
 - `03_Shorts_Vertical/` — 9:16 YouTube Shorts projects. Duplicate `_TEMPLATE_Short` for each new short.
 - `99_Archive/` — Completed and backed-up episode folders.
-- `.agents/skills/` — Installed `ytb-research-skills` (11 YouTube research, hook, channel analysis & scriptwriting skills) and `hyperframes` (9 HTML-to-video creation, registry, media & conversion skills).
+- `.agents/skills/` — Installed `ytb-research-skills` (YouTube research, hook, channel analysis & scriptwriting skills), `hyperframes` (HTML-to-video creation, CLI, registry, media & conversion skills), and custom **Sanatana Origins / Rajasthani Miniature** video skills. See [.agents/skills/README.md](.agents/skills/README.md) for how to invoke every skill and what each is capable of.
 - `tools/`, `brand/`, `research/`, `GEMINI.md` — Companion CLI scripts (`yt.py`, `reel_fetch.py`, `thumbs.py`, `script_check.py`) and research/brand context directories for the skills.
+
+## Sanatana Origins Video Skills (Quick Start)
+
+- **All-in-One Pipeline (`RajasthaniRoyalSkill`):** Ask to build an episode *"using `RajasthaniRoyalSkill`"* to run Hinglish scripting, `hi-IN-MadhurNeural` neural VO, Indian Pahari/Rajasthani miniature art & Sharp smart cutout masking, synced `Montserrat` + `Kokila` captions, and HyperFrames Shorts rendering together in one pass.
+- **Full Skill Breakdown & Usage Guide:** Read [.agents/skills/README.md](.agents/skills/README.md) for individual guides on `pahari-miniature-video`, `smart-paper-masking`, `hinglish-shorts-voice-captions`, `sanatana-origins-episodic-template`, and core `hyperframes` / `media-use` / `script` workflows.
 
 ## Research Skills Setup (Optional Next Steps)
 
