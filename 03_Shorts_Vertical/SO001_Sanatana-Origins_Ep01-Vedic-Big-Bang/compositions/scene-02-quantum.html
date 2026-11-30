@@ -6,43 +6,54 @@
       font-weight: 700;
       font-style: normal;
     }
+    @font-face {
+      font-family: "Kokila";
+      src: url("assets/fonts/kokilab.ttf") format("truetype");
+      font-weight: 700;
+      font-style: normal;
+    }
     #root {
       position: absolute;
       inset: 0;
       overflow: hidden;
-      background: #030612;
+      background: #140D1B;
     }
     .s2-stage {
       position: absolute;
       inset: 0;
       overflow: hidden;
     }
-    /* Three Layered Visual Beats inside 0:13.5 - 0:28.0 (never empty!) */
-    .s2-plate {
+    /* Unified 1080x1935 diorama matching m02 aspect so center figure & rays align seamlessly inside unbroken waves */
+    .s2-diorama {
+      position: absolute;
+      left: 0;
+      top: -7.5px;
+      width: 1080px;
+      height: 1935px;
+      transform-origin: 50% 50.4%;
+      pointer-events: none;
+    }
+    .s2-layer {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      pointer-events: none;
     }
-    .s2-pillars {
-      opacity: 1;
-      filter: contrast(1.12) saturate(1.25);
+    /* Delicate circular golden rays ONLY inside central empty slate clearing (ZERO wave overlap!) */
+    .s2-rays {
+      transform-origin: 50.5% 50.4%;
+      filter: drop-shadow(0 0 18px rgba(246, 201, 87, 0.45));
     }
-    .s2-quantum {
-      opacity: 0;
-      mix-blend-mode: screen;
+    /* True silhouette cutout of center Golden Lotus & flying Kama flame seeds */
+    .s2-lotus {
+      transform-origin: 50.5% 51.5%;
+      filter: contrast(1.12) saturate(1.24) drop-shadow(0 12px 26px rgba(246, 201, 87, 0.55));
     }
-    .s2-omstar {
-      opacity: 0;
-      filter: contrast(1.14) saturate(1.25);
-    }
-    /* Ramayana Cyan-vs-Gold Nebula Glow */
-    .galaxian-haze {
+    .s2-gold-haze {
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 30% 44%, rgba(0, 212, 255, 0.36) 0%, transparent 50%),
-                  radial-gradient(circle at 72% 52%, rgba(255, 180, 48, 0.28) 0%, transparent 50%);
+      background: radial-gradient(circle at 50% 50%, rgba(246, 201, 87, 0.25) 0%, rgba(217, 78, 52, 0.14) 36%, transparent 66%);
       mix-blend-mode: screen;
       pointer-events: none;
     }
@@ -54,26 +65,26 @@
       mix-blend-mode: screen;
       pointer-events: none;
     }
-    .om-core {
-      position: absolute;
-      left: 340px;
-      top: 560px;
-      width: 400px;
-      height: 400px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: "Playfair Display", serif;
-      font-size: 215px;
-      font-weight: 700;
-      color: #FFD147;
-      text-shadow: 0 0 46px rgba(255, 209, 71, 0.98), 0 0 110px rgba(0, 212, 255, 0.72);
-      pointer-events: none;
-    }
     .s2-vignette {
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 50% 45%, rgba(3, 6, 18, 0) 35%, rgba(3, 6, 18, 0.76) 100%);
+      background:
+        linear-gradient(180deg, rgba(16, 10, 22, 0.54) 0%, rgba(16, 10, 22, 0.08) 28%, rgba(16, 10, 22, 0.14) 58%, rgba(12, 7, 16, 0.82) 100%),
+        radial-gradient(circle at 50% 48%, rgba(16, 10, 22, 0) 36%, rgba(12, 7, 16, 0.65) 100%);
+      pointer-events: none;
+    }
+    .om-core {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      font-family: "Kokila", serif;
+      font-size: 210px;
+      font-weight: 700;
+      color: #FFF4CC;
+      text-shadow:
+        0 0 36px rgba(246, 201, 87, 0.92),
+        0 0 72px rgba(217, 78, 52, 0.65);
       pointer-events: none;
     }
     .citation-badge {
@@ -84,8 +95,8 @@
       align-items: stretch;
       gap: 14px;
       padding: 12px 22px 12px 14px;
-      background: rgba(3, 6, 18, 0.88);
-      border: 1px solid rgba(0, 212, 255, 0.50);
+      background: rgba(16, 10, 22, 0.92);
+      border: 1.5px solid rgba(246, 201, 87, 0.70);
       border-radius: 10px;
       pointer-events: none;
     }
@@ -112,8 +123,8 @@
       width: 768px;
       top: 416px;
       padding: 10px;
-      background: rgba(6, 11, 24, 0.94);
-      border: 1px solid rgba(0, 212, 255, 0.55);
+      background: rgba(18, 11, 24, 0.95);
+      border: 1.5px solid rgba(246, 201, 87, 0.65);
       border-radius: 14px;
       box-shadow: 0 18px 46px rgba(0, 0, 0, 0.92);
       overflow: hidden;
@@ -130,41 +141,56 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: right 32%;
-      transform: scale(1.05);
-      filter: contrast(1.08) sepia(0.18);
+      object-position: center 45%;
     }
     .scripture-meta {
       padding: 10px 6px 4px 6px;
       font-family: "Montserrat", sans-serif;
       font-size: 20px;
       font-weight: 700;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.11em;
       text-transform: uppercase;
       color: #F6C957;
       text-align: center;
     }
+    .sanskrit-plaque {
+      position: absolute;
+      left: 120px;
+      width: 768px;
+      top: 416px;
+      padding: 18px 22px;
+      background: rgba(18, 11, 24, 0.93);
+      border: 1.5px solid rgba(246, 201, 87, 0.72);
+      border-radius: 14px;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.92);
+      text-align: center;
+      font-family: "Kokila", serif;
+      font-size: 40px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: #F6C957;
+      text-shadow: 0 3px 14px rgba(0, 0, 0, 0.95);
+      pointer-events: none;
+    }
   </style>
   <div id="root" data-composition-id="scene-02-quantum" data-width="1080" data-height="1920">
-    <div id="s2-wrap" class="clip s2-stage" data-start="0" data-duration="14.5">
-      <!-- Describing Visual A: Radiant Cyan Pillars of Creation Nebula (Before Time Existed) -->
-      <img id="s2-pillars" class="s2-plate s2-pillars" src="assets/scenes/so-02a-pillars.jpg" alt="Cyan nebula stardust before time existed" data-layout-ignore />
-      <!-- Describing Visual B: Quantum Void Ripples Overlaid in Screen Mode -->
-      <img id="s2-quantum" class="s2-plate s2-quantum" src="assets/scenes/so-02-quantum.jpg" alt="Quantum ripples stirred in space" data-layout-ignore />
-      <!-- Describing Visual C: Blazing Golden Embryonic Om Starburst -->
-      <img id="s2-omstar" class="s2-plate s2-omstar" src="assets/scenes/so-02b-omstar.jpg" alt="Golden cosmic star stirred by Om vibration" data-layout-ignore />
+    <div id="s2-wrap" class="clip s2-stage" data-start="0" data-duration="11.9">
+      <div id="s2-diorama" class="s2-diorama" data-layout-ignore>
+        <img id="s2-void" class="s2-layer" src="assets/miniature/bg_s2_clean.jpg" alt="Continuous dark slate-blue swirling ink waves with empty central void" data-layout-ignore />
+        <img id="s2-rays" class="s2-layer s2-rays" style="opacity: 0;" src="assets/miniature/cut_s2_rays.png" alt="Concentric golden Kama rays turning gently inside flat slate void" data-layout-ignore />
+        <img id="s2-lotus" class="s2-layer s2-lotus" style="opacity: 0;" src="assets/miniature/cut_s2_lotus.png" alt="Extracted golden Kama lotus blossom and rising seeds cutout" data-layout-ignore />
+      </div>
 
-      <div id="s2-haze" class="galaxian-haze" data-layout-ignore></div>
+      <div id="s2-haze" class="s2-gold-haze" data-layout-ignore></div>
       <canvas id="s2-stars" class="s2-canvas" width="1080" height="1920" data-layout-ignore></canvas>
       <div class="s2-vignette" data-layout-ignore></div>
 
-      <!-- Pure Luminous Sacred Om Glow (No wireframe rings or tilted axes!) -->
-      <div id="s2-om" class="om-core" data-layout-ignore>ॐ</div>
+      <div id="s2-om" class="om-core" style="opacity: 0;" data-layout-ignore>ॐ</div>
 
       <div id="s2-cit" class="citation-badge">
         <div class="badge-bar" data-layout-ignore></div>
         <div>
-          <div class="badge-title">RIG VEDA 10.129</div>
+          <div class="badge-title">RIG VEDA 10.129.1, .4, .7</div>
           <div class="badge-sub">NASADIYA SUKTA</div>
         </div>
       </div>
@@ -175,67 +201,72 @@
         </div>
         <div class="scripture-meta">RIG VEDA • SHARADA MANUSCRIPT (BORI PUNE)</div>
       </div>
+
+      <div id="s2-sanskrit" class="sanskrit-plaque">नासदासीन्नो सदासीत्तदानीम् · यदि वा न वेद</div>
     </div>
   </div>
   <script>
     window.__timelines = window.__timelines || {};
+    gsap.set("#s2-rays", { opacity: 0 });
+    gsap.set("#s2-lotus", { opacity: 0 });
+    gsap.set("#s2-om", { opacity: 0 });
     const tl = gsap.timeline({ paused: true });
 
-    // Seeded 3D fly-through cyan & gold stardust particles + soundwave shimmer
+    // Seeded antique gold and slate dust particles
     const canvas = document.getElementById("s2-stars");
     const ctx = canvas.getContext("2d");
     const stars = [];
-    for (let i = 0; i < 110; i++) {
+    for (let i = 0; i < 95; i++) {
       const h1 = Math.sin(i * 19.31) * 32768.5;
       const h2 = Math.sin(i * 53.77) * 18493.2;
       const h3 = Math.sin(i * 91.13) * 44123.7;
       stars.push({
-        x: ((h1 - Math.floor(h1)) - 0.5) * 1650,
-        y: ((h2 - Math.floor(h2)) - 0.5) * 2400,
+        x: ((h1 - Math.floor(h1)) - 0.5) * 1600,
+        y: ((h2 - Math.floor(h2)) - 0.5) * 2350,
         z0: 0.14 + (h3 - Math.floor(h3)) * 0.86,
-        cyan: i % 3 !== 0,
-        rad: 1.6 + (i % 3) * 0.9,
+        vermilion: i % 4 === 0,
+        rad: 1.6 + (i % 3) * 0.85,
       });
     }
     const state = { p: 0 };
     function draw() {
       ctx.clearRect(0, 0, 1080, 1920);
       for (const s of stars) {
-        let z = (s.z0 - state.p * 0.6) % 1;
+        let z = (s.z0 - state.p * 0.5) % 1;
         if (z < 0.08) z += 0.92;
         const px = 540 + s.x / (z * 1.4);
-        const py = 860 + s.y / (z * 1.4);
+        const py = 940 + s.y / (z * 1.4);
         if (px < -20 || px > 1100 || py < -20 || py > 1940) continue;
-        ctx.globalAlpha = Math.min(0.85, (1 - z) * 1.15);
-        ctx.fillStyle = s.cyan ? "#00D4FF" : "#FFD147";
+        ctx.globalAlpha = Math.min(0.75, (1 - z) * 0.95);
+        ctx.fillStyle = s.vermilion ? "#E85D3F" : "#F6C957";
         ctx.beginPath();
-        ctx.arc(px, py, (s.rad / z) * 0.95, 0, Math.PI * 2);
+        ctx.arc(px, py, (s.rad / z) * 0.9, 0, Math.PI * 2);
         ctx.fill();
       }
       ctx.globalAlpha = 1;
     }
-    tl.to(state, { p: 1, duration: 14.5, ease: "none", onUpdate: draw }, 0);
+    tl.to(state, { p: 1, duration: 11.9, ease: "none", onUpdate: draw }, 0);
     draw();
 
-    // Rich continuous visual transitions across 0:13.5 -> 0:28.0:
-    // 0s -> 6.0s: Vibrant Hubble Cyan Pillars drifting forward ("before time or matter existed")
-    tl.fromTo("#s2-pillars", { scale: 1.06, x: -18 }, { scale: 1.24, x: 18, duration: 11.0, ease: "sine.inOut" }, 0);
-    // 4.5s -> 11.0s: Quantum Ripples glow across the cyan pillars ("neither existence nor non-existence... quantum-like void")
-    tl.fromTo("#s2-quantum", { opacity: 0, scale: 1.04 }, { opacity: 0.85, scale: 1.18, duration: 2.0, ease: "sine.inOut" }, 4.2);
-    // 9.5s -> 14.5s: Golden Embers & Embryonic Om Starburst bloom outward ("primordial vibration: Om.")
-    tl.fromTo("#s2-omstar", { opacity: 0, scale: 1.18 }, { opacity: 1.0, scale: 1.02, duration: 2.2, ease: "power2.out" }, 9.2);
-    tl.to("#s2-pillars", { opacity: 0.25, duration: 2.0 }, 9.2);
+    // Unbroken swirling wave stage + rotating inner golden rays + blooming Lotus cutout ONLY (no wave slices!)
+    tl.fromTo("#s2-diorama", { scale: 1.13, x: -16, y: 8 }, { scale: 1.04, x: 16, y: -8, duration: 11.9, ease: "sine.inOut" }, 0);
+    tl.fromTo("#s2-rays", { opacity: 0.35, rotation: 0, scale: 0.92 }, { opacity: 0.95, rotation: 28, scale: 1.05, duration: 11.9, ease: "none" }, 0);
+    tl.fromTo("#s2-lotus", { opacity: 0.25, scale: 0.82, y: 18 }, { opacity: 0.90, scale: 1.0, y: 4, duration: 4.5, ease: "power2.out" }, 2.5);
+    tl.fromTo("#s2-lotus", { opacity: 0.90, scale: 1.0, y: 4 }, { opacity: 1.0, scale: 1.18, y: -12, duration: 4.9, ease: "back.out(1.2)", immediateRender: false }, 7.0);
 
-    // Om emblem pulses softly at 9.8s, then surges at 12.4s right on spoken word "Om"
-    tl.fromTo("#s2-om", { opacity: 0, scale: 0.72 }, { opacity: 0.72, scale: 0.96, duration: 1.6, ease: "power2.out" }, 9.4);
-    tl.fromTo("#s2-om", { opacity: 0.72, scale: 0.96 }, { opacity: 1.0, scale: 1.22, duration: 0.55, ease: "back.out(1.4)", immediateRender: false }, 12.4);
+    // Sacred Om vibration blooming right at "Kama" (7.4s local)
+    tl.fromTo("#s2-om", { opacity: 0, scale: 0.72 }, { opacity: 0.78, scale: 0.96, duration: 1.2, ease: "power2.out" }, 7.4);
+    tl.fromTo("#s2-om", { opacity: 0.78, scale: 0.96 }, { opacity: 1.0, scale: 1.16, duration: 0.5, ease: "back.out(1.4)", immediateRender: false }, 9.2);
 
-    tl.fromTo("#s2-cit", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.45, ease: "back.out(1.4)" }, 0.4);
-    tl.to("#s2-cit", { opacity: 0, x: -16, duration: 0.35, ease: "power2.in" }, 11.4);
+    tl.fromTo("#s2-cit", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.35, ease: "back.out(1.4)" }, 0.2);
+    tl.to("#s2-cit", { opacity: 0, x: -16, duration: 0.3, ease: "power2.in" }, 11.2);
 
-    tl.fromTo("#s2-manuscript", { opacity: 0, y: 24, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "power3.out" }, 0.6);
-    tl.fromTo("#s2-ms-img", { scale: 1.0 }, { scale: 1.08, duration: 7.8, ease: "none" }, 0.6);
-    tl.to("#s2-manuscript", { opacity: 0, y: -12, duration: 0.45, ease: "power2.in" }, 8.3);
+    tl.fromTo("#s2-manuscript", { opacity: 0, y: 20, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "power3.out" }, 0.35);
+    tl.fromTo("#s2-ms-img", { scale: 1.0 }, { scale: 1.08, duration: 3.8, ease: "none" }, 0.35);
+    tl.to("#s2-manuscript", { opacity: 0, y: -12, duration: 0.35, ease: "power2.in" }, 3.8);
+
+    tl.fromTo("#s2-sanskrit", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 4.25);
+    tl.to("#s2-sanskrit", { opacity: 0, y: -10, duration: 0.3, ease: "power2.in" }, 11.2);
 
     window.__timelines["scene-02-quantum"] = tl;
   </script>

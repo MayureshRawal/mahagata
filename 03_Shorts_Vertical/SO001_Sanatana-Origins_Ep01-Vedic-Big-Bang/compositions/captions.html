@@ -1,0 +1,153 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Montserrat";
+      src: url("assets/fonts/Montserrat-Bold.otf") format("opentype");
+      font-weight: 700;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: "Montserrat";
+      src: url("assets/fonts/Montserrat-ExtraBold.otf") format("opentype");
+      font-weight: 800;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: "Montserrat";
+      src: url("assets/fonts/Montserrat-Black.otf") format("opentype");
+      font-weight: 900;
+      font-style: normal;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: visible;
+    }
+    .cap-stage {
+      position: absolute;
+      inset: 0;
+      overflow: visible;
+      pointer-events: none;
+    }
+    .cap-scrim {
+      position: absolute;
+      left: 60px;
+      width: 888px;
+      bottom: 565px;
+      height: 190px;
+      background: radial-gradient(ellipse at center, rgba(3, 6, 18, 0.72) 0%, rgba(3, 6, 18, 0.36) 58%, rgba(3, 6, 18, 0) 84%);
+      pointer-events: none;
+    }
+    .cap-group {
+      position: absolute;
+      left: 120px;
+      width: 768px;
+      bottom: 615px;
+      padding: 8px 14px;
+      text-align: center;
+      font-family: "Montserrat", sans-serif;
+      font-size: 42px;
+      font-weight: 800;
+      line-height: 1.24;
+      letter-spacing: 0.01em;
+      color: #FFFFFF;
+      text-shadow:
+        0 3px 8px rgba(0, 0, 0, 0.99),
+        0 8px 22px rgba(0, 0, 0, 0.96),
+        0 14px 36px rgba(0, 0, 0, 0.90);
+      overflow: visible;
+    }
+    .hl-gold {
+      color: #F6C957;
+      font-weight: 900;
+      text-shadow:
+        0 3px 8px rgba(0, 0, 0, 0.99),
+        0 8px 24px rgba(0, 0, 0, 0.96),
+        0 0 24px rgba(246, 201, 87, 0.28);
+    }
+  </style>
+  <div id="root" data-composition-id="captions-track" data-width="1080" data-height="1920">
+    <div id="captions-stage" class="clip cap-stage" data-start="0" data-duration="60">
+      <div class="cap-scrim" data-layout-ignore></div>
+
+      <!-- Scene 1 (vo-01 @ 0.20s, dur 8.01s) -->
+      <div id="c1" class="cap-group"><span class="hl-gold">KYA AAP JAANTE HO?</span></div>
+      <div id="c2" class="cap-group">Hazaaron saal pehle, <span class="hl-gold">INDIAN SCRIPTURES</span> mein</div>
+      <div id="c3" class="cap-group">ek aise <span class="hl-gold">COSMIC EGG</span> ka zikr milta hai,</div>
+      <div id="c4" class="cap-group">jiske andar poore <span class="hl-gold">UNIVERSE</span> ki kalpana thi.</div>
+      <div id="c5" class="cap-group">Chalo <span class="hl-gold">SAMAJHTE HAIN!</span></div>
+
+      <!-- Scene 2 (vo-02 @ 8.70s, dur 11.51s) -->
+      <div id="c6" class="cap-group"><span class="hl-gold">RIG VEDA</span> ke Nasadiya Sukta mein sawaal poocha gaya:</div>
+      <div id="c7" class="cap-group"><span class="hl-gold">UNIVERSE</span> se pehle kya tha?</div>
+      <div id="c8" class="cap-group">Na <span class="hl-gold">EXISTENCE</span> thi, na non-existence.</div>
+      <div id="c9" class="cap-group">Phir ek pehli ichha paida hui— <span class="hl-gold">KAMA.</span></div>
+      <div id="c10" class="cap-group">Kya koi sach mein <span class="hl-gold">CREATION</span> ka raaz jaanta hai?</div>
+
+      <!-- Scene 3 (vo-03 @ 20.60s, dur 9.30s) -->
+      <div id="c11" class="cap-group">Ab <span class="hl-gold">VISHNU PURANA</span> ki baat karte hain.</div>
+      <div id="c12" class="cap-group">Alag-alag tatva milkar ek vishaal anda banate hain—</div>
+      <div id="c13" class="cap-group"><span class="hl-gold">BRAHMANDA.</span></div>
+      <div id="c14" class="cap-group">Isi ke andar brahmand, pahaad, samundar aur <span class="hl-gold">JEEV</span> bante hain.</div>
+
+      <!-- Scene 4 (vo-04 @ 30.40s, dur 12.04s) -->
+      <div id="c15" class="cap-group">Aur ab suno ek <span class="hl-gold">INTERESTING NUMBER!</span></div>
+      <div id="c16" class="cap-group"><span class="hl-gold">BHAGAVATA PURANA</span> ke according, Brahma ka ek din:</div>
+      <div id="c17" class="cap-group"><span class="hl-gold">4.32 BILLION SAAL.</span></div>
+      <div id="c18" class="cap-group">Science ke according, Earth ki age hai <span class="hl-gold">4.54 BILLION SAAL.</span></div>
+      <div id="c19" class="cap-group">Dono numbers <span class="hl-gold">KAAFI KAREEB</span> hain!</div>
+
+      <!-- Scene 5 (vo-05 @ 42.90s, dur 15.99s) -->
+      <div id="c20" class="cap-group">Lekin kahani yahin <span class="hl-gold">KHATAM NAHI</span> hoti!</div>
+      <div id="c21" class="cap-group">Hindu cosmology mein <span class="hl-gold">CREATION &amp; DESTRUCTION</span> chalta rehta hai.</div>
+      <div id="c22" class="cap-group">Cosmic ocean mein <span class="hl-gold">VISHNU</span> yog-nidra mein the,</div>
+      <div id="c23" class="cap-group">tabhi unke kaan ke mail se do raakshas paida hue—</div>
+      <div id="c24" class="cap-group"><span class="hl-gold">MADHU AUR KAITABHA!</span></div>
+      <div id="c25" class="cap-group">Unka nishana tha <span class="hl-gold">BRAHMA.</span></div>
+      <div id="c26" class="cap-group">Ab Vishnu Brahma ko kaise bachayenge? <span class="hl-gold">PART 2 MEIN!</span></div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    const cues = [
+      ["#c1", 0.25, 1.35],
+      ["#c2", 1.40, 3.45],
+      ["#c3", 3.50, 4.95],
+      ["#c4", 5.00, 7.30],
+      ["#c5", 7.40, 8.45],
+      ["#c6", 8.75, 10.85],
+      ["#c7", 10.90, 12.30],
+      ["#c8", 12.40, 14.80],
+      ["#c9", 14.85, 17.50],
+      ["#c10", 17.60, 20.30],
+      ["#c11", 20.65, 22.70],
+      ["#c12", 22.80, 25.45],
+      ["#c13", 25.50, 26.60],
+      ["#c14", 26.65, 30.05],
+      ["#c15", 30.45, 32.35],
+      ["#c16", 32.40, 34.80],
+      ["#c17", 34.85, 36.75],
+      ["#c18", 36.85, 40.80],
+      ["#c19", 40.90, 42.60],
+      ["#c20", 42.95, 44.75],
+      ["#c21", 44.80, 48.40],
+      ["#c22", 48.50, 50.70],
+      ["#c23", 50.75, 52.75],
+      ["#c24", 52.80, 54.05],
+      ["#c25", 54.10, 55.60],
+      ["#c26", 55.70, 59.05],
+    ];
+
+    for (const [sel, start, end] of cues) {
+      tl.set(sel, { opacity: 0, visibility: "hidden" }, 0);
+      tl.set(sel, { visibility: "visible" }, start);
+      tl.fromTo(sel, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, start);
+      tl.to(sel, { opacity: 0, duration: 0.10, ease: "power2.in" }, end - 0.10);
+      tl.set(sel, { opacity: 0, visibility: "hidden" }, end);
+    }
+
+    window.__timelines["captions-track"] = tl;
+  </script>
+</template>

@@ -18,13 +18,97 @@
       font-weight: 800;
       font-style: normal;
     }
+    @font-face {
+      font-family: "Montserrat";
+      src: url("assets/fonts/Montserrat-Black.otf") format("opentype");
+      font-weight: 900;
+      font-style: normal;
+    }
     #root {
       position: absolute;
       inset: 0;
       overflow: hidden;
-      background: #030612;
+      background: #140D1B;
     }
     .s5-stage {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    /* === BEAT A (0.0–10.5s): Vishnu in yog-nidra on Shesha + Brahma on lotus + Madhu & Kaitabha emerging === */
+    .s5-beat-a {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    /* Painted cosmic waves backdrop drifting continuously */
+    .s5-ocean-bg {
+      position: absolute;
+      top: -60px;
+      left: -80px;
+      width: 1260px;
+      height: 2040px;
+      object-fit: cover;
+      filter: brightness(0.76) contrast(1.08) sepia(0.14);
+      pointer-events: none;
+    }
+    /* Crimson miniature border accent along top/bottom for Beat A authenticity */
+    .s5-paper-frame {
+      position: absolute;
+      inset: 0;
+      border: 14px solid rgba(154, 42, 29, 0.72);
+      box-shadow: inset 0 0 0 3px rgba(18, 12, 16, 0.85);
+      pointer-events: none;
+    }
+    /* Vishnu + coiled white Shesha + Brahma on Lotus cutout (kept cleanly above captions y=1190) */
+    .s5-vishnu {
+      position: absolute;
+      left: 42px;
+      top: 490px;
+      width: 615px;
+      height: auto;
+      filter: drop-shadow(0 20px 28px rgba(15, 8, 16, 0.78));
+      transform-origin: 45% 75%;
+      pointer-events: none;
+    }
+    /* Golden spark emerging from Vishnu's ear at "kaan ke mail se" (8.1s local) */
+    .s5-ear-spark {
+      position: absolute;
+      left: 245px;
+      top: 835px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 240, 170, 0.96) 0%, rgba(246, 201, 87, 0.65) 35%, rgba(217, 78, 52, 0) 72%);
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+    /* Madhu (green demon) cutout stepping in cleanly above captions */
+    .s5-madhu {
+      position: absolute;
+      left: 590px;
+      top: 640px;
+      width: 245px;
+      height: auto;
+      filter: drop-shadow(0 18px 26px rgba(12, 6, 12, 0.85));
+      transform-origin: 50% 85%;
+      pointer-events: none;
+    }
+    /* Kaitabha (coral-red demon) cutout stepping beside Madhu above captions */
+    .s5-kaitabha {
+      position: absolute;
+      left: 775px;
+      top: 680px;
+      width: 245px;
+      height: auto;
+      filter: drop-shadow(0 18px 26px rgba(12, 6, 12, 0.85));
+      transform-origin: 50% 85%;
+      pointer-events: none;
+    }
+
+    /* === BEAT B (10.5–17.3s): Switch to Brahma's image with two monsters towering behind === */
+    .s5-beat-b {
       position: absolute;
       inset: 0;
       overflow: hidden;
@@ -35,14 +119,57 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 45%;
+      object-position: center 46%;
+      pointer-events: none;
     }
-    /* Ramayana-poster Cosmic Clash Dual-Tone Wash (Electric Cyan vs Blazing Crimson-Amber) */
-    .galaxian-clash {
+    /* Left monster (Madhu) cleanly feathered so zero horizontal seam shows above waves */
+    .s5-b-madhu {
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 22% 40%, rgba(0, 212, 255, 0.34) 0%, transparent 50%),
-                  radial-gradient(circle at 80% 42%, rgba(255, 87, 34, 0.34) 0%, transparent 50%);
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 46%;
+      -webkit-mask-image: radial-gradient(ellipse 30% 24% at 27% 28%, #000 62%, transparent 98%);
+      mask-image: radial-gradient(ellipse 30% 24% at 27% 28%, #000 62%, transparent 98%);
+      filter: contrast(1.08) saturate(1.16) drop-shadow(0 12px 24px rgba(10, 4, 8, 0.72));
+      transform-origin: 26% 30%;
+      pointer-events: none;
+    }
+    /* Right monster (Kaitabha) cleanly feathered so zero horizontal seam shows above waves */
+    .s5-b-kaitabha {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 46%;
+      -webkit-mask-image: radial-gradient(ellipse 30% 24% at 73% 28%, #000 62%, transparent 98%);
+      mask-image: radial-gradient(ellipse 30% 24% at 73% 28%, #000 62%, transparent 98%);
+      filter: contrast(1.08) saturate(1.16) drop-shadow(0 12px 24px rgba(10, 4, 8, 0.72));
+      transform-origin: 74% 30%;
+      pointer-events: none;
+    }
+    /* Foreground Brahma on Lotus cutout feathered smoothly over painted wave base */
+    .s5-b-brahma {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 46%;
+      -webkit-mask-image: radial-gradient(ellipse 46% 32% at 50% 66%, #000 68%, transparent 96%);
+      mask-image: radial-gradient(ellipse 46% 32% at 50% 66%, #000 68%, transparent 96%);
+      filter: contrast(1.08) saturate(1.16) drop-shadow(0 -10px 24px rgba(10, 4, 8, 0.75));
+      transform-origin: 50% 70%;
+      pointer-events: none;
+    }
+    .demon-eyes {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 27% 28%, rgba(255, 112, 48, 0.42) 0%, transparent 24%),
+        radial-gradient(circle at 73% 28%, rgba(255, 112, 48, 0.42) 0%, transparent 24%);
       mix-blend-mode: screen;
       pointer-events: none;
     }
@@ -57,24 +184,25 @@
     .s5-flash {
       position: absolute;
       inset: 0;
-      opacity: 0;
-      background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #FFE49E 45%, rgba(255, 209, 71, 0) 85%);
-      pointer-events: none;
-    }
-    .demon-eyes {
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at 31% 17%, rgba(255, 110, 20, 0.48) 0%, transparent 18%),
-                  radial-gradient(circle at 73% 20%, rgba(255, 110, 20, 0.48) 0%, transparent 18%);
-      mix-blend-mode: screen;
+      background: radial-gradient(circle at 50% 45%, #FFF7E0 0%, #F6C957 42%, rgba(217, 78, 52, 0) 82%);
       pointer-events: none;
     }
     .s5-vignette {
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 50% 45%, rgba(3, 6, 18, 0) 34%, rgba(3, 6, 18, 0.80) 100%);
+      background:
+        linear-gradient(180deg, rgba(16, 10, 22, 0.56) 0%, rgba(16, 10, 22, 0.08) 28%, rgba(16, 10, 22, 0.14) 58%, rgba(12, 7, 16, 0.84) 100%),
+        radial-gradient(circle at 50% 46%, rgba(16, 10, 22, 0) 36%, rgba(12, 7, 16, 0.68) 100%);
       pointer-events: none;
     }
+    /* Dark atmospheric crimson scrim during outro title */
+    .s5-outro-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(16, 8, 18, 0.86) 0%, rgba(18, 10, 22, 0.62) 48%, rgba(12, 6, 14, 0.88) 100%);
+      pointer-events: none;
+    }
+
     .citation-badge {
       position: absolute;
       left: 120px;
@@ -83,8 +211,8 @@
       align-items: stretch;
       gap: 14px;
       padding: 12px 22px 12px 14px;
-      background: rgba(3, 6, 18, 0.88);
-      border: 1px solid rgba(255, 209, 71, 0.55);
+      background: rgba(16, 10, 22, 0.92);
+      border: 1.5px solid rgba(246, 201, 87, 0.72);
       border-radius: 10px;
       pointer-events: none;
     }
@@ -109,23 +237,134 @@
       color: #FFFFFF;
       text-shadow: 0 3px 10px rgba(0, 0, 0, 0.96);
     }
+    .scripture-card {
+      position: absolute;
+      left: 120px;
+      width: 768px;
+      top: 416px;
+      padding: 10px;
+      background: rgba(18, 11, 24, 0.95);
+      border: 1.5px solid rgba(246, 201, 87, 0.65);
+      border-radius: 14px;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.92);
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .scripture-frame {
+      position: relative;
+      width: 100%;
+      height: 360px;
+      overflow: hidden;
+      border-radius: 8px;
+    }
+    .scripture-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 25%;
+    }
+    .scripture-meta {
+      padding: 10px 6px 4px 6px;
+      font-family: "Montserrat", sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: #F6C957;
+      text-align: center;
+    }
+    .s5-outro-lockup {
+      position: absolute;
+      left: 110px;
+      width: 860px;
+      top: 380px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 16px;
+      pointer-events: none;
+    }
+    .s5-seal {
+      width: 100px;
+      height: 100px;
+      filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.95));
+    }
+    .s5-series {
+      font-family: "Montserrat", sans-serif;
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #F6C957;
+      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.98);
+    }
+    .s5-rule {
+      width: 280px;
+      height: 3px;
+      background: linear-gradient(90deg, rgba(246, 201, 87, 0) 0%, #F6C957 50%, rgba(246, 201, 87, 0) 100%);
+    }
+    .s5-part2 {
+      font-family: "Montserrat", sans-serif;
+      font-size: 64px;
+      font-weight: 900;
+      line-height: 1.06;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      text-shadow:
+        0 4px 10px rgba(0, 0, 0, 0.99),
+        0 10px 28px rgba(0, 0, 0, 0.96),
+        0 18px 48px rgba(0, 0, 0, 0.90);
+    }
   </style>
   <div id="root" data-composition-id="scene-05-cliffhanger" data-width="1080" data-height="1920">
-    <div id="s5-wrap" class="clip s5-stage" data-start="0" data-duration="18">
-      <img id="s5-bounce" class="s5-plate" src="assets/scenes/so-05a-bounce.jpg" alt="Spiral galaxies expanding and collapsing in Big Bounce" data-layout-ignore />
-      <img id="s5-brahma" class="s5-plate" style="opacity: 0;" src="assets/scenes/so-05-brahma.jpg" alt="Brahma meditating surrounded by Vedas while two shadowed monsters rise behind him" data-layout-ignore />
+    <div id="s5-wrap" class="clip s5-stage" data-start="0" data-duration="17.3">
+      <div id="s5-inner" style="position:absolute; inset:0; overflow:hidden;">
 
-      <div id="s5-clash" class="galaxian-clash" data-layout-ignore></div>
-      <div id="s5-eyes" class="demon-eyes" data-layout-ignore></div>
-      <canvas id="s5-stars" class="s5-canvas" width="1080" height="1920" data-layout-ignore></canvas>
-      <div class="s5-vignette" data-layout-ignore></div>
-      <div id="s5-flash" class="s5-flash" data-layout-ignore></div>
+        <!-- BEAT A (0.0-10.5s local): Vishnu on Shesha + Brahma + Madhu & Kaitabha emerging on cosmic waves -->
+        <div id="s5-beat-a" class="s5-beat-a">
+          <img id="s5-ocean" class="s5-ocean-bg" src="assets/miniature/ocean_waves.jpg" alt="Hand-painted grey cosmic ocean waves scrolling smoothly" data-layout-ignore />
+          <div class="s5-paper-frame" data-layout-ignore></div>
+          <img id="s5-vishnu" class="s5-vishnu" src="assets/miniature/cut_vishnu_shesha.png" alt="Vishnu resting in yog-nidra on white coiled Shesha with Brahma seated on lotus" data-layout-ignore />
+          <div id="s5-ear-spark" class="s5-ear-spark" style="opacity: 0;" data-layout-ignore></div>
+          <img id="s5-madhu" class="s5-madhu" style="opacity: 0;" src="assets/miniature/cut_madhu.png" alt="Green horned demon Madhu cutout stepping from cosmic ocean" data-layout-ignore />
+          <img id="s5-kaitabha" class="s5-kaitabha" style="opacity: 0;" src="assets/miniature/cut_kaitabha.png" alt="Coral-red horned demon Kaitabha cutout looming beside Madhu" data-layout-ignore />
+        </div>
 
-      <div id="s5-cit" class="citation-badge">
-        <div class="badge-bar" data-layout-ignore></div>
-        <div>
-          <div class="badge-title">SANATANA ORIGINS</div>
-          <div class="badge-sub">TALES OF THE INFINITE</div>
+        <!-- BEAT B (10.5-17.3s local): Switch to Brahma on lotus with Madhu & Kaitabha looming directly behind -->
+        <div id="s5-beat-b" class="s5-beat-b" style="opacity: 0;">
+          <img id="s5-b-base" class="s5-plate" src="assets/miniature/m05_brahma_monsters.jpg" alt="Miniature base painting of Brahma with Madhu and Kaitabha behind" data-layout-ignore />
+          <img id="s5-b-madhu" class="s5-b-madhu" src="assets/miniature/m05_brahma_monsters.jpg" alt="Masked Madhu demon paper layer surging behind Brahma" data-layout-ignore />
+          <img id="s5-b-kaitabha" class="s5-b-kaitabha" src="assets/miniature/m05_brahma_monsters.jpg" alt="Masked Kaitabha demon paper layer surging behind Brahma" data-layout-ignore />
+          <img id="s5-b-brahma" class="s5-b-brahma" src="assets/miniature/m05_brahma_monsters.jpg" alt="Foreground paper cutout of Brahma meditating on pink lotus" data-layout-ignore />
+          <div id="s5-eyes" class="demon-eyes" style="opacity: 0;" data-layout-ignore></div>
+          <div id="s5-outro-scrim" class="s5-outro-scrim" style="opacity: 0;" data-layout-ignore></div>
+        </div>
+
+        <canvas id="s5-stars" class="s5-canvas" width="1080" height="1920" data-layout-ignore></canvas>
+        <div class="s5-vignette" data-layout-ignore></div>
+        <div id="s5-flash" class="s5-flash" style="opacity: 0;" data-layout-ignore></div>
+
+        <div id="s5-cit" class="citation-badge">
+          <div class="badge-bar" data-layout-ignore></div>
+          <div>
+            <div class="badge-title">DEVI MAHATMYA 1.68</div>
+            <div class="badge-sub">MADHU &amp; KAITABHA</div>
+          </div>
+        </div>
+
+        <div id="s5-manuscript" class="scripture-card">
+          <div class="scripture-frame" data-layout-ignore>
+            <img id="s5-ms-img" class="scripture-img" src="assets/scriptures/devi_mahatmya_madhu.jpg" alt="Devi Mahatmya manuscript folio showing Vishnu with Madhu and Kaitabha" data-layout-ignore />
+          </div>
+          <div class="scripture-meta">DEVI MAHATMYA • 18TH C. PAHARI FOLIO</div>
+        </div>
+
+        <div id="s5-outro-lockup" class="s5-outro-lockup" style="opacity: 0;">
+          <img id="s5-seal" class="s5-seal" src="assets/logos/mahagata_seal_gold.svg" alt="Sanatana Origins seal" />
+          <div class="s5-series">SANATANA ORIGINS</div>
+          <div class="s5-rule" data-layout-ignore></div>
+          <div class="s5-part2">PART 2: MADHU &amp; KAITABHA</div>
         </div>
       </div>
     </div>
@@ -133,13 +372,20 @@
   <script>
     window.__timelines = window.__timelines || {};
     gsap.set("#s5-flash", { opacity: 0 });
+    gsap.set("#s5-ear-spark", { opacity: 0 });
+    gsap.set("#s5-madhu", { opacity: 0 });
+    gsap.set("#s5-kaitabha", { opacity: 0 });
+    gsap.set("#s5-beat-b", { opacity: 0 });
+    gsap.set("#s5-eyes", { opacity: 0 });
+    gsap.set("#s5-outro-scrim", { opacity: 0 });
+    gsap.set("#s5-outro-lockup", { opacity: 0 });
     const tl = gsap.timeline({ paused: true });
 
-    // Seeded 3D fly-through cyan vs crimson/amber embers
+    // Seeded vermilion embers & antique gold dust motes
     const canvas = document.getElementById("s5-stars");
     const ctx = canvas.getContext("2d");
     const motes = [];
-    for (let i = 0; i < 95; i++) {
+    for (let i = 0; i < 85; i++) {
       const h1 = Math.sin(i * 17.71) * 31942.5;
       const h2 = Math.sin(i * 43.19) * 27183.9;
       const h3 = Math.sin(i * 83.47) * 16180.3;
@@ -147,7 +393,7 @@
         x: ((h1 - Math.floor(h1)) - 0.5) * 1600,
         y: ((h2 - Math.floor(h2)) - 0.5) * 2300,
         z0: 0.14 + (h3 - Math.floor(h3)) * 0.86,
-        cyan: i % 2 === 0,
+        vermilion: i % 3 === 0,
         rad: 1.5 + (i % 3) * 0.85,
       });
     }
@@ -155,37 +401,64 @@
     function draw() {
       ctx.clearRect(0, 0, 1080, 1920);
       for (const s of motes) {
-        let z = (s.z0 - state.p * 0.55) % 1;
+        let z = (s.z0 - state.p * 0.48) % 1;
         if (z < 0.08) z += 0.92;
         const px = 540 + s.x / (z * 1.4);
-        const py = 860 + s.y / (z * 1.4);
+        const py = 920 + s.y / (z * 1.4);
         if (px < -20 || px > 1100 || py < -20 || py > 1940) continue;
-        ctx.globalAlpha = Math.min(0.84, (1 - z) * 1.1);
-        ctx.fillStyle = s.cyan ? "#00D4FF" : "#FF7034";
+        ctx.globalAlpha = Math.min(0.76, (1 - z) * 0.95);
+        ctx.fillStyle = s.vermilion ? "#E85D3F" : "#F6C957";
         ctx.beginPath();
-        ctx.arc(px, py, (s.rad / z) * 0.95, 0, Math.PI * 2);
+        ctx.arc(px, py, (s.rad / z) * 0.9, 0, Math.PI * 2);
         ctx.fill();
       }
       ctx.globalAlpha = 1;
     }
-    tl.to(state, { p: 1, duration: 18, ease: "none", onUpdate: draw }, 0);
+    tl.to(state, { p: 1, duration: 17.3, ease: "none", onUpdate: draw }, 0);
     draw();
 
-    // Big Bounce expand -> collapse into singularity -> reveal meditating Brahma -> snap-focus to Madhu & Kaitabha
-    tl.fromTo("#s5-bounce", { scale: 1.0, rotation: 0 }, { scale: 1.55, rotation: 24, duration: 3.4, ease: "power2.out" }, 0);
-    tl.fromTo("#s5-bounce", { scale: 1.55, rotation: 24 }, { scale: 0.22, rotation: -12, duration: 3.1, ease: "power3.in", immediateRender: false }, 3.4);
+    // BEAT A (0.0-10.5s local = 42.7-53.2s global):
+    // Flowing cosmic waves + floating Vishnu/Shesha/Brahma diorama
+    tl.fromTo("#s5-ocean", { x: 40, y: 15 }, { x: -65, y: -25, duration: 10.6, ease: "none" }, 0);
+    tl.fromTo("#s5-vishnu", { x: -24, y: 18, scale: 0.94, rotation: -1.5 }, { x: 10, y: -12, scale: 1.03, rotation: 1.2, duration: 6.5, ease: "sine.inOut" }, 0);
+    tl.fromTo("#s5-vishnu", { x: 10, y: -12, scale: 1.03 }, { x: -12, y: 6, scale: 1.07, duration: 4.0, ease: "sine.inOut", immediateRender: false }, 6.5);
 
-    tl.fromTo("#s5-flash", { opacity: 0, scale: 0.3 }, { opacity: 0.96, scale: 2.0, duration: 0.35, ease: "power3.in", immediateRender: false }, 6.35);
-    tl.to("#s5-flash", { opacity: 0, duration: 0.55, ease: "power2.out" }, 6.70);
-    tl.to("#s5-bounce", { opacity: 0, duration: 0.2 }, 6.65);
+    // Subtle folio intro (0.35-5.1s), then clean diorama space for "Vishnu yog-nidra mein the" (6.5s) -> "kaan ke mail se do raakshas" (8.1s)
+    tl.fromTo("#s5-cit", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.35, ease: "back.out(1.4)" }, 0.25);
+    tl.fromTo("#s5-manuscript", { opacity: 0, y: 20, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "power3.out" }, 0.4);
+    tl.fromTo("#s5-ms-img", { scale: 1.0 }, { scale: 1.07, duration: 4.5, ease: "none" }, 0.4);
+    tl.to("#s5-manuscript", { opacity: 0, y: -12, duration: 0.35, ease: "power2.in" }, 4.9);
 
-    tl.fromTo("#s5-brahma", { opacity: 0, scale: 1.10, y: -40 }, { opacity: 1, scale: 1.28, y: -100, duration: 4.1, ease: "power2.out", immediateRender: false }, 6.65);
-    tl.fromTo("#s5-brahma", { scale: 1.28, y: -100 }, { scale: 1.38, y: 175, duration: 0.55, ease: "power3.out", immediateRender: false }, 11.2);
-    tl.fromTo("#s5-brahma", { scale: 1.38, y: 175 }, { scale: 1.44, y: 195, duration: 6.25, ease: "none", immediateRender: false }, 11.75);
-    tl.fromTo("#s5-eyes", { opacity: 0 }, { opacity: 0.95, duration: 0.65, ease: "power2.out" }, 11.4);
+    // At 7.8s ("tabhi unke kaan ke mail se... Madhu aur Kaitabha!"): Golden ear spark -> Madhu & Kaitabha step out on the right!
+    tl.fromTo("#s5-ear-spark", { opacity: 0, scale: 0.4 }, { opacity: 0.95, scale: 1.35, duration: 0.45, ease: "power2.out", immediateRender: false }, 7.8);
+    tl.to("#s5-ear-spark", { opacity: 0, scale: 0.7, duration: 0.75, ease: "power2.in" }, 8.35);
 
-    tl.fromTo("#s5-cit", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.45, ease: "back.out(1.4)" }, 0.45);
-    tl.to("#s5-cit", { opacity: 0, duration: 0.3, ease: "power2.in" }, 10.8);
+    tl.fromTo("#s5-madhu", { opacity: 0, x: 90, y: 65, scale: 0.76, rotation: 4 }, { opacity: 1, x: 0, y: -8, scale: 1.03, rotation: -2, duration: 0.65, ease: "back.out(1.3)", immediateRender: false }, 8.3);
+    tl.fromTo("#s5-madhu", { x: 0, y: -8 }, { x: -16, y: 8, rotation: 1.5, duration: 1.55, ease: "sine.inOut", immediateRender: false }, 8.95);
+
+    tl.fromTo("#s5-kaitabha", { opacity: 0, x: 110, y: 75, scale: 0.74, rotation: -4 }, { opacity: 1, x: 0, y: -10, scale: 1.04, rotation: 2.5, duration: 0.65, ease: "back.out(1.3)", immediateRender: false }, 8.9);
+    tl.fromTo("#s5-kaitabha", { x: 0, y: -10 }, { x: -18, y: 6, rotation: -1.5, duration: 0.95, ease: "sine.inOut", immediateRender: false }, 9.55);
+
+    // BEAT B (10.5s local = 53.2s global — "Unka nishana tha Brahma. Toh ab Vishnu Brahma ko kaise bachayenge?"):
+    // Cut to Brahma meditating on lotus with Madhu & Kaitabha looming directly behind him!
+    tl.fromTo("#s5-flash", { opacity: 0, scale: 0.5 }, { opacity: 0.80, scale: 1.4, duration: 0.25, ease: "power3.out", immediateRender: false }, 10.45);
+    tl.to("#s5-flash", { opacity: 0, duration: 0.55, ease: "power2.out" }, 10.7);
+    tl.to("#s5-beat-a", { opacity: 0, duration: 0.2, ease: "power1.out" }, 10.5);
+    tl.to("#s5-beat-b", { opacity: 1, duration: 0.25, ease: "power2.out" }, 10.45);
+
+    // Layered monsters surge & loom separately behind calm breathing Brahma cutout
+    tl.fromTo("#s5-b-madhu", { scale: 1.0, x: -14, y: 12, rotation: -2 }, { scale: 1.15, x: 8, y: -10, rotation: 1.5, duration: 6.5, ease: "power1.inOut", immediateRender: false }, 10.5);
+    tl.fromTo("#s5-b-kaitabha", { scale: 1.0, x: 14, y: 12, rotation: 2 }, { scale: 1.15, x: -8, y: -10, rotation: -1.5, duration: 6.5, ease: "power1.inOut", immediateRender: false }, 10.5);
+    tl.fromTo("#s5-b-brahma", { scale: 1.02, y: 12 }, { scale: 1.08, y: -8, duration: 6.5, ease: "sine.inOut", immediateRender: false }, 10.5);
+    tl.fromTo("#s5-eyes", { opacity: 0 }, { opacity: 0.88, duration: 1.0, ease: "power2.out", immediateRender: false }, 11.2);
+
+    // Retract citation badge cleanly before final Outro lockup (13.3s), fade in PART 2 lockup at 13.55s
+    tl.to("#s5-cit", { opacity: 0, x: -16, duration: 0.3, ease: "power2.in" }, 13.15);
+    tl.to("#s5-outro-scrim", { opacity: 1, duration: 0.5, ease: "power2.out" }, 13.3);
+    tl.fromTo("#s5-outro-lockup", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.55, ease: "back.out(1.3)", immediateRender: false }, 13.55);
+
+    // Clean final fade to black at 16.6-17.3s
+    tl.to("#s5-inner", { opacity: 0, duration: 0.6, ease: "power2.inOut" }, 16.65);
 
     window.__timelines["scene-05-cliffhanger"] = tl;
   </script>

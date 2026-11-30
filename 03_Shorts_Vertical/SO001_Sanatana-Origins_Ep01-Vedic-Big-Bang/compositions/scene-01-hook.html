@@ -28,28 +28,49 @@
       position: absolute;
       inset: 0;
       overflow: hidden;
-      background: #030612;
+      background: #140D1B;
     }
     .s1-stage {
       position: absolute;
       inset: 0;
       overflow: hidden;
     }
-    .s1-bg {
+    /* Unified 1080x1935 diorama container matching 768x1376 aspect seamlessly */
+    .s1-diorama {
+      position: absolute;
+      left: 0;
+      top: -7.5px;
+      width: 1080px;
+      height: 1935px;
+      transform-origin: 50% 48%;
+      pointer-events: none;
+    }
+    .s1-layer {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      object-position: center 46%;
-      filter: contrast(1.08) saturate(1.18);
+      pointer-events: none;
     }
-    /* Ramayana-inspired Cyan vs Molten Gold Galactic Mist */
-    .galaxian-glow {
+    /* True silhouette of cosmic spirals & planets swelling inside cracked shell */
+    .s1-cosmos {
+      transform-origin: 48% 52%;
+      filter: contrast(1.12) saturate(1.24) drop-shadow(0 0 26px rgba(246, 201, 87, 0.55));
+    }
+    /* True silhouette of lower cracked Golden Brahmanda egg bowl */
+    .s1-egg-bot {
+      transform-origin: 50% 56%;
+      filter: contrast(1.08) saturate(1.16) drop-shadow(0 18px 28px rgba(8, 5, 14, 0.85));
+    }
+    /* True silhouette of upper hinged Golden Brahmanda egg cap */
+    .s1-egg-top {
+      transform-origin: 40% 44%;
+      filter: contrast(1.08) saturate(1.16) drop-shadow(0 18px 28px rgba(8, 5, 14, 0.85));
+    }
+    .s1-gold-wash {
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 22% 48%, rgba(0, 212, 255, 0.34) 0%, transparent 48%),
-                  radial-gradient(circle at 75% 48%, rgba(255, 168, 38, 0.32) 0%, transparent 48%);
+      background: radial-gradient(circle at 52% 48%, rgba(246, 201, 87, 0.28) 0%, rgba(217, 78, 52, 0.12) 38%, transparent 68%);
       mix-blend-mode: screen;
       pointer-events: none;
     }
@@ -64,13 +85,15 @@
     .s1-vignette {
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 50% 45%, rgba(3, 6, 18, 0) 32%, rgba(3, 6, 18, 0.78) 100%);
+      background:
+        linear-gradient(180deg, rgba(16, 10, 22, 0.56) 0%, rgba(16, 10, 22, 0.08) 28%, rgba(16, 10, 22, 0.14) 58%, rgba(12, 7, 16, 0.82) 100%),
+        radial-gradient(circle at 50% 48%, rgba(16, 10, 22, 0) 38%, rgba(12, 7, 16, 0.64) 100%);
       pointer-events: none;
     }
     .s1-flash {
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 12% 50%, #FFFFFF 0%, #FFE49E 25%, rgba(0, 212, 255, 0) 65%);
+      background: radial-gradient(circle at 50% 48%, #FFF7E0 0%, #F6C957 28%, rgba(217, 78, 52, 0) 70%);
       pointer-events: none;
     }
     .s1-hero-scrim {
@@ -79,7 +102,7 @@
       width: 928px;
       top: 240px;
       height: 270px;
-      background: radial-gradient(ellipse at center, rgba(3, 6, 18, 0.72) 0%, rgba(3, 6, 18, 0.36) 48%, rgba(3, 6, 18, 0) 76%);
+      background: radial-gradient(ellipse at center, rgba(14, 8, 20, 0.82) 0%, rgba(14, 8, 20, 0.44) 50%, rgba(14, 8, 20, 0) 78%);
       pointer-events: none;
     }
     .s1-hero {
@@ -127,8 +150,8 @@
       align-items: stretch;
       gap: 14px;
       padding: 12px 22px 12px 14px;
-      background: rgba(3, 6, 18, 0.90);
-      border: 1px solid rgba(246, 201, 87, 0.65);
+      background: rgba(16, 10, 22, 0.92);
+      border: 1.5px solid rgba(246, 201, 87, 0.72);
       border-radius: 10px;
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.85);
       pointer-events: none;
@@ -151,8 +174,8 @@
       width: 768px;
       top: 378px;
       padding: 10px;
-      background: rgba(6, 11, 24, 0.94);
-      border: 1px solid rgba(246, 201, 87, 0.55);
+      background: rgba(18, 11, 24, 0.95);
+      border: 1.5px solid rgba(246, 201, 87, 0.65);
       border-radius: 14px;
       box-shadow: 0 18px 46px rgba(0, 0, 0, 0.92);
       overflow: hidden;
@@ -184,12 +207,17 @@
     }
   </style>
   <div id="root" data-composition-id="scene-01-hook" data-width="1080" data-height="1920">
-    <div id="s1-wrap" class="clip s1-stage" data-start="0" data-duration="13.5">
-      <img id="s1-bg" class="s1-bg" src="assets/scenes/so-01-bigbang.jpg" alt="Big Bang singularity filaments morphing into golden sphere" data-layout-ignore />
-      <div id="s1-glow" class="galaxian-glow" data-layout-ignore></div>
+    <div id="s1-wrap" class="clip s1-stage" data-start="0" data-duration="8.5">
+      <div id="s1-diorama" class="s1-diorama" data-layout-ignore>
+        <img id="s1-bg" class="s1-layer" src="assets/miniature/bg_s1_clean.jpg" alt="Continuous Indian Pahari cosmic waves and starry navy sky" data-layout-ignore />
+        <img id="s1-cosmos" class="s1-layer s1-cosmos" src="assets/miniature/cut_s1_cosmos.png" alt="Cosmic spirals and worlds radiating from cracked Brahmanda" data-layout-ignore />
+        <img id="s1-egg-bot" class="s1-layer s1-egg-bot" src="assets/miniature/cut_s1_egg_bot.png" alt="Silhouette cutout of lower cracked golden Brahmanda egg shell" data-layout-ignore />
+        <img id="s1-egg-top" class="s1-layer s1-egg-top" src="assets/miniature/cut_s1_egg_top.png" alt="Silhouette cutout of upper hinged golden Brahmanda egg shell cap" data-layout-ignore />
+      </div>
+      <div id="s1-glow" class="s1-gold-wash" data-layout-ignore></div>
       <canvas id="s1-stars" class="s1-canvas" width="1080" height="1920" data-layout-ignore></canvas>
       <div class="s1-vignette" data-layout-ignore></div>
-      <div id="s1-flash" class="s1-flash" data-layout-ignore></div>
+      <div id="s1-flash" class="s1-flash" style="opacity: 0;" data-layout-ignore></div>
       <div id="s1-scrim" class="s1-hero-scrim" data-layout-ignore></div>
 
       <div id="s1-hero" class="s1-hero">
@@ -199,7 +227,7 @@
 
       <div id="s1-cit" class="citation-badge">
         <div class="badge-bar" data-layout-ignore></div>
-        <div class="citation-text">BRAHMANDA PURANA 1.1.3</div>
+        <div class="citation-text">BRAHMANDA PURANA, CH. 3</div>
       </div>
 
       <div id="s1-manuscript" class="scripture-card">
@@ -212,62 +240,62 @@
   </div>
   <script>
     window.__timelines = window.__timelines || {};
+    gsap.set("#s1-flash", { opacity: 0 });
     const tl = gsap.timeline({ paused: true });
 
-    // Seeded 3D fly-through cosmic dust particles (zero random axes!)
+    // Seeded antique painted gold & vermilion dust motes
     const canvas = document.getElementById("s1-stars");
     const ctx = canvas.getContext("2d");
     const particles = [];
-    for (let i = 0; i < 95; i++) {
+    for (let i = 0; i < 85; i++) {
       const h1 = Math.sin(i * 12.9898) * 43758.5453;
       const h2 = Math.sin(i * 78.233) * 19341.123;
       const h3 = Math.sin(i * 41.719) * 31415.926;
-      const r1 = h1 - Math.floor(h1);
-      const r2 = h2 - Math.floor(h2);
-      const r3 = h3 - Math.floor(h3);
       particles.push({
-        x: (r1 - 0.5) * 1600,
-        y: (r2 - 0.5) * 2400,
-        z0: 0.15 + r3 * 0.85,
-        cyan: i % 2 === 0,
-        rad: 1.5 + (i % 4) * 0.8,
+        x: ((h1 - Math.floor(h1)) - 0.5) * 1550,
+        y: ((h2 - Math.floor(h2)) - 0.5) * 2300,
+        z0: 0.15 + (h3 - Math.floor(h3)) * 0.85,
+        vermilion: i % 4 === 0,
+        rad: 1.6 + (i % 4) * 0.75,
       });
     }
     const starState = { p: 0 };
     function renderStars() {
       ctx.clearRect(0, 0, 1080, 1920);
       for (const s of particles) {
-        let z = (s.z0 - starState.p * 0.55) % 1;
+        let z = (s.z0 - starState.p * 0.45) % 1;
         if (z < 0.08) z += 0.92;
         const px = 540 + s.x / (z * 1.4);
-        const py = 860 + s.y / (z * 1.4);
+        const py = 920 + s.y / (z * 1.4);
         if (px < -20 || px > 1100 || py < -20 || py > 1940) continue;
-        const size = (s.rad / z) * 0.95;
-        ctx.globalAlpha = Math.min(0.85, (1 - z) * 1.1);
-        ctx.fillStyle = s.cyan ? "#00D4FF" : "#FFD147";
+        ctx.globalAlpha = Math.min(0.75, (1 - z) * 0.95);
+        ctx.fillStyle = s.vermilion ? "#E85D3F" : "#F6C957";
         ctx.beginPath();
-        ctx.arc(px, py, size, 0, Math.PI * 2);
+        ctx.arc(px, py, (s.rad / z) * 0.9, 0, Math.PI * 2);
         ctx.fill();
       }
       ctx.globalAlpha = 1;
     }
-    tl.to(starState, { p: 1, duration: 13.5, ease: "none", onUpdate: renderStars }, 0);
+    tl.to(starState, { p: 1, duration: 8.5, ease: "none", onUpdate: renderStars }, 0);
     renderStars();
 
-    // Clean singularity zoom-out into wide galactic cosmic frame
-    tl.fromTo("#s1-flash", { opacity: 0.95, scale: 1.3 }, { opacity: 0, scale: 0.5, duration: 1.1, ease: "power3.out" }, 0);
-    tl.fromTo("#s1-bg", { scale: 2.35, x: 410 }, { scale: 1.14, x: 0, duration: 6.5, ease: "power2.out" }, 0);
-    tl.fromTo("#s1-bg", { scale: 1.14, x: 0 }, { scale: 1.05, x: -24, duration: 7.0, ease: "none", immediateRender: false }, 6.5);
-    tl.fromTo("#s1-glow", { opacity: 0.45 }, { opacity: 0.9, duration: 6.5, ease: "sine.inOut", yoyo: true, repeat: 1 }, 0);
+    // True egg-shell hinge & cosmos burst (ZERO circle slices across background waves!)
+    tl.fromTo("#s1-flash", { opacity: 0.85, scale: 1.25 }, { opacity: 0, scale: 0.5, duration: 0.85, ease: "power3.out" }, 0);
+    tl.fromTo("#s1-diorama", { scale: 1.18, x: 16, y: 12 }, { scale: 1.03, x: -8, y: -6, duration: 8.5, ease: "sine.inOut" }, 0);
+    tl.fromTo("#s1-egg-top", { y: 10, rotation: 2 }, { y: -28, rotation: -8, duration: 4.5, ease: "power2.out" }, 0);
+    tl.fromTo("#s1-egg-top", { y: -28, rotation: -8 }, { y: -42, rotation: -11, duration: 4.0, ease: "sine.inOut", immediateRender: false }, 4.5);
+    tl.fromTo("#s1-egg-bot", { y: -4, rotation: -1 }, { y: 12, rotation: 2, duration: 8.5, ease: "sine.inOut" }, 0);
+    tl.fromTo("#s1-cosmos", { scale: 0.88, y: 18, x: -12 }, { scale: 1.14, y: -18, x: 12, duration: 8.5, ease: "power1.out" }, 0);
+    tl.fromTo("#s1-glow", { opacity: 0.35 }, { opacity: 0.78, duration: 4.2, ease: "sine.inOut", yoyo: true, repeat: 1 }, 0);
 
-    tl.fromTo("#s1-scrim", { opacity: 1 }, { opacity: 0, duration: 0.4, ease: "power2.in" }, 6.8);
-    tl.fromTo("#s1-hero", { opacity: 1, y: 0 }, { opacity: 0, y: -16, duration: 0.4, ease: "power2.in" }, 6.8);
-    tl.fromTo("#s1-cit", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.4)" }, 7.6);
-    tl.to("#s1-cit", { opacity: 0, y: -10, duration: 0.35, ease: "power2.in" }, 12.6);
+    tl.fromTo("#s1-scrim", { opacity: 1 }, { opacity: 0, duration: 0.3, ease: "power2.in" }, 2.15);
+    tl.fromTo("#s1-hero", { opacity: 1, y: 0 }, { opacity: 0, y: -14, duration: 0.3, ease: "power2.in" }, 2.15);
+    tl.fromTo("#s1-cit", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.4)" }, 2.55);
+    tl.to("#s1-cit", { opacity: 0, y: -10, duration: 0.3, ease: "power2.in" }, 8.05);
 
-    tl.fromTo("#s1-manuscript", { opacity: 0, y: 24, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "power3.out" }, 7.75);
-    tl.fromTo("#s1-ms-img", { scale: 1.0 }, { scale: 1.08, duration: 4.8, ease: "none" }, 7.75);
-    tl.to("#s1-manuscript", { opacity: 0, y: -10, duration: 0.35, ease: "power2.in" }, 12.6);
+    tl.fromTo("#s1-manuscript", { opacity: 0, y: 20, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "power3.out" }, 2.75);
+    tl.fromTo("#s1-ms-img", { scale: 1.0 }, { scale: 1.08, duration: 5.3, ease: "none" }, 2.75);
+    tl.to("#s1-manuscript", { opacity: 0, y: -10, duration: 0.3, ease: "power2.in" }, 8.05);
 
     window.__timelines["scene-01-hook"] = tl;
   </script>

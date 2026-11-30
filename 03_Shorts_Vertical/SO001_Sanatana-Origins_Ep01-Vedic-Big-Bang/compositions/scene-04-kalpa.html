@@ -10,28 +10,62 @@
       position: absolute;
       inset: 0;
       overflow: hidden;
-      background: #030612;
+      background: #140D1B;
     }
     .s4-stage {
       position: absolute;
       inset: 0;
       overflow: hidden;
     }
-    /* Clean 3D Sunlit Earth over Milky Way (Zero wireframe triangles or axes!) */
-    .s4-earth {
+    /* Unified 1080x1935 mandala frame matching m04 768x1376 (scale=1.40625) pixel-for-pixel! */
+    .s4-mandala {
+      position: absolute;
+      left: 0;
+      top: -7.5px;
+      width: 1080px;
+      height: 1935px;
+      transform-origin: 50% 49.85%;
+      pointer-events: none;
+    }
+    .s4-outer {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      object-position: center 48%;
-      filter: contrast(1.06) saturate(1.14);
+      filter: contrast(1.06) saturate(1.12);
+      pointer-events: none;
     }
-    .galaxian-glow {
+    /* Pixel-centered circular Earth cutout (510x510 @ 1.40625 = 717.2px) positioned strictly inside solid black Earth rim (cx=540, cy=964.7)! */
+    .s4-earth-disk {
       position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at 30% 45%, rgba(0, 212, 255, 0.28) 0%, transparent 50%),
-                  radial-gradient(circle at 75% 55%, rgba(255, 196, 61, 0.22) 0%, transparent 50%);
+      left: 181.4px;
+      top: 606.1px;
+      width: 717.2px;
+      height: 717.2px;
+      transform-origin: 50% 50%;
+      filter: contrast(1.10) saturate(1.18);
+      pointer-events: none;
+    }
+    /* Soft luminous Sun & Moon radial glow breathing on top (12 o'clock) & bottom (6 o'clock) medallions */
+    .s4-sun-glow {
+      position: absolute;
+      left: 340px;
+      top: 325px;
+      width: 400px;
+      height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 226, 120, 0.42) 0%, rgba(246, 201, 87, 0) 68%);
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+    .s4-moon-glow {
+      position: absolute;
+      left: 340px;
+      top: 1205px;
+      width: 400px;
+      height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(220, 236, 255, 0.36) 0%, rgba(180, 210, 255, 0) 68%);
       mix-blend-mode: screen;
       pointer-events: none;
     }
@@ -46,7 +80,9 @@
     .s4-vignette {
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 50% 48%, rgba(3, 6, 18, 0) 34%, rgba(3, 6, 18, 0.78) 100%);
+      background:
+        linear-gradient(180deg, rgba(16, 10, 22, 0.56) 0%, rgba(16, 10, 22, 0.08) 28%, rgba(16, 10, 22, 0.14) 58%, rgba(12, 7, 16, 0.82) 100%),
+        radial-gradient(circle at 50% 49%, rgba(16, 10, 22, 0) 36%, rgba(12, 7, 16, 0.64) 100%);
       pointer-events: none;
     }
     .citation-badge {
@@ -57,8 +93,8 @@
       align-items: stretch;
       gap: 14px;
       padding: 12px 22px 12px 14px;
-      background: rgba(3, 6, 18, 0.88);
-      border: 1px solid rgba(255, 209, 71, 0.55);
+      background: rgba(16, 10, 22, 0.92);
+      border: 1.5px solid rgba(246, 201, 87, 0.70);
       border-radius: 10px;
       pointer-events: none;
     }
@@ -80,13 +116,14 @@
       bottom: 840px;
       text-align: center;
       padding: 14px 20px;
-      background: rgba(3, 6, 18, 0.90);
-      border: 2px solid #FFD147;
+      background: rgba(18, 11, 24, 0.93);
+      border: 2px solid #F6C957;
       border-radius: 12px;
       font-family: "Space Mono", monospace;
-      font-size: 30px;
+      font-size: 28px;
       font-weight: 700;
-      color: #FFD147;
+      color: #F6C957;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.92);
       pointer-events: none;
     }
     .scripture-card {
@@ -95,8 +132,8 @@
       width: 768px;
       top: 378px;
       padding: 10px;
-      background: rgba(6, 11, 24, 0.94);
-      border: 1px solid rgba(246, 201, 87, 0.55);
+      background: rgba(18, 11, 24, 0.95);
+      border: 1.5px solid rgba(246, 201, 87, 0.65);
       border-radius: 14px;
       box-shadow: 0 18px 46px rgba(0, 0, 0, 0.92);
       overflow: hidden;
@@ -127,15 +164,20 @@
     }
   </style>
   <div id="root" data-composition-id="scene-04-kalpa" data-width="1080" data-height="1920">
-    <div id="s4-wrap" class="clip s4-stage" data-start="0" data-duration="16">
-      <img id="s4-earth" class="s4-earth" src="assets/scenes/so-04-earth.jpg" alt="Hyper-detailed Earth suspended in deep Milky Way cosmos" data-layout-ignore />
-      <div class="galaxian-glow" data-layout-ignore></div>
+    <div id="s4-wrap" class="clip s4-stage" data-start="0" data-duration="12.5">
+      <div id="s4-mandala" class="s4-mandala" data-layout-ignore>
+        <img id="s4-outer" class="s4-outer" src="assets/miniature/m04_earth_kalpa.jpg" alt="Miniature Kaalachakra mandala with unbroken lotus petals, Sun, Moon, and star cosmos" data-layout-ignore />
+        <img id="s4-earth" class="s4-earth-disk" src="assets/miniature/cut_s4_earth.png" alt="Pixel-centered cartographic Earth globe rotating cleanly inside golden bezel" data-layout-ignore />
+        <div id="s4-sun-glow" class="s4-sun-glow" data-layout-ignore></div>
+        <div id="s4-moon-glow" class="s4-moon-glow" data-layout-ignore></div>
+      </div>
+
       <canvas id="s4-stars" class="s4-canvas" width="1080" height="1920" data-layout-ignore></canvas>
       <div class="s4-vignette" data-layout-ignore></div>
 
       <div id="s4-cit" class="citation-badge">
         <div class="badge-bar" data-layout-ignore></div>
-        <div class="badge-title">BHAGAVATA PURANA 3.11</div>
+        <div class="badge-title">BHAGAVATA PURANA 3.11.22</div>
       </div>
 
       <div id="s4-manuscript" class="scripture-card">
@@ -145,18 +187,18 @@
         <div class="scripture-meta">BHAGAVATA PURANA • 18TH C. ILLUMINATED FOLIO</div>
       </div>
 
-      <div id="s4-kalpa" class="kalpa-plaque">1 KALPA = 4.32 BILLION YEARS</div>
+      <div id="s4-kalpa" class="kalpa-plaque">4.32 BILLION vs 4.54 BILLION YEARS</div>
     </div>
   </div>
   <script>
     window.__timelines = window.__timelines || {};
     const tl = gsap.timeline({ paused: true });
 
-    // Seeded 3D fly-through cosmic dust particles orbiting around sunlit Earth
+    // Seeded gold & cream miniature star flecks
     const canvas = document.getElementById("s4-stars");
     const ctx = canvas.getContext("2d");
     const stars = [];
-    for (let i = 0; i < 90; i++) {
+    for (let i = 0; i < 85; i++) {
       const h1 = Math.sin(i * 21.13) * 38127.4;
       const h2 = Math.sin(i * 49.87) * 29481.6;
       const h3 = Math.sin(i * 73.29) * 14923.8;
@@ -164,7 +206,7 @@
         x: ((h1 - Math.floor(h1)) - 0.5) * 1550,
         y: ((h2 - Math.floor(h2)) - 0.5) * 2250,
         z0: 0.14 + (h3 - Math.floor(h3)) * 0.86,
-        cyan: i % 2 === 0,
+        cream: i % 3 === 0,
         rad: 1.5 + (i % 3) * 0.8,
       });
     }
@@ -172,30 +214,37 @@
     function draw() {
       ctx.clearRect(0, 0, 1080, 1920);
       for (const s of stars) {
-        let z = (s.z0 - state.p * 0.45) % 1;
+        let z = (s.z0 - state.p * 0.4) % 1;
         if (z < 0.08) z += 0.92;
         const px = 540 + s.x / (z * 1.4);
-        const py = 880 + s.y / (z * 1.4);
+        const py = 920 + s.y / (z * 1.4);
         if (px < -20 || px > 1100 || py < -20 || py > 1940) continue;
-        ctx.globalAlpha = Math.min(0.80, (1 - z) * 1.1);
-        ctx.fillStyle = s.cyan ? "#00D4FF" : "#FFD147";
+        ctx.globalAlpha = Math.min(0.75, (1 - z) * 0.95);
+        ctx.fillStyle = s.cream ? "#FFF4CC" : "#F6C957";
         ctx.beginPath();
-        ctx.arc(px, py, (s.rad / z) * 0.9, 0, Math.PI * 2);
+        ctx.arc(px, py, (s.rad / z) * 0.88, 0, Math.PI * 2);
         ctx.fill();
       }
       ctx.globalAlpha = 1;
     }
-    tl.to(state, { p: 1, duration: 16, ease: "none", onUpdate: draw }, 0);
+    tl.to(state, { p: 1, duration: 12.5, ease: "none", onUpdate: draw }, 0);
     draw();
 
-    // Smooth monumental cinematic orbital pan across sunlit Earth
-    tl.fromTo("#s4-earth", { scale: 1.14, x: -30 }, { scale: 1.04, x: 30, duration: 16, ease: "sine.inOut" }, 0);
+    // Unbroken mandala zoom + pixel-centered inner Earth globe smoothly turning inside solid gold ring (ZERO pattern breaks!)
+    tl.fromTo("#s4-mandala", { scale: 1.09, y: 12 }, { scale: 1.01, y: -4, duration: 12.5, ease: "sine.inOut" }, 0);
+    tl.fromTo("#s4-earth", { rotation: -8 }, { rotation: 16, duration: 12.5, ease: "none" }, 0);
+    tl.fromTo("#s4-sun-glow", { opacity: 0.45, scale: 0.9 }, { opacity: 0.92, scale: 1.15, duration: 4.1, ease: "sine.inOut", yoyo: true, repeat: 2 }, 0);
+    tl.fromTo("#s4-moon-glow", { opacity: 0.35, scale: 0.9 }, { opacity: 0.85, scale: 1.12, duration: 4.1, ease: "sine.inOut", yoyo: true, repeat: 2 }, 1.2);
 
-    tl.fromTo("#s4-cit", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.45, ease: "back.out(1.4)" }, 0.45);
-    tl.fromTo("#s4-manuscript", { opacity: 0, y: 24, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "power3.out" }, 0.65);
-    tl.fromTo("#s4-ms-img", { scale: 1.0 }, { scale: 1.08, duration: 9.0, ease: "none" }, 0.65);
-    tl.to("#s4-manuscript", { opacity: 0, y: -12, duration: 0.45, ease: "power2.in" }, 9.7);
-    tl.fromTo("#s4-kalpa", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.4)" }, 10.6);
+    tl.fromTo("#s4-cit", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.35, ease: "back.out(1.4)" }, 0.25);
+    tl.to("#s4-cit", { opacity: 0, x: -16, duration: 0.3, ease: "power2.in" }, 11.8);
+
+    tl.fromTo("#s4-manuscript", { opacity: 0, y: 20, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "power3.out" }, 0.4);
+    tl.fromTo("#s4-ms-img", { scale: 1.0 }, { scale: 1.08, duration: 5.5, ease: "none" }, 0.4);
+    tl.to("#s4-manuscript", { opacity: 0, y: -12, duration: 0.35, ease: "power2.in" }, 5.6);
+
+    tl.fromTo("#s4-kalpa", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.4)" }, 6.1);
+    tl.to("#s4-kalpa", { opacity: 0, y: -10, duration: 0.3, ease: "power2.in" }, 11.8);
 
     window.__timelines["scene-04-kalpa"] = tl;
   </script>

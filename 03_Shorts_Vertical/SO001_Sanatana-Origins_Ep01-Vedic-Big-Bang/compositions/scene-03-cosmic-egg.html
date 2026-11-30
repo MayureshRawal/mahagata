@@ -6,30 +6,80 @@
       font-weight: 700;
       font-style: normal;
     }
+    @font-face {
+      font-family: "Kokila";
+      src: url("assets/fonts/kokilab.ttf") format("truetype");
+      font-weight: 700;
+      font-style: normal;
+    }
     #root {
       position: absolute;
       inset: 0;
       overflow: hidden;
-      background: #030612;
+      background: #140D1B;
     }
     .s3-stage {
       position: absolute;
       inset: 0;
       overflow: hidden;
     }
-    .s3-plate {
+    /* Layer 1: Seamless continuous grey-blue wave backdrop built strictly from m03 wave pattern (ZERO rectangle cuts!) */
+    .s3-ocean {
+      position: absolute;
+      top: 0;
+      left: -80px;
+      width: 1240px;
+      height: 1920px;
+      object-fit: cover;
+      filter: contrast(1.04) saturate(1.06) brightness(0.92);
+      pointer-events: none;
+    }
+    /* Shared 1080x1935 silhouette stage so egg shell halves & inner world sit pixel-aligned over ocean */
+    .s3-egg-group {
+      position: absolute;
+      left: 0;
+      top: -7.5px;
+      width: 1080px;
+      height: 1935px;
+      transform-origin: 50% 49%;
+      pointer-events: none;
+    }
+    .s3-silhouette {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      object-position: center 45%;
+      pointer-events: none;
     }
-    .galaxian-glow {
+    /* Layer 2: Luminous dark gold cavity glow inside cracked shell before world emerges */
+    .s3-egg-cavity {
+      position: absolute;
+      left: 280px;
+      top: 640px;
+      width: 520px;
+      height: 620px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, #FFF6D6 0%, #F6C957 38%, rgba(44, 34, 20, 0.92) 72%, rgba(20, 14, 18, 0) 100%);
+      pointer-events: none;
+    }
+    /* Layer 3: Pure extracted emerald mountains/river/deer world cutout */
+    .s3-world {
+      transform-origin: 50% 49%;
+      filter: contrast(1.12) saturate(1.20) drop-shadow(0 0 24px rgba(246, 201, 87, 0.65));
+    }
+    /* Layer 4a/4b: Pure contour PNG silhouettes of cracked top & bottom golden shells (ZERO wave lines attached!) */
+    .s3-shell-top {
+      transform-origin: 50% 34%;
+      filter: contrast(1.08) saturate(1.14) drop-shadow(0 20px 30px rgba(10, 6, 16, 0.85));
+    }
+    .s3-shell-bot {
+      transform-origin: 50% 64%;
+      filter: contrast(1.08) saturate(1.14) drop-shadow(0 20px 30px rgba(10, 6, 16, 0.85));
+    }
+    .s3-gold-glow {
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 20% 42%, rgba(0, 212, 255, 0.26) 0%, transparent 52%),
-                  radial-gradient(circle at 55% 48%, rgba(255, 196, 61, 0.24) 0%, transparent 52%);
+      background: radial-gradient(circle at 50% 49%, rgba(246, 201, 87, 0.24) 0%, transparent 56%);
       mix-blend-mode: screen;
       pointer-events: none;
     }
@@ -45,13 +95,15 @@
       position: absolute;
       inset: 0;
       opacity: 0;
-      background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #FFE49E 38%, rgba(255, 209, 71, 0) 80%);
+      background: radial-gradient(circle at 50% 48%, #FFF7E0 0%, #F6C957 36%, rgba(246, 201, 87, 0) 78%);
       pointer-events: none;
     }
     .s3-vignette {
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 50% 45%, rgba(3, 6, 18, 0) 34%, rgba(3, 6, 18, 0.78) 100%);
+      background:
+        linear-gradient(180deg, rgba(16, 10, 22, 0.56) 0%, rgba(16, 10, 22, 0.08) 28%, rgba(16, 10, 22, 0.14) 58%, rgba(12, 7, 16, 0.82) 100%),
+        radial-gradient(circle at 50% 48%, rgba(16, 10, 22, 0) 36%, rgba(12, 7, 16, 0.64) 100%);
       pointer-events: none;
     }
     .citation-badge {
@@ -62,8 +114,8 @@
       align-items: stretch;
       gap: 14px;
       padding: 12px 22px 12px 14px;
-      background: rgba(3, 6, 18, 0.88);
-      border: 1px solid rgba(255, 209, 71, 0.50);
+      background: rgba(16, 10, 22, 0.92);
+      border: 1.5px solid rgba(246, 201, 87, 0.70);
       border-radius: 10px;
       pointer-events: none;
     }
@@ -90,8 +142,8 @@
       width: 768px;
       top: 416px;
       padding: 10px;
-      background: rgba(6, 11, 24, 0.94);
-      border: 1px solid rgba(246, 201, 87, 0.55);
+      background: rgba(18, 11, 24, 0.95);
+      border: 1.5px solid rgba(246, 201, 87, 0.65);
       border-radius: 14px;
       box-shadow: 0 18px 46px rgba(0, 0, 0, 0.92);
       overflow: hidden;
@@ -101,7 +153,7 @@
       position: relative;
       width: 100%;
       height: 360px;
-      background: #080E1C;
+      background: #140D1B;
       overflow: hidden;
       border-radius: 8px;
     }
@@ -123,32 +175,58 @@
       color: #F6C957;
       text-align: center;
     }
+    .sanskrit-plaque {
+      position: absolute;
+      left: 120px;
+      width: 768px;
+      top: 416px;
+      padding: 18px 22px;
+      background: rgba(18, 11, 24, 0.93);
+      border: 1.5px solid rgba(246, 201, 87, 0.72);
+      border-radius: 14px;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.92);
+      text-align: center;
+      font-family: "Kokila", serif;
+      font-size: 40px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: #F6C957;
+      text-shadow: 0 3px 14px rgba(0, 0, 0, 0.95);
+      pointer-events: none;
+    }
   </style>
   <div id="root" data-composition-id="scene-03-cosmic-egg" data-width="1080" data-height="1920">
-    <div id="s3-wrap" class="clip s3-stage" data-start="0" data-duration="20">
-      <img id="s3-egg" class="s3-plate" src="assets/scenes/so-03a-egg.jpg" alt="Hiranyagarbha glowing golden cosmic egg floating over dark cosmic ocean" data-layout-ignore />
-      <img id="s3-crack" class="s3-plate" style="opacity: 0;" src="assets/scenes/so-03b-crack.jpg" alt="Hiranyagarbha shell cracking open into cosmos and planets" data-layout-ignore />
+    <div id="s3-wrap" class="clip s3-stage" data-start="0" data-duration="9.8">
+      <img id="s3-ocean" class="s3-ocean" src="assets/miniature/bg_s3_waves.jpg" alt="Continuous layered Pahari cosmic ocean waves drifting behind the egg" data-layout-ignore />
+      <div id="s3-egg-group" class="s3-egg-group" data-layout-ignore>
+        <div id="s3-cavity" class="s3-egg-cavity" data-layout-ignore></div>
+        <img id="s3-world" class="s3-silhouette s3-world" src="assets/miniature/cut_s3_world.png" alt="Extracted oval cutout of emerald cosmos, mountains, river, and deer inside egg" data-layout-ignore />
+        <img id="s3-top-cap" class="s3-silhouette s3-shell-top" src="assets/miniature/cut_s3_egg_top.png" alt="True silhouette cutout of upper cracked golden eggshell dome" data-layout-ignore />
+        <img id="s3-bot-cap" class="s3-silhouette s3-shell-bot" src="assets/miniature/cut_s3_egg_bot.png" alt="True silhouette cutout of lower cracked golden eggshell cradle" data-layout-ignore />
+      </div>
 
-      <div class="galaxian-glow" data-layout-ignore></div>
+      <div class="s3-gold-glow" data-layout-ignore></div>
       <canvas id="s3-stars" class="s3-canvas" width="1080" height="1920" data-layout-ignore></canvas>
       <div class="s3-vignette" data-layout-ignore></div>
-      <div id="s3-flash" class="s3-crack-flash" data-layout-ignore></div>
+      <div id="s3-flash" class="s3-crack-flash" style="opacity: 0;" data-layout-ignore></div>
 
       <div id="s3-cit" class="citation-badge">
         <div class="badge-bar" data-layout-ignore></div>
         <div>
-          <div class="badge-title">VISHNU PURANA 1.2</div>
-          <div class="badge-sub">HIRANYAGARBHA</div>
+          <div class="badge-title">VISHNU PURANA 1.2.54–57</div>
+          <div class="badge-sub">BRAHMANDA</div>
         </div>
       </div>
 
       <div id="s3-manuscript" class="scripture-card">
         <div class="scripture-frame" data-layout-ignore>
           <img id="s3-ms-vp" class="scripture-img" src="assets/scriptures/vishnupurana_excerpt.jpg" alt="Vishnu Purana Book 1 Chapter 2 verses on the Cosmic Egg" data-layout-ignore />
-          <img id="s3-ms-egg" class="scripture-img" style="opacity: 0; object-fit: contain; object-position: center center;" src="assets/scriptures/hiranyagarbha_manaku.jpg" alt="18th century painting of Hiranyagarbha Golden Cosmic Egg" data-layout-ignore />
+          <img id="s3-ms-egg" class="scripture-img" style="opacity: 0; background: #140D1B; object-fit: contain; object-position: center center;" src="assets/scriptures/hiranyagarbha_manaku.jpg" alt="18th century painting of Hiranyagarbha Golden Cosmic Egg" data-layout-ignore />
         </div>
         <div id="s3-ms-meta" class="scripture-meta">VISHNU PURANA • BOOK 1, CHAP. 2 (VV. 51–54)</div>
       </div>
+
+      <div id="s3-sanskrit" class="sanskrit-plaque">तत्क्रमेण विवृद्धं तु जलबुद्बुदवत्समम्</div>
     </div>
   </div>
   <script>
@@ -156,7 +234,7 @@
     gsap.set("#s3-flash", { opacity: 0 });
     const tl = gsap.timeline({ paused: true });
 
-    // Seeded 3D floating golden/cyan galactic embers
+    // Seeded gold leaf and vermilion dust motes
     const canvas = document.getElementById("s3-stars");
     const ctx = canvas.getContext("2d");
     const motes = [];
@@ -168,7 +246,7 @@
         x: ((h1 - Math.floor(h1)) - 0.5) * 1500,
         y: ((h2 - Math.floor(h2)) - 0.5) * 2200,
         z0: 0.15 + (h3 - Math.floor(h3)) * 0.85,
-        cyan: i % 3 === 0,
+        vermilion: i % 4 === 0,
         rad: 1.5 + (i % 4) * 0.7,
       });
     }
@@ -176,45 +254,53 @@
     const metaEl = document.getElementById("s3-ms-meta");
     function draw() {
       if (metaEl) {
-        metaEl.textContent = state.p * 20 < 7.8
+        metaEl.textContent = state.p * 9.8 < 3.6
           ? "VISHNU PURANA • BOOK 1, CHAP. 2 (VV. 51–54)"
           : "HIRANYAGARBHA • 18TH C. PAHARI FOLIO";
       }
       ctx.clearRect(0, 0, 1080, 1920);
       for (const s of motes) {
-        let z = (s.z0 - state.p * 0.5) % 1;
+        let z = (s.z0 - state.p * 0.45) % 1;
         if (z < 0.08) z += 0.92;
         const px = 540 + s.x / (z * 1.4);
-        const py = 860 + s.y / (z * 1.4);
+        const py = 920 + s.y / (z * 1.4);
         if (px < -20 || px > 1100 || py < -20 || py > 1940) continue;
-        ctx.globalAlpha = Math.min(0.82, (1 - z) * 1.1);
-        ctx.fillStyle = s.cyan ? "#00D4FF" : "#FFD147";
+        ctx.globalAlpha = Math.min(0.76, (1 - z) * 0.95);
+        ctx.fillStyle = s.vermilion ? "#E85D3F" : "#F6C957";
         ctx.beginPath();
         ctx.arc(px, py, (s.rad / z) * 0.9, 0, Math.PI * 2);
         ctx.fill();
       }
       ctx.globalAlpha = 1;
     }
-    tl.to(state, { p: 1, duration: 20, ease: "none", onUpdate: draw }, 0);
+    tl.to(state, { p: 1, duration: 9.8, ease: "none", onUpdate: draw }, 0);
     draw();
 
-    // Smooth cinematic push-in toward luminous Hiranyagarbha -> dramatic split-shell crack -> pull-back
-    tl.fromTo("#s3-egg", { scale: 1.03 }, { scale: 1.24, duration: 15.8, ease: "power1.inOut" }, 0);
-    tl.fromTo("#s3-flash", { opacity: 0, scale: 0.4 }, { opacity: 0.92, scale: 1.8, duration: 0.35, ease: "power3.out", immediateRender: false }, 15.6);
-    tl.to("#s3-flash", { opacity: 0, duration: 0.55, ease: "power2.out" }, 15.95);
-    tl.to("#s3-egg", { opacity: 0, duration: 0.25 }, 15.8);
-    tl.fromTo("#s3-crack", { opacity: 0, scale: 1.26 }, { opacity: 1, scale: 1.22, duration: 0.25, immediateRender: false }, 15.75);
-    tl.fromTo("#s3-crack", { scale: 1.22 }, { scale: 1.04, duration: 4.0, ease: "power2.out", immediateRender: false }, 16.0);
+    // Seamless wave scroll behind true silhouette egg opening (ZERO rectangle masks!)
+    tl.fromTo("#s3-ocean", { x: 40 }, { x: -45, duration: 9.8, ease: "none" }, 0);
+    tl.fromTo("#s3-egg-group", { scale: 0.96, y: 14 }, { scale: 1.07, y: -6, duration: 9.8, ease: "sine.inOut" }, 0);
+    tl.fromTo("#s3-top-cap", { y: 8, rotation: 0 }, { y: -14, rotation: -1.5, duration: 6.6, ease: "sine.inOut" }, 0);
+    tl.fromTo("#s3-bot-cap", { y: -6, rotation: 0 }, { y: 12, rotation: 1.0, duration: 6.6, ease: "sine.inOut" }, 0);
+    tl.fromTo("#s3-world", { scale: 0.90 }, { scale: 1.0, duration: 6.6, ease: "sine.inOut" }, 0);
 
-    tl.fromTo("#s3-cit", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.45, ease: "back.out(1.4)" }, 0.45);
-    tl.to("#s3-cit", { opacity: 0, x: -16, duration: 0.3, ease: "power2.in" }, 14.5);
+    // Egg splits apart cleanly right on "poore brahmand, pahaad, samundar aur jeevon ki rachna hoti hai" (6.75s local)
+    tl.fromTo("#s3-flash", { opacity: 0, scale: 0.4 }, { opacity: 0.85, scale: 1.6, duration: 0.3, ease: "power3.out", immediateRender: false }, 6.75);
+    tl.to("#s3-flash", { opacity: 0, duration: 0.65, ease: "power2.out" }, 7.05);
+    tl.fromTo("#s3-top-cap", { y: -14, rotation: -1.5 }, { y: -64, rotation: -4, duration: 2.7, ease: "power2.out", immediateRender: false }, 6.8);
+    tl.fromTo("#s3-bot-cap", { y: 12, rotation: 1.0 }, { y: 54, rotation: 3, duration: 2.7, ease: "power2.out", immediateRender: false }, 6.8);
+    tl.fromTo("#s3-world", { scale: 1.0 }, { scale: 1.24, duration: 2.7, ease: "back.out(1.2)", immediateRender: false }, 6.75);
 
-    tl.fromTo("#s3-manuscript", { opacity: 0, y: 24, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "power3.out" }, 0.65);
-    tl.fromTo("#s3-ms-vp", { scale: 1.0 }, { scale: 1.07, duration: 7.4, ease: "none" }, 0.65);
-    tl.to("#s3-ms-vp", { opacity: 0, duration: 0.45, ease: "power2.inOut" }, 7.6);
-    tl.fromTo("#s3-ms-egg", { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1.12, duration: 0.45, ease: "power2.out" }, 7.6);
-    tl.fromTo("#s3-ms-egg", { scale: 1.12 }, { scale: 1.02, duration: 6.2, ease: "none", immediateRender: false }, 8.05);
-    tl.to("#s3-manuscript", { opacity: 0, y: -12, duration: 0.4, ease: "power2.in" }, 14.3);
+    tl.fromTo("#s3-cit", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.35, ease: "back.out(1.4)" }, 0.25);
+    tl.to("#s3-cit", { opacity: 0, x: -16, duration: 0.3, ease: "power2.in" }, 9.2);
+
+    tl.fromTo("#s3-manuscript", { opacity: 0, y: 20, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "power3.out" }, 0.4);
+    tl.fromTo("#s3-ms-vp", { y: 0 }, { y: -16, duration: 3.2, ease: "none" }, 0.4);
+    tl.fromTo("#s3-ms-egg", { opacity: 0, scale: 0.95 }, { opacity: 1, scale: 1.04, duration: 0.45, ease: "power2.out" }, 3.45);
+    tl.to("#s3-ms-vp", { opacity: 0, duration: 0.35 }, 3.45);
+    tl.to("#s3-manuscript", { opacity: 0, y: -12, duration: 0.35, ease: "power2.in" }, 6.2);
+
+    tl.fromTo("#s3-sanskrit", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 6.6);
+    tl.to("#s3-sanskrit", { opacity: 0, y: -10, duration: 0.3, ease: "power2.in" }, 9.2);
 
     window.__timelines["scene-03-cosmic-egg"] = tl;
   </script>
